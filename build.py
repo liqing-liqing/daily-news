@@ -10,6 +10,7 @@ sections=[]
 nav=[]
 seen=set()
 from selection import select
+from editions import picture,publish
 urls=set()
 for key,label in [('aihot','人工智能'),('news','科技'),('china','国内'),('world','国际'),('finance','经济'),('society','社会')]:
     tech=key=='news'
@@ -47,16 +48,16 @@ for key,label in [('aihot','人工智能'),('news','科技'),('china','国内'),
         if len(excerpt)>130: excerpt=excerpt[:130]+'…'
         if not excerpt: continue
         priority=tech and bool(re.search('AI|智能|模型|软件|应用|微信|支付|浏览器|开源|系统|平台|开发|互联网|算法|数据|微软|谷歌|字节|App|代码',title,re.I))
-        stories[title]=(priority,stamp,link,excerpt,original)
+        stories[title]=(priority,stamp,link,excerpt,original,desc)
     rows=[]
-    for title,(_,stamp,link,excerpt,original) in sorted(stories.items(),key=lambda x:x[1][:2],reverse=True):
+    for title,(_,stamp,link,excerpt,original,desc) in sorted(stories.items(),key=lambda x:x[1][:2],reverse=True):
         reason=select(key,title)
         if not reason: continue
         if original in urls: continue
         urls.add(original)
         extra=f'<a href="{escape(link)}" target="_blank" rel="noopener noreferrer">AIHOT 详情 ↗</a>　' if original!=link else '' 
         seen.add(title)
-        rows.append(f'<details><summary><span>{escape(title)}</span><small>{source} · {stamp:%m/%d %H:%M}</small></summary><p>{escape(excerpt)}</p>{extra}<a href="{escape(original)}" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></details>')
+        rows.append(f'<article>{picture(key,title,desc)}<div><small>{source} · {stamp:%m/%d %H:%M}</small><h4><a href="{escape(original)}" target="_blank" rel="noopener noreferrer">{escape(title)}</a></h4><p>{escape(excerpt)}</p><div class="links">{extra}<a href="{escape(original)}" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></div></div></article>')
     print(label,len(rows))
     if not rows: continue
     nav.append(f'<a href="#{key}">{label} {len(rows)}</a>')
@@ -65,5 +66,4 @@ if not seen: raise SystemExit('No recent stories')
 from watch import observation
 nav.append('<a href="#radar">创意雷达</a><a href="#watch">产品观察</a>')
 sections.append(observation(now,"--sample" in sys.argv))
-Path('dist').mkdir(exist_ok=True)
-Path('dist/index.html').write_text(Path('template.html').read_text().replace('@date',now.strftime('%Y.%m.%d · %H:%M')).replace('@count',str(len(seen))).replace('@feed',''.join(sections)).replace('@nav',''.join(nav)))
+publish(now,nav,sections,len(seen),"--sample" in sys.argv)
