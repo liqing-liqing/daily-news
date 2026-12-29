@@ -32,3 +32,7 @@ nav a{padding:2px 0;font-size:13px}
 .study{margin-top:7px;padding-top:7px}.study p{font-size:13px}.study small{margin-right:6px}
 .study div+div p{display:inline}#lab{margin-bottom:8px}
 }
+.pick{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.pick select{font-size:14px;padding:6px 9px;border-radius:6px;border:1px solid #c9d8d0;color:#174339;background:white}
+#creators article p{display:block;overflow:visible}
+@media(max-width:660px){nav{grid-template-columns:repeat(5,1fr)}nav a{font-size:12px}}

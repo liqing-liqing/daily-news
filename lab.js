@@ -73,14 +73,17 @@ function filter(key){
  const included=key==='#all'||'#'+s.id===key;
  let matched=false;
  for(const c of s.querySelectorAll('article,#radar details')){
- c.hidden=!!q&&!c.textContent.toLowerCase().includes(q);
+ c.hidden=(!!q&&!c.textContent.toLowerCase().includes(q)) ||
+    (s.id==='creators' && ['zone','topic'].some(k=>$('#'+k).value && $('#'+k).value!==c.dataset[k]));
  if(!c.hidden)matched=true
  }
  const more=s.querySelector('.more');
  if(more){more.open=!!q;more.hidden=!!q&&!more.querySelector('article:not([hidden])')}
- s.hidden=!included||!!q&&!matched;
- if(!s.hidden)any=true
+ s.hidden=!included||!!q&&!matched&&s.id!=='creators';
+ if(!s.hidden&&matched)any=true
  });
  statusLine.textContent=q&&!any&&!onShelf?'本栏目无匹配，试试切换到全部或换个关键词。':''
 }
 $('#query').oninput=choose;
+
+for(const k of ['zone','topic'])$('#'+k).onchange=()=>filter(location.hash||'#all')

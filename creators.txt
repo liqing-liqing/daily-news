@@ -1,0 +1,40 @@
+教育|李永乐老师|从生活里的疑问切入，观察怎样把公式拆成几个可回答的小问题。|B
+教育|毕导|把日常现象变成可以复现的实验，适合设计探究式课程。|B
+教育|妈咪说MommyTalk|看物理问题如何用图示和推导逐步解释，借鉴提示的顺序。|B
+教育|宋浩老师|从成体系的数学课程看章节安排、习题密度和复习路径。|B
+知识工具|少楠|读《产品沉思录》，关注随手记录如何变成反复使用的知识。|https://www.pmthinking.com/
+知识工具|玉伯|从语雀的产品实践看个人文档怎样进入团队协作。|B
+知识工具|阮一峰|拆解《科技爱好者周刊》的来源选择、摘要和归档。|https://www.ruanyifeng.com/blog/
+知识工具|善用佳软|从工具测评里找出用户反复切换软件的具体步骤。|B
+心理与情绪|李松蔚|观察家庭关系里的具体对话，练习写不带评判的提问。|B
+心理与情绪|陈海贤|关注改变习惯时的阻力，思考用户中断后怎样轻松回来。|B
+心理与情绪|武志红|观察大众如何表达关系困扰，把作者观点当作访谈线索。|B
+心理与情绪|黄执中|拆解沟通与冲突案例，设计让用户练习换位表达的场景。|B
+产品与付费|刘润|从定价与商业案例中区分使用者、决策者和付钱的人。|B
+产品与付费|梁宁|读产品案例，寻找用户第一次感到有用的时刻。|B
+产品与付费|张小珺|听创业者长访谈，追踪产品方向改变时依据了哪些反馈。|B
+产品与付费|亦仁|创业者如何把经验整理成可交付的付费内容。|B
+AI 与创意|数字生命卡兹克|看一次完整的 AI 创作流程，记录哪些步骤仍需要人的判断。|https://x.com/Khazix0918
+AI 与创意|歸藏|对比生成式图像和视频的样例，观察怎样让新手更容易修改结果。|https://x.com/op7418
+AI 与创意|宝玉|跟踪 AI 编程与翻译实践，关注工具怎样保留上下文。|https://baoyu.io/
+AI 与创意|老师好我叫何同学|从创意原型到真人演示，观察怎样让人一眼看懂产品的用途。|B
+教育|萨尔曼·可汗（Sal Khan）|观察可汗学院如何把课程拆成练习、反馈和补救路径。|https://www.khanacademy.org/
+教育|格兰特·桑德森（3Blue1Brown）|先建立视觉直觉再引入符号，适合研究交互式讲解。|https://www.3blue1brown.com/
+教育|芭芭拉·奥克利（Barbara Oakley）|把学习科学转成日常练习，关注学习者能否独立迁移。|https://barbaraoakley.com/
+教育|伊森·莫里克（Ethan Mollick）|看教师如何调整作业，让 AI 帮助学生思考。|https://www.oneusefulthing.org/
+知识工具|安迪·马图沙克（Andy Matuschak）|体验把检索练习嵌入文章的做法，观察提示出现的时机。|https://andymatuschak.org/
+知识工具|蒂亚戈·福特（Tiago Forte）|研究怎样围绕项目整理资料，让笔记能被再次使用。|https://fortelabs.com/blog/
+知识工具|安妮－洛尔·勒昆夫（Anne-Laure Le Cunff）|用小实验探索学习和工作习惯，借鉴低负担的复盘方式。|https://nesslabs.com/
+知识工具|卡尔·纽波特（Cal Newport）|从深度工作和数字极简看怎样减少提醒和注意力切换。|https://calnewport.com/blog/
+心理与情绪|福格（BJ Fogg）|把新行为缩到足够小，观察怎样接到原有生活习惯上。|https://www.bjfogg.com/
+心理与情绪|苏珊·戴维（Susan David）|参考情绪表达练习，允许用户描述矛盾感受。|https://www.susandavid.com/
+心理与情绪|克里斯汀·内夫（Kristin Neff）|借鉴自我关怀练习，改写失败提示和中断后的引导。|https://self-compassion.org/
+心理与情绪|亚当·格兰特（Adam Grant）|从组织心理学看反馈、动力和重新思考的条件。|https://adamgrant.net/
+产品与付费|特蕾莎·托雷斯（Teresa Torres）|从用户最近一次真实经历出发，决定先验证哪个假设。|https://www.producttalk.org/
+产品与付费|莱尼·拉奇茨基（Lenny Rachitsky）|拆解订阅、留存和增长案例，核对指标口径后再比较。|https://www.lennysnewsletter.com/
+产品与付费|埃琳娜·韦尔纳（Elena Verna）|关注免费用户何时升级，以及试用结束后是否续订。|https://www.elenaverna.com/
+产品与付费|阿普丽尔·邓福德（April Dunford）|从用户现在的替代方案出发，解释为什么值得换产品。|https://www.aprildunford.com/
+AI 与创意|安德烈·卡帕西（Andrej Karpathy）|看复杂 AI 原理怎样拆成能亲手操作的编程课。|https://karpathy.ai/
+AI 与创意|西蒙·威利森（Simon Willison）|用具体实验核对模型能力、成本和失败场景。|https://simonwillison.net/
+AI 与创意|阿迪·奥斯马尼（Addy Osmani）|从真实开发流程看怎样检查 AI 输出、缩短交付周期。|https://addyosmani.com/
+AI 与创意|李飞飞（Fei-Fei Li）|关注空间智能和以人为中心的 AI，寻找互动教学场景。|https://profiles.stanford.edu/fei-fei-li

@@ -51,6 +51,13 @@ def publish(now,nav,sections,count,sample):
         (folder/(day+'.json')).write_text(json.dumps(data,ensure_ascii=False))
     issues={p.stem:json.loads(p.read_text()) for p in folder.glob('????-??-??.json')}
     issues[day]=data
+    from chinese import render_zh
+    from directory import directory
+    render_zh(issues)
+    guide=directory()
+    for issue in issues.values():
+        issue['nav']='<a href="#creators">博主指南</a>'+issue['nav']
+        issue['feed']+=guide
     days=sorted(issues,reverse=True)
     template=Path('template.html').read_text()
     for slot,file in [('styles','lab.css'),('studio','lab.html'),('scripts','lab.js')]:
