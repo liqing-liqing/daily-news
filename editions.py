@@ -1,24 +1,50 @@
-import json,re,hashlib
-from html import escape
+import json,re,subprocess,time
+from concurrent.futures import ThreadPoolExecutor
+from html import escape,unescape
 from pathlib import Path
 
-def picture(key,title,desc):
-    n=int(hashlib.sha256(title.encode()).hexdigest()[:6],16)
-    color=['#174e49','#37548a','#973f31','#5a497d','#93602e'][n%5]
-    shapes={
-    'aihot':'<g fill="none" stroke="#fff" stroke-width="2">'+''.join(f'<ellipse cx="100" cy="65" rx="69" ry="26" transform="rotate({i*30} 100 65)"/>' for i in range(6))+'</g><circle cx="100" cy="65" r="11"/>',
-    'finance':''.join(f'<rect x="{24+i*23}" y="{110-h}" width="15" height="{h}"/>' for i,h in enumerate([20,42,36,62,55,83,94])),
-    'news':'<g fill="none" stroke="#fff" stroke-width="3"><rect x="35" y="21" width="130" height="81" rx="6"/><path d="M19 111H181M85 45L68 61L85 77M115 45L132 61L115 77"/></g>',
-    'world':'<g fill="none" stroke="#fff" stroke-width="3"><circle cx="100" cy="65" r="48"/><ellipse cx="100" cy="65" rx="22" ry="48"/><path d="M52 65H148M60 40H140M60 90H140"/></g>'}
-    shape=shapes.get(key,'<circle cx="136" cy="37" r="19"/><path d="M0 115L63 40L110 100L150 72L200 120V130H0Z"/>')
-    svg=f'<svg aria-hidden="true" viewBox="0 0 200 130" fill="#ffda91" style="background:{color}">{shape}</svg>'
-    m=re.search(r'<img[^>]*?src="(https://img\.ithome\.com/[^"]+)"',desc)
-    photo=f'<img src="{escape(m[1])}" loading="lazy" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' if m else ''
-    return '<div class="art">'+svg+photo+'</div>'
+def extract(page):
+    match=re.search(r'<img\b[^>]*?\bsrc=["\x27](?:https:)?(//(?:img\.ithome\.com/newsuploadfiles/|image\.chinanews\.com/cspimp/|i[0-9]\.chinanews\.com\.cn/simg/)[^"\x27<>\s]+?\.(?:jpg|jpeg|webp|png)(?:\?[^"\x27<>\s]*)?)["\x27]',page,re.I)
+    return 'https:'+unescape(match[1]) if match else ''
+
+def fetch_photo(url):
+    if not re.fullmatch(r'https://www\.(?:chinanews\.com\.cn/[\w/-]+\.shtml|ithome\.com/[0-9/]+\.htm)',url):
+        return ''
+    time.sleep(.35)
+    try:
+        data=subprocess.check_output(['curl','--compressed','-fs','--max-time','6','--max-filesize','2000000',url])
+    except subprocess.CalledProcessError:
+        return ''
+    if 'chinanews.com.cn/' in url:
+        for encoding in ['utf8','gb18030']:
+            page=data.decode(encoding,'ignore')
+            body=re.search('<!--正文start-->(.*?)<!--正文end-->',page,re.S)
+            if body: return extract(body[1])
+        return ''
+    page=data.decode('utf8','ignore')
+    body=re.search(r'<div[^>]*id="paragraph"[^>]*>(.*?)</div>',page,re.S)
+    return extract(body[1]) if body else ''
+
+def photo(url):
+    if not url: return ''
+    return f'<div class="art"><img src="{escape(url)}" loading="lazy" alt="" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></div>'
+
+pending=[]
+def picture(original,desc):
+    src=extract(desc)
+    if src: return photo(src)
+    pending.append(original)
+    return f'<!--photo-{len(pending)-1}-->'
+
+def fill_photos(feed,sample):
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        images=['']*len(pending) if sample else list(pool.map(fetch_photo,pending))
+    print('Article photos',sum(map(bool,images)))
+    return re.sub(r'<!--photo-(\d+)-->',lambda m:photo(images[int(m[1])]),feed)
 
 def publish(now,nav,sections,count,sample):
     day=now.date().isoformat()
-    data=dict(date=now.strftime('%Y.%m.%d · %H:%M'),nav=''.join(nav),feed=''.join(sections),count=str(count))
+    data=dict(date=now.strftime('%Y.%m.%d · %H:%M'),nav=''.join(nav),feed=fill_photos(''.join(sections),sample),count=str(count))
     folder=Path('archive')
     if not sample:
         folder.mkdir(exist_ok=True)
@@ -35,6 +61,7 @@ def publish(now,nav,sections,count,sample):
             return f'<a aria-label="{label}" href="{days[j]}.html">{icon}</a>' if 0<=j<len(days) else f'<span aria-disabled="true">{icon}</span>'
         picker=arrow(i+1,'上一期','‹')+f'<select aria-label="选择日期">{options}</select>'+arrow(i-1,'下一期','›')
         fields=dict(issues[d],picker=picker)
+        fields['feed']=re.sub(r'<div class="art"><svg.*?</svg>(.*?)</div>',lambda m: '<div class="art">'+m[1].replace('this.remove()', 'this.parentElement.remove()')+'</div>' if m[1] else '',fields['feed'],flags=re.S)
         page=re.sub('@(picker|date|count|nav|feed)',lambda m:fields[m[1]],template)
         page=re.sub(r'<a href="https?://[^"]+"(?! target=)', lambda m:m[0]+' target="_blank" rel="noopener noreferrer"',page)
         (out/(d+'.html')).write_text(page)

@@ -59,7 +59,7 @@ for key,label in [('aihot','人工智能'),('importnews','要闻'),('news','科�
         extra=f'<a href="{escape(link)}" target="_blank" rel="noopener noreferrer">AIHOT 详情 ↗</a>　' if original!=link else '' 
         seen.add(title)
         target=rows if featured else more
-        target.append(f'<article>{picture(key,title,desc)}<div><small>{source} · {stamp:%m/%d %H:%M}</small><h4><a href="{escape(original)}" target="_blank" rel="noopener noreferrer">{escape(title)}</a></h4><p>{escape(excerpt)}</p><div class="links">{extra}<a href="{escape(original)}" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></div></div></article>')
+        target.append(f'<article>{picture(original,desc)}<div><small>{source} · {stamp:%m/%d %H:%M}</small><h4><a href="{escape(original)}" target="_blank" rel="noopener noreferrer">{escape(title)}</a></h4><p>{escape(excerpt)}</p><div class="links">{extra}<a href="{escape(original)}" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></div></div></article>')
     total=len(rows)+len(more)
     print(label,len(items),len(rows),len(more))
     if more:
