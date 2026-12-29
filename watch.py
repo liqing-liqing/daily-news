@@ -12,7 +12,7 @@ def observation(now, sample):
     for key,url,name,case in [
         ('psychology.xml','https://www.sciencedaily.com/rss/mind_brain/psychology.xml','行为研究 · ScienceDaily 报道',
         '<b>更能察觉错误，就会少犯错吗？</b><p>据报道，20 分钟冥想后，与识别错误有关的脑活动增强了。这个指标不能直接说明日常出错次数减少。设计学习工具时，可以分别记录学生是否发现错题，以及下一次能否独立答对。</p><a href="https://www.sciencedaily.com/releases/2026/12/261221234333.htm">查看研究报道 ↗</a>'),
-        ('show','https://hnrss.org/show','新品方案 · Show HN 自述',
+        ('show','https://hnrss.org/show?count=100','新品方案 · Show HN 自述',
         '<b>养一只像素宠物，会让人更愿意运动吗？</b><p>Helio Hub 是一款在手机本地处理数据的健康应用，用像素宠物的成长呈现进展。判断这种设计有没有用，可以看几周后用户的活动量有没有增加。仅凭打开次数无法得出结论。</p><a href="https://news.ycombinator.com/item?id=51103008">查看产品发布帖 ↗</a>')]:
         result.append(f'<h3>{name}</h3><article>案例 · {case}</article>')
         rows=[]
