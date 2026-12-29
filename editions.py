@@ -36,5 +36,6 @@ def publish(now,nav,sections,count,sample):
         picker=arrow(i+1,'上一期','‹')+f'<select aria-label="选择日期">{options}</select>'+arrow(i-1,'下一期','›')
         fields=dict(issues[d],picker=picker)
         page=re.sub('@(picker|date|count|nav|feed)',lambda m:fields[m[1]],template)
+        page=re.sub(r'<a href="https?://[^"]+"(?! target=)', lambda m:m[0]+' target="_blank" rel="noopener noreferrer"',page)
         (out/(d+'.html')).write_text(page)
         if not i: (out/'index.html').write_text(page)

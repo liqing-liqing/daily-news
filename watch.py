@@ -16,7 +16,7 @@ def observation(now, sample):
         ('show','https://hnrss.org/show?count=100','新品方案 · Show HN 自述',
         '<b>养一只像素宠物，会让人更愿意运动吗？</b><p>Helio Hub 是一款在手机本地处理数据的健康应用，用像素宠物的成长呈现进展。判断这种设计有没有用，可以看几周后用户的活动量有没有增加。仅凭打开次数无法得出结论。</p><a href="https://news.ycombinator.com/item?id=51103008">查看产品发布帖 ↗</a>')]:
         case=case.replace('<b>','<details><summary>').replace('</b>','</summary>')
-        result.append(f'<h3>常驻案例 · {name}</h3>{case}</details>')
+        result.append(f'<h3>{name}</h3>{case}</details>')
         rows=[]
         try:
             data=Path('/tmp/'+key+'.rss').read_bytes() if sample else subprocess.check_output(['curl','-fsSL','--max-time','20','--retry','1',url])
@@ -41,10 +41,10 @@ def radar(items, now):
         ('51103203','jokkebk','把老式电脑搬进 Mac 终端','在 Mac 终端里重现 VT100 等老设备的外观。','如果给写作软件做一台虚拟打字机，哪些操作也应该跟着变？'),
         ('51103123','vmskonakanchi','让建筑图纸留在浏览器里','ProofTakeoff 让用户在浏览器本地从 PDF 图纸中提取工程量。','找一种不方便上传的文件，试着把处理步骤搬到用户电脑上。'),
         ('51102823','gemma76','给 AI 一个设计画布','SkyCanvasPro 为 AI 智能体提供兼容 Figma 的画布。','能否让人直接在草图上圈出要改的部分，省去用文字描述位置的步骤？')]
-    out=['<section id="radar"><h2>全球产品与创意雷达</h2><h3>常驻案例 · Show HN</h3>']
+    out=['<section id="radar"><h2>全球产品与创意雷达</h2><h3>产品实验 · Show HN</h3>']
     for ident,author,title,idea,question in cases:
         out.append(f'<details><summary>{title}</summary><p>{idea}</p><p><b>借鉴思路</b>　{question}</p><a href="https://news.ycombinator.com/item?id={ident}">{author} 的发布帖 ↗</a></details>')
-    out.append('<h3>常驻案例 · 影像与交互 · GitHub 项目自述</h3>')
+    out.append('<h3>影像与交互 · GitHub 项目自述</h3>')
     for repo,title,idea,question in [
         ('fournarin/claymation','随手画，变成黏土定格动画','用 three.js 把手绘图形变成会动的黏土造型。','儿童画画工具能否让孩子画完主角，再给它编一段故事？'),
         ('EddizEge/nobody','一张能从 8 岁拖到 90 岁的脸','在浏览器里拖动年龄、捏脸或改变天气，看虚拟人物实时变化。','把抽象的数值变成肉眼可见的变化，能不能帮助学生理解时间尺度？'),

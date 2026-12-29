@@ -12,7 +12,7 @@ seen=set()
 from selection import select
 from editions import picture,publish
 urls=set()
-for key,label in [('aihot','人工智能'),('news','科技'),('china','国内'),('world','国际'),('finance','经济'),('society','社会')]:
+for key,label in [('aihot','人工智能'),('importnews','要闻'),('news','科技'),('china','国内'),('world','国际'),('finance','经济'),('society','社会')]:
     tech=key=='news'
     base='https://www.ithome.com/' if tech else 'https://www.chinanews.com.cn/'
     source='IT之家' if tech else '中国新闻网'
@@ -50,18 +50,24 @@ for key,label in [('aihot','人工智能'),('news','科技'),('china','国内'),
         priority=tech and bool(re.search('AI|智能|模型|软件|应用|微信|支付|浏览器|开源|系统|平台|开发|互联网|算法|数据|微软|谷歌|字节|App|代码',title,re.I))
         stories[title]=(priority,stamp,link,excerpt,original,desc)
     rows=[]
+    more=[]
     for title,(_,stamp,link,excerpt,original,desc) in sorted(stories.items(),key=lambda x:x[1][:2],reverse=True):
-        reason=select(key,title)
-        if not reason: continue
+        featured=key in ('aihot','importnews') or select(key,title+' '+excerpt)
+        if not featured and re.search('爆料|促销|疑似|传闻',title): continue
         if original in urls: continue
         urls.add(original)
         extra=f'<a href="{escape(link)}" target="_blank" rel="noopener noreferrer">AIHOT 详情 ↗</a>　' if original!=link else '' 
         seen.add(title)
-        rows.append(f'<article>{picture(key,title,desc)}<div><small>{source} · {stamp:%m/%d %H:%M}</small><h4><a href="{escape(original)}" target="_blank" rel="noopener noreferrer">{escape(title)}</a></h4><p>{escape(excerpt)}</p><div class="links">{extra}<a href="{escape(original)}" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></div></div></article>')
-    print(label,len(rows))
+        target=rows if featured else more
+        target.append(f'<article>{picture(key,title,desc)}<div><small>{source} · {stamp:%m/%d %H:%M}</small><h4><a href="{escape(original)}" target="_blank" rel="noopener noreferrer">{escape(title)}</a></h4><p>{escape(excerpt)}</p><div class="links">{extra}<a href="{escape(original)}" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></div></div></article>')
+    total=len(rows)+len(more)
+    print(label,len(items),len(rows),len(more))
+    if more:
+        if not rows: rows.append(more.pop(0))
+        if more: rows.append(f'<details class="more"><summary>更多{label} · {len(more)} 条</summary>' + ''.join(more) + '</details>')
     if not rows: continue
-    nav.append(f'<a href="#{key}">{label} {len(rows)}</a>')
-    sections.append(f'<section id="{key}"><h2>{label} <small>{len(rows)}</small></h2>'+(''.join(rows) or '本期暂无入选内容')+'</section>')
+    nav.append(f'<a href="#{key}">{label} {total}</a>')
+    sections.append(f'<section id="{key}"><h2>{label} <small>{total}</small></h2>'+(''.join(rows) or '本期暂无入选内容')+'</section>')
 if not seen: raise SystemExit('No recent stories')
 from watch import observation
 nav.append('<a href="#radar">创意雷达</a><a href="#watch">产品观察</a>')
