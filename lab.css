@@ -1,0 +1,25 @@
+body{background:#f7f8f5;color:#183732;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}button:focus-visible,a:focus-visible{outline:2px solid #c5572a}
+.tools,.switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.tools{margin:14px 0}.tools button,#download,.tools input,textarea{border:1px solid #ccd7d2;background:white;border-radius:7px;padding:7px 12px}
+.tools input{flex:1;min-width:180px}
+.switch strong{margin-right:10px}.switch button{color:#d3e6dc;border-radius:5px;padding:4px 9px}
+.switch [aria-pressed=true]{background:#d6efb4;color:#14392e}
+#lab{background:linear-gradient(110deg,#103d35,#18534b);color:#fff;border-radius:12px;padding:16px 20px;margin:0 0 16px}
+.study{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:22px;margin-top:14px;border-top:1px solid #ffffff36;padding-top:12px}
+.study div+div{border-left:1px solid #ffffff36;padding-left:20px}
+.study small,.study a{color:#d6efb4;font-size:12px}
+.study p{color:#f3f8f5;margin:5px 0;font-size:14px;line-height:1.6}
+.study h3{font-size:18px;color:white;margin:4px 0;font-weight:650}
+article{position:relative;background:white;border-radius:8px;border:1px solid #e0e6df;padding:13px 40px 13px 14px;align-items:start}
+section:not([hidden]):has(>article),.more[open]{gap:9px 12px}h2{margin-bottom:6px}
+.star{position:absolute;right:7px;top:6px;font-size:21px;color:#52736c;padding:2px 4px}
+.star[aria-pressed=true]{color:#b9581d}
+.compact article p,.compact .art,.compact article .links{display:none}
+.compact article:not([hidden]){display:block;padding-block:6px}
+.compact article h4{margin:1px 0}.compact h4 a{font-size:15px}
+[hidden]{display:none!important}
+#saved{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(410px,100%),1fr));gap:12px}
+textarea{box-sizing:border-box;width:100%;font:inherit;font-size:14px;resize:vertical}
+#status{font-size:14px;color:#755330}
+@media(max-width:959px){article{margin-bottom:7px}.study{grid-template-columns:1fr;gap:7px}.study div+div{border:0;padding:0}.study p{margin:0}.study h3{font-size:16px}#lab{padding:12px}.switch{gap:3px}.switch button{padding:5px}.tools input{flex-basis:100%}.switch strong{width:100%}}

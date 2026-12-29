@@ -74,4 +74,9 @@ from watch import observation
 for key,label,section in observation(now,"--sample" in sys.argv,selected):
     nav.append(f'<a href="#{key}">{label}</a>')
     sections.append(section)
+from studio import signals
+trends=signals(now,"--sample" in sys.argv)
+if trends:
+    sections.insert(0,trends)
+    nav.insert(0,'<a href="#signals">需求线索</a>')
 publish(now,nav,sections,len(seen),"--sample" in sys.argv)

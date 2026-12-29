@@ -53,6 +53,8 @@ def publish(now,nav,sections,count,sample):
     issues[day]=data
     days=sorted(issues,reverse=True)
     template=Path('template.html').read_text()
+    for slot,file in [('styles','lab.css'),('studio','lab.html'),('scripts','lab.js')]:
+        template=template.replace('@'+slot,Path(file).read_text())
     out=Path('dist')
     out.mkdir(exist_ok=True)
     for i,d in enumerate(days):
