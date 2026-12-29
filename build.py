@@ -28,7 +28,11 @@ for key,label in [('aihot','AI 前沿'),('news','科技动态')]:
     except (ET.ParseError,subprocess.CalledProcessError) as exc:
         print(key,exc)
         items=[]
-    if key=='aihot': selected=items.copy()
+    if key=='aihot':
+        from aihot_feed import supplement
+        if '--sample' not in sys.argv:
+            items=supplement(items,now)
+        selected=items.copy()
     for item in items:
         title=item.findtext('title','').strip()
         link=item.findtext('link','').strip()
@@ -66,7 +70,8 @@ for key,label in [('aihot','AI 前沿'),('news','科技动态')]:
     if more:
         if not rows: rows.append(more.pop(0))
         if more: rows.append(f'<details class="more"><summary>更多{label} · {len(more)} 条</summary>' + ''.join(more) + '</details>')
-    if not rows: rows.append("<p>暂无近期内容</p>")
+    if not rows:
+        rows.append('<p>暂未获取到近期精选 · <a href="https://aihot.news/">查看 AIHOT ↗</a></p>' if key=='aihot' else '<p>暂无近期内容</p>')
     nav.append(f'<a href="#{key}">{label} {total}</a>')
     sections.append(f'<section id="{key}"><h2>{label} <small>{total}</small></h2>'+(''.join(rows) or '本期暂无入选内容')+'</section>')
 if not seen: raise SystemExit('No recent stories')

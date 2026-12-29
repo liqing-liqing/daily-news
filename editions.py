@@ -64,10 +64,11 @@ def publish(now,nav,sections,count,sample):
         template=template.replace('@'+slot,Path(file).read_text())
     out=Path('dist')
     out.mkdir(exist_ok=True)
+    def route(d):return 'index.html' if d==days[0] else d+'.html'
     for i,d in enumerate(days):
-        options=''.join(f'<option value="{s}.html" {"selected" if s==d else ""}>{s}{" · 最新" if s==days[0] else ""}</option>' for s in days)
+        options=''.join(f'<option value="{route(s)}" {"selected" if s==d else ""}>{s}{" · 最新" if s==days[0] else ""}</option>' for s in days)
         def arrow(j,label,icon):
-            return f'<a aria-label="{label}" href="{days[j]}.html">{icon}</a>' if 0<=j<len(days) else f'<span aria-disabled="true">{icon}</span>'
+            return f'<a aria-label="{label}" href="{route(days[j])}">{icon}</a>' if 0<=j<len(days) else f'<span aria-disabled="true">{icon}</span>'
         picker=arrow(i+1,'上一期','‹')+f'<select aria-label="选择日期">{options}</select>'+arrow(i-1,'下一期','›')
         fields=dict(issues[d],picker=picker)
         fields['feed']=re.sub(r'<div class="art"><svg.*?</svg>(.*?)</div>',lambda m: '<div class="art">'+m[1].replace('this.remove()', 'this.parentElement.remove()')+'</div>' if m[1] else '',fields['feed'],flags=re.S)
