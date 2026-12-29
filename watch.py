@@ -8,6 +8,7 @@ def observation(now, sample):
         ('情绪陪伴',r'emotion|loneliness|companion|mood|friendship|empathy|grief'),
         ('学习行为',r'learn(ing)?|education|student|tutor|flashcard|classroom|literacy|study habit'),
         ('心理与习惯',r'focus|attention|habit|stress|anxiety|mindful|meditat|sleep|motivation|mental health|health app|screen time|procrastinat')]
+    launches=[]
     result=['<section id="watch"><h2>产品观察</h2><p>先看人的行为，再看产品怎么回应。以下案例与每日新闻分开计数。</p>']
     for key,url,name,case in [
         ('psychology.xml','https://www.sciencedaily.com/rss/mind_brain/psychology.xml','行为研究 · ScienceDaily 报道',
@@ -18,7 +19,9 @@ def observation(now, sample):
         rows=[]
         try:
             data=Path('/tmp/'+key+'.rss').read_bytes() if sample else subprocess.check_output(['curl','-fsSL','--max-time','20','--retry','1',url])
-            for item in ET.fromstring(data).findall('./channel/item'):
+            items=ET.fromstring(data).findall('./channel/item')
+            if key=='show': launches=items
+            for item in items:
                 title=item.findtext('title','').removeprefix('Show HN: ')
                 link=item.findtext('comments') if key=='show' else item.findtext('link')
                 if not link or not link.startswith(('https://news.ycombinator.com/item?', 'https://www.sciencedaily.com/')) or link.endswith(('51103008','261221234333.htm')): continue
@@ -31,4 +34,27 @@ def observation(now, sample):
         except (OSError,subprocess.CalledProcessError,ET.ParseError,ValueError,TypeError) as error:
             print(error)
         result.append(f'<details><summary>近 30 天英文线索 · {len(rows)} 条</summary>'+(''.join(rows) or '本期暂无匹配内容')+'</details>')
-    return ''.join(result)+'</section>'
+    return radar(launches,now)+''.join(result)+'</section>'
+
+def radar(items, now):
+    cases=[
+        ('51103203','jokkebk','把老式电脑搬进 Mac 终端','在 Mac 终端里重现 VT100 等老设备的外观。','如果给写作软件做一台虚拟打字机，哪些操作也应该跟着变？'),
+        ('51103123','vmskonakanchi','让建筑图纸留在浏览器里','ProofTakeoff 让用户在浏览器本地从 PDF 图纸中提取工程量。','找一种不方便上传的文件，试着把处理步骤搬到用户电脑上。'),
+        ('51102823','gemma76','给 AI 一个设计画布','SkyCanvasPro 为 AI 智能体提供兼容 Figma 的画布。','能否让人直接在草图上圈出要改的部分，省去用文字描述位置的步骤？')]
+    out=['<section id="radar"><h2>全球产品与创意雷达</h2><p>首期选读 · 项目介绍来自 Show HN，借鉴思路为编辑解读。</p>']
+    for ident,author,title,idea,question in cases:
+        out.append(f'<details><summary>{title}</summary><p>{idea}</p><p><b>借鉴思路</b>　{question}</p><a href="https://news.ycombinator.com/item?id={ident}">{author} 的发布帖 ↗</a></details>')
+    links={}
+    for item in items:
+        link=item.findtext('comments','')
+        title=item.findtext('title','')
+        if not link.startswith('https://news.ycombinator.com/item?id=') or not title.startswith('Show HN: '): continue
+        if any(link.endswith(c[0]) for c in cases): continue
+        try: date=parsedate_to_datetime(item.findtext('pubDate')).astimezone(now.tzinfo)
+        except (TypeError,ValueError): continue
+        if not timedelta(0)<=now-date<timedelta(days=7): continue
+        author=item.findtext('{http://purl.org/dc/elements/1.1/}creator','')
+        links[link]=f'<p><small>{date:%m.%d} · {html.escape(author)}</small><br><a href="{html.escape(link)}">{html.escape(title[9:])} ↗</a></p>'
+        if len(links)==17: break
+    out.append(f'<details><summary>近七天更多创意 · {len(links)} 条英文原帖</summary>'+(''.join(links.values()) or '暂无可用帖子')+'</details></section>')
+    return ''.join(out)
