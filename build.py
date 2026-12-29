@@ -12,7 +12,7 @@ seen=set()
 from selection import select
 from editions import picture,publish
 urls=set()
-for key,label in [('aihot','人工智能'),('importnews','要闻'),('news','科技'),('china','国内'),('world','国际'),('finance','经济'),('society','社会')]:
+for key,label in [('aihot','人工智能'),('news','科技')]:
     tech=key=='news'
     base='https://www.ithome.com/' if tech else 'https://www.chinanews.com.cn/'
     source='IT之家' if tech else '中国新闻网'
@@ -52,7 +52,7 @@ for key,label in [('aihot','人工智能'),('importnews','要闻'),('news','科�
     rows=[]
     more=[]
     for title,(_,stamp,link,excerpt,original,desc) in sorted(stories.items(),key=lambda x:x[1][:2],reverse=True):
-        featured=key in ('aihot','importnews') or select(key,title+' '+excerpt)
+        featured=key=='aihot' or select(key,title+' '+excerpt)
         if not featured and re.search('爆料|促销|疑似|传闻',title): continue
         if original in urls: continue
         urls.add(original)
