@@ -44,6 +44,7 @@ function choose(){
  const key=tabs.some(a=>a.hash===location.hash)?location.hash:'#all';
  tabs.forEach(a=>a.toggleAttribute('aria-current',a.hash===key));
  filter(key);
+ document.querySelectorAll(".picker a").forEach(a=>a.hash=key);
  window.scrollTo(0,0)
 }
 tabs.forEach(a=>a.onclick=e=>{e.preventDefault();onShelf=false;refresh();history.pushState(null,'',a.hash);choose()});
