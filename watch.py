@@ -30,7 +30,6 @@ def observation(now, sample):
                 date=parsedate_to_datetime(item.findtext('pubDate')).astimezone(now.tzinfo)
                 if not timedelta(0)<=now-date<timedelta(days=30): continue
                 rows.append(f'<p><small>{date:%m.%d} · {tag}</small><br><a href="{html.escape(link)}">{html.escape(title)} ↗</a></p>')
-                if len(rows)==20: break
         except (OSError,subprocess.CalledProcessError,ET.ParseError,ValueError,TypeError) as error:
             print(error)
         result.append(f'<details><summary>近 30 天英文线索 · {len(rows)} 条</summary>'+(''.join(rows) or '本期暂无匹配内容')+'</details>')
@@ -61,6 +60,5 @@ def radar(items, now):
         if not timedelta(0)<=now-date<timedelta(days=7): continue
         author=item.findtext('{http://purl.org/dc/elements/1.1/}creator','')
         links[link]=f'<p><small>{date:%m.%d} · {html.escape(author)}</small><br><a href="{html.escape(link)}">{html.escape(title[9:])} ↗</a></p>'
-        if len(links)==14: break
     out.append(f'<details><summary>近七天更多创意 · {len(links)} 条英文原帖</summary>'+(''.join(links.values()) or '暂无可用帖子')+'</details></section>')
     return ''.join(out)
