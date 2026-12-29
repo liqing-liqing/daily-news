@@ -44,6 +44,12 @@ def radar(items, now):
     out=['<section id="radar"><h2>全球产品与创意雷达</h2><p>首期选读 · 项目介绍来自 Show HN，借鉴思路为编辑解读。</p>']
     for ident,author,title,idea,question in cases:
         out.append(f'<details><summary>{title}</summary><p>{idea}</p><p><b>借鉴思路</b>　{question}</p><a href="https://news.ycombinator.com/item?id={ident}">{author} 的发布帖 ↗</a></details>')
+    out.append('<h3>影像与交互实验</h3><p>以下功能来自 GitHub 项目说明，尚未实测。</p>')
+    for repo,title,idea,question in [
+        ('fournarin/claymation','随手画，变成黏土定格动画','用 three.js 把手绘图形变成会动的黏土造型。','儿童画画工具能否让孩子画完主角，再给它编一段故事？'),
+        ('EddizEge/nobody','一张能从 8 岁拖到 90 岁的脸','在浏览器里拖动年龄、捏脸或改变天气，看虚拟人物实时变化。','把抽象的数值变成肉眼可见的变化，能不能帮助学生理解时间尺度？'),
+        ('michaelheina/threejs-cinematic-skill-for-agents','把一张图变成实时三维场景','给 AI 智能体一张参考图，用 three.js 构建有镜头感的实时场景。','做产品演示时，能否让用户自己选视角，探索感兴趣的细节？')]:
+        out.append(f'<details><summary>{title}</summary><p>{idea}</p><p><b>借鉴思路</b>　{question}</p><a href="https://github.com/{repo}">{repo.split("/")[0]} 的项目 ↗</a></details>')
     links={}
     for item in items:
         link=item.findtext('comments','')
@@ -55,6 +61,6 @@ def radar(items, now):
         if not timedelta(0)<=now-date<timedelta(days=7): continue
         author=item.findtext('{http://purl.org/dc/elements/1.1/}creator','')
         links[link]=f'<p><small>{date:%m.%d} · {html.escape(author)}</small><br><a href="{html.escape(link)}">{html.escape(title[9:])} ↗</a></p>'
-        if len(links)==17: break
+        if len(links)==14: break
     out.append(f'<details><summary>近七天更多创意 · {len(links)} 条英文原帖</summary>'+(''.join(links.values()) or '暂无可用帖子')+'</details></section>')
     return ''.join(out)
