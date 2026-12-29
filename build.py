@@ -44,5 +44,8 @@ for key,label in [('news','科技'),('china','国内'),('world','国际'),('fina
     nav.append(f'<a href="#{key}">{label} {len(rows)}</a>')
     sections.append(f'<section id="{key}"><h2>{label}　<small>{source}</small></h2>'+(''.join(rows) or '暂无可用的近期报道')+'<p><a href="#top">回到目录 ↑</a></p></section>')
 if not seen: raise SystemExit('No recent stories')
+from watch import observation
+nav.insert(0,'<a href="#watch">产品观察</a>')
+sections.insert(0,observation(now,"--sample" in sys.argv))
 Path('dist').mkdir(exist_ok=True)
 Path('dist/index.html').write_text(Path('template.html').read_text().replace('@date',now.strftime('%Y.%m.%d · %H:%M')).replace('@count',str(len(seen))).replace('@feed',''.join(sections)).replace('@nav',''.join(nav)))
