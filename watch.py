@@ -3,7 +3,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from datetime import datetime,timedelta
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import urlsplit
+import voices
 from html import escape
 
 feeds={
@@ -17,8 +17,6 @@ feeds={
  'pm':('Lenny’s Newsletter','https://www.lennysnewsletter.com/feed'),
  'all':('AIHOT','https://aihot.news/feed/all.xml'),
 }
-people='karpathy AndrewYNg drfeifei sama demishassabis simonw emollick anniemurphypaul AdamMGrant bjfogg nireyal lennysan shreyas levelsio thsottiaux gdb bcherny addyosmani Khazix0918 rohanpaul_ai mustafasuleyman poteto DashHuang elonmusk swyx fchollet ylecun sama simonw'.lower().split()
-platforms={'x.com':'X','twitter.com':'X','bilibili.com':'B 站','b23.tv':'B 站','xiaohongshu.com':'小红书','xhslink.com':'小红书','douyin.com':'抖音','youtube.com':'YouTube'}
 def clean(s):
     return ' '.join(html.unescape(re.sub('<[^>]*>',' ',s)).split())
 
@@ -36,7 +34,7 @@ def observation(now,sample,selected):
     data['all']+=selected
     out=[('radar','创意雷达',radar(data['show'],now))]
     used=set()
-    for key,label,sources in [('education','教育创新',['school','edtech']),('mind','心理与情绪',['mood','psychology.xml']),('product','产品经理',['product','ux','pm']),('voices','名人说',['all'])]:
+    for key,label,sources in [('education','教育创新',['school','edtech']),('mind','心理与情绪',['mood','psychology.xml']),('product','产品经理',['product','ux','pm'])]:
         rows=[]
         for source in sources:
             for item in data[source]:
@@ -48,20 +46,7 @@ def observation(now,sample,selected):
                     raw=item.findtext('pubDate')
                     date=(parsedate_to_datetime(raw) if raw else datetime.fromisoformat(item.findtext('{*}date'))).astimezone(now.tzinfo)
                 except (ValueError,TypeError): continue
-                if not timedelta(0)<=now-date<timedelta(days=7 if key=='voices' else 30): continue
-                if key=='voices':
-                    match=re.search(r'href="(https://[^"]+)">阅读原文',desc)
-                    if not match: continue
-                    link=html.unescape(match[1])
-                    u=urlsplit(link)
-                    platform=next((v for h,v in platforms.items() if u.hostname==h or (u.hostname or '').endswith('.'+h)),None)
-                    author=re.search(r'\(([^()]+)\)',item.findtext('author',''))
-                    if not platform or not author: continue
-                    if platform=='X':
-                        handle=re.fullmatch(r'/([\w]+)/status/\d+/?',u.path)
-                        if not handle or handle[1].lower() not in people: continue
-                    tag=f'{platform} · {author[1]} · AIHOT 收录'
-                    desc=desc.split('</p>')[0]
+                if not timedelta(0)<=now-date<timedelta(days=30): continue
                 if source=='psychology.xml' and not re.search('mental|anxiety|habit|sleep|emotion|focus|attention|stress|mood|motivation|social|lonel|happiness',title,re.I):continue
                 if not title or link in used or not link.startswith('https://'):continue
                 used.add(link)
@@ -71,6 +56,7 @@ def observation(now,sample,selected):
         print(label,len(rows))
         body=''.join(row for _,row in sorted(rows,reverse=True))
         out.append((key,label,f'<section id="{key}"><h2>{label} <small>{len(rows)}</small></h2>'+(body or '<p>暂无可核实的新内容</p>')+'</section>'))
+    out.append(("voices","名人说",voices.render(now,sample,data["all"])))
     return out
 
 def radar(items, now):
