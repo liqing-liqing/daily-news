@@ -23,3 +23,12 @@ section:not([hidden]):has(>article),.more[open]{gap:9px 12px}h2{margin-bottom:6p
 textarea{box-sizing:border-box;width:100%;font:inherit;font-size:14px;resize:vertical}
 #status{font-size:14px;color:#755330}
 @media(max-width:959px){article{margin-bottom:7px}.study{grid-template-columns:1fr;gap:7px}.study div+div{border:0;padding:0}.study p{margin:0}.study h3{font-size:16px}#lab{padding:12px}.switch{gap:3px}.switch button{padding:5px}.tools input{flex-basis:100%}.switch strong{width:100%}}
+@media(max-width:660px){
+header small{max-width:none;font-size:11px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:1px}
+nav a{padding:2px 0;font-size:13px}
+.tools{margin:8px 0;gap:4px}.tools input{flex:1;min-width:90px;padding:6px}.tools button{font-size:12px;padding:7px}
+.switch strong{width:auto;margin-right:auto;font-size:13px}.switch button{font-size:13px;padding:4px}
+.study{margin-top:7px;padding-top:7px}.study p{font-size:13px}.study small{margin-right:6px}
+.study div+div p{display:inline}#lab{margin-bottom:8px}
+}

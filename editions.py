@@ -64,7 +64,7 @@ def publish(now,nav,sections,count,sample):
         picker=arrow(i+1,'上一期','‹')+f'<select aria-label="选择日期">{options}</select>'+arrow(i-1,'下一期','›')
         fields=dict(issues[d],picker=picker)
         fields['feed']=re.sub(r'<div class="art"><svg.*?</svg>(.*?)</div>',lambda m: '<div class="art">'+m[1].replace('this.remove()', 'this.parentElement.remove()')+'</div>' if m[1] else '',fields['feed'],flags=re.S)
-        fields['feed']=re.sub(r'(<small>[^<]+</small><h4>.*?</h4><p>.*?</p>)(<div class="links">.*?</div>)',r'\2\1',fields['feed'])
+        fields['feed']=re.sub(r'(<small>[^<]+</small><h4>(?:(?!</h4>).)*</h4><p>[^<]*</p>)(<div class="links">.*?</div>)',r'\2\1',fields['feed'])
         page=re.sub('@(picker|date|count|nav|feed)',lambda m:fields[m[1]],template)
         page=re.sub(r'<a href="https?://[^"]+"(?! target=)', lambda m:m[0]+' target="_blank" rel="noopener noreferrer"',page)
         (out/(d+'.html')).write_text(page)
