@@ -12,7 +12,7 @@ seen=set()
 from selection import select
 from editions import picture,publish
 urls=set()
-for key,label in [('aihot','人工智能'),('news','科技')]:
+for key,label in [('aihot','AI 前沿'),('news','科技动态')]:
     tech=key=='news'
     base='https://www.ithome.com/' if tech else 'https://www.chinanews.com.cn/'
     source='IT之家' if tech else '中国新闻网'
@@ -28,6 +28,7 @@ for key,label in [('aihot','人工智能'),('news','科技')]:
     except (ET.ParseError,subprocess.CalledProcessError) as exc:
         print(key,exc)
         items=[]
+    if key=='aihot': selected=items.copy()
     for item in items:
         title=item.findtext('title','').strip()
         link=item.findtext('link','').strip()
@@ -65,11 +66,12 @@ for key,label in [('aihot','人工智能'),('news','科技')]:
     if more:
         if not rows: rows.append(more.pop(0))
         if more: rows.append(f'<details class="more"><summary>更多{label} · {len(more)} 条</summary>' + ''.join(more) + '</details>')
-    if not rows: continue
+    if not rows: rows.append("<p>暂无近期内容</p>")
     nav.append(f'<a href="#{key}">{label} {total}</a>')
     sections.append(f'<section id="{key}"><h2>{label} <small>{total}</small></h2>'+(''.join(rows) or '本期暂无入选内容')+'</section>')
 if not seen: raise SystemExit('No recent stories')
 from watch import observation
-nav.append('<a href="#radar">创意雷达</a><a href="#watch">产品观察</a>')
-sections.append(observation(now,"--sample" in sys.argv))
+for key,label,section in observation(now,"--sample" in sys.argv,selected):
+    nav.append(f'<a href="#{key}">{label}</a>')
+    sections.append(section)
 publish(now,nav,sections,len(seen),"--sample" in sys.argv)

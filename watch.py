@@ -1,40 +1,77 @@
 import re,html,subprocess,xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from datetime import timedelta
+from datetime import datetime,timedelta
+from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlsplit
+from html import escape
 
-def observation(now, sample):
-    topics=[
-        ('情绪陪伴',r'emotion|loneliness|companion|mood|friendship|empathy|grief'),
-        ('学习行为',r'learn(ing)?|education|student|tutor|flashcard|classroom|literacy|study habit'),
-        ('心理与习惯',r'focus|attention|habit|stress|anxiety|mindful|meditat|sleep|motivation|mental health|health app|screen time|procrastinat')]
-    launches=[]
-    result=['<section id="watch"><h2>产品观察</h2>']
-    for key,url,name,case in [
-        ('psychology.xml','https://www.sciencedaily.com/rss/mind_brain/psychology.xml','行为研究 · ScienceDaily 报道',
-        '<b>更能察觉错误，就会少犯错吗？</b><p>据报道，20 分钟冥想后，与识别错误有关的脑活动增强了。这个指标不能直接说明日常出错次数减少。设计学习工具时，可以分别记录学生是否发现错题，以及下一次能否独立答对。</p><a href="https://www.sciencedaily.com/releases/2026/12/261221234333.htm">查看研究报道 ↗</a>'),
-        ('show','https://hnrss.org/show?count=100','新品方案 · Show HN 自述',
-        '<b>养一只像素宠物，会让人更愿意运动吗？</b><p>Helio Hub 是一款在手机本地处理数据的健康应用，用像素宠物的成长呈现进展。判断这种设计有没有用，可以看几周后用户的活动量有没有增加。仅凭打开次数无法得出结论。</p><a href="https://news.ycombinator.com/item?id=51103008">查看产品发布帖 ↗</a>')]:
-        case=case.replace('<b>','<details><summary>').replace('</b>','</summary>')
-        result.append(f'<h3>{name}</h3>{case}</details>')
-        rows=[]
+feeds={
+ 'show':('Show HN','https://hnrss.org/show?count=100'),
+ 'school':('EdSurge','https://www.edsurge.com/articles_rss'),
+ 'edtech':('教育技术','https://www.educatorstechnology.com/feed'),
+ 'mood':('伯克利 Greater Good','https://greatergood.berkeley.edu/site/rss'),
+ 'psychology.xml':('ScienceDaily','https://www.sciencedaily.com/rss/mind_brain/psychology.xml'),
+ 'product':('Product Talk','https://www.producttalk.org/feed/'),
+ 'ux':('NN/g','https://www.nngroup.com/feed/rss/'),
+ 'pm':('Lenny’s Newsletter','https://www.lennysnewsletter.com/feed'),
+ 'all':('AIHOT','https://aihot.news/feed/all.xml'),
+}
+people='karpathy AndrewYNg drfeifei sama demishassabis simonw emollick anniemurphypaul AdamMGrant bjfogg nireyal lennysan shreyas levelsio thsottiaux gdb bcherny addyosmani Khazix0918 rohanpaul_ai mustafasuleyman poteto DashHuang elonmusk swyx fchollet ylecun sama simonw'.lower().split()
+platforms={'x.com':'X','twitter.com':'X','bilibili.com':'B 站','b23.tv':'B 站','xiaohongshu.com':'小红书','xhslink.com':'小红书','douyin.com':'抖音','youtube.com':'YouTube'}
+def clean(s):
+    return ' '.join(html.unescape(re.sub('<[^>]*>',' ',s)).split())
+
+def observation(now,sample,selected):
+    def read(k):
         try:
-            data=Path('/tmp/'+key+'.rss').read_bytes() if sample else subprocess.check_output(['curl','-fsSL','--max-time','20','--retry','1',url])
-            items=ET.fromstring(data).findall('./channel/item')
-            if key=='show': launches=items
-            for item in items:
-                title=item.findtext('title','').removeprefix('Show HN: ')
-                link=item.findtext('comments') if key=='show' else item.findtext('link')
-                if not link or not link.startswith(('https://news.ycombinator.com/item?', 'https://www.sciencedaily.com/')) or link.endswith(('51103008','261221234333.htm')): continue
-                tag=next((t for t,r in topics if re.search(r,title,re.I)),None)
-                if not tag or re.search('machine learning|deep learning',title,re.I): continue
-                date=parsedate_to_datetime(item.findtext('pubDate')).astimezone(now.tzinfo)
-                if not timedelta(0)<=now-date<timedelta(days=30): continue
-                rows.append(f'<p><small>{date:%m.%d} · {tag}</small><br><a href="{html.escape(link)}">{html.escape(title)} ↗</a></p>')
-        except (OSError,subprocess.CalledProcessError,ET.ParseError,ValueError,TypeError) as error:
-            print(error)
-        result.append(f'<details><summary>近 30 天英文线索 · {len(rows)} 条</summary>'+(''.join(rows) or '本期暂无匹配内容')+'</details>')
-    return radar(launches,now)+''.join(result)+'</section>'
+            path='/tmp/all.xml' if k=='all' else '/tmp/'+k+'.rss'
+            data=Path(path).read_bytes() if sample else subprocess.check_output(['curl','--compressed','-fsSL','--max-time','15','--retry','1',feeds[k][1]])
+            return ET.fromstring(data).findall('./channel/item')
+        except (OSError,subprocess.CalledProcessError,ET.ParseError) as err:
+            print(k,err)
+            return []
+    with ThreadPoolExecutor(4) as pool:
+        data=dict(zip(feeds,pool.map(read,feeds)))
+    data['all']+=selected
+    out=[('radar','创意雷达',radar(data['show'],now))]
+    used=set()
+    for key,label,sources in [('education','教育创新',['school','edtech']),('mind','心理与情绪',['mood','psychology.xml']),('product','产品经理',['product','ux','pm']),('voices','名人说',['all'])]:
+        rows=[]
+        for source in sources:
+            for item in data[source]:
+                title=clean(item.findtext('title',''))
+                link=item.findtext('link','').strip()
+                desc=item.findtext('description','')
+                tag=feeds[source][0]
+                try:
+                    raw=item.findtext('pubDate')
+                    date=(parsedate_to_datetime(raw) if raw else datetime.fromisoformat(item.findtext('{*}date'))).astimezone(now.tzinfo)
+                except (ValueError,TypeError): continue
+                if not timedelta(0)<=now-date<timedelta(days=7 if key=='voices' else 30): continue
+                if key=='voices':
+                    match=re.search(r'href="(https://[^"]+)">阅读原文',desc)
+                    if not match: continue
+                    link=html.unescape(match[1])
+                    u=urlsplit(link)
+                    platform=next((v for h,v in platforms.items() if u.hostname==h or (u.hostname or '').endswith('.'+h)),None)
+                    author=re.search(r'\(([^()]+)\)',item.findtext('author',''))
+                    if not platform or not author: continue
+                    if platform=='X':
+                        handle=re.fullmatch(r'/([\w]+)/status/\d+/?',u.path)
+                        if not handle or handle[1].lower() not in people: continue
+                    tag=f'{platform} · {author[1]} · AIHOT 收录'
+                    desc=desc.split('</p>')[0]
+                if source=='psychology.xml' and not re.search('mental|anxiety|habit|sleep|emotion|focus|attention|stress|mood|motivation|social|lonel|happiness',title,re.I):continue
+                if not title or link in used or not link.startswith('https://'):continue
+                used.add(link)
+                excerpt=clean(desc)
+                excerpt=excerpt[:160]+('…' if len(excerpt)>160 else '')
+                rows.append((date,f'<article><div><small>{escape(tag)} · {date:%m/%d}</small><h4><a href="{escape(link)}">{escape(title)} ↗</a></h4><p>{escape(excerpt)}</p></div></article>'))
+        print(label,len(rows))
+        body=''.join(row for _,row in sorted(rows,reverse=True))
+        out.append((key,label,f'<section id="{key}"><h2>{label} <small>{len(rows)}</small></h2>'+(body or '<p>暂无可核实的新内容</p>')+'</section>'))
+    return out
 
 def radar(items, now):
     cases=[

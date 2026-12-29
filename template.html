@@ -37,6 +37,7 @@ article small,.links a{font-size:11px}.links{margin:0}h4 a{font-size:15px}
 document.querySelector('select').onchange=e=>location.assign(e.target.value+location.hash);
 const tabs=[...document.querySelectorAll('nav a')],sections=[...document.querySelectorAll('section')];
 function choose(){
+ if(location.hash==="#watch") history.replaceState(null,"","#product");
  const key=tabs.some(a=>a.hash===location.hash)?location.hash:'#all';
  tabs.forEach(a=>a.toggleAttribute('aria-current',a.hash===key));
  sections.forEach(s=>s.hidden=key!=='#all'&&'#'+s.id!==key);
