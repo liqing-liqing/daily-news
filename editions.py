@@ -44,8 +44,11 @@ def fill_photos(feed,sample):
 
 def publish(now,nav,sections,count,sample):
     day=now.date().isoformat()
-    data=dict(date=now.strftime('%Y.%m.%d · %H:%M'),nav=''.join(nav),feed=fill_photos(''.join(sections),sample),count=str(count))
+    from fresh import dedup
+    raw,menu,count=dedup(day,Path("archive"),"".join(sections),"".join(nav))
+    data=dict(date=now.strftime("%Y.%m.%d · %H:%M"),nav=menu,feed=fill_photos(raw,sample),count=str(count))
     folder=Path('archive')
+    if not sample and not count and '<article' not in raw: raise SystemExit('No new edition')
     if not sample:
         folder.mkdir(exist_ok=True)
         (folder/(day+'.json')).write_text(json.dumps(data,ensure_ascii=False))

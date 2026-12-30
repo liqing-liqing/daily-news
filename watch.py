@@ -3,7 +3,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from datetime import datetime,timedelta
 from concurrent.futures import ThreadPoolExecutor
-import voices
+import voices,monitor
 from html import escape
 
 feeds={
@@ -56,7 +56,9 @@ def observation(now,sample,selected):
         print(label,len(rows))
         body=''.join(row for _,row in sorted(rows,reverse=True))
         out.append((key,label,f'<section id="{key}"><h2>{label} <small>{len(rows)}</small></h2>'+(body or '<p>暂无可核实的新内容</p>')+'</section>'))
-    out.append(("voices","名人说",voices.render(now,sample,data["all"])))
+    social=[*voices.feed_posts(now,data['all']),*(p for p in voices.board_posts(now,sample) if p[1].casefold() in monitor.names)]
+    if not sample:social.extend(voices.direct(now))
+    out.append(("voices","创作者动态",monitor.build(now,sample,data,social)))
     return out
 
 def radar(items, now):

@@ -1,0 +1,53 @@
+宝玉|https://baoyu.io/feed.xml
+Simon Willison|https://simonwillison.net/atom/everything/
+Ethan Mollick|https://www.oneusefulthing.org/feed
+Cal Newport|https://calnewport.com/feed/
+Addy Osmani|https://addyosmani.com/rss.xml
+Lenny Rachitsky|https://www.lennysnewsletter.com/feed
+Teresa Torres|https://www.producttalk.org/feed/
+Elena Verna|https://www.elenaverna.com/feed
+Anne-Laure Le Cunff|https://nesslabs.com/feed
+Tiago Forte|https://fortelabs.com/feed/
+Andrej Karpathy|https://karpathy.github.io/feed.xml
+Daniel Shiffman|https://www.youtube.com/feeds/videos.xml?channel_id=UCvjgXvBlbQiydffZU7m1_aw
+Grant Sanderson|https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw
+Derek Muller|https://www.youtube.com/feeds/videos.xml?channel_id=UCHnyfMqiRRG1u-2MsSQLbXA
+Mark Rober|https://www.youtube.com/feeds/videos.xml?channel_id=UCY1kMZp36IQSyNx_9h4mpCg
+阮一峰|https://www.ruanyifeng.com/blog/atom.xml
+少楠|https://www.pmthinking.com/feed
+Pieter Levels|https://levels.io/rss/
+Tony Dinh|https://news.tonydinh.com/feed
+Marc Lou|https://marclou.beehiiv.com/feed
+Rob Walling|https://robwalling.com/feed/
+Justin Jackson|https://justinjackson.ca/feed
+Jason Fried|https://world.hey.com/jason/feed.atom
+David Heinemeier Hansson|https://world.hey.com/dhh/feed.atom
+John Cutler|https://cutlefish.substack.com/feed
+Julie Zhuo|https://joulee.substack.com/feed
+Aakash Gupta|https://www.news.aakashg.com/feed
+Pawel Huryn|https://www.productcompass.pm/feed
+Gergely Orosz|https://newsletter.pragmaticengineer.com/feed
+James Clear|https://jamesclear.com/feed
+Nir Eyal|https://www.nirandfar.com/feed/
+Adam Grant|https://adamgrant.substack.com/feed
+Oliver Burkeman|https://www.oliverburkeman.com/blog-feed.xml
+Scott Young|https://www.scotthyoung.com/blog/feed/
+Dan Meyer|https://danmeyer.substack.com/feed
+Chip Huyen|https://huyenchip.com/feed.xml
+Hamel Husain|https://hamel.dev/index.xml
+Nathan Lambert|https://www.interconnects.ai/feed
+Sebastian Raschka|https://magazine.sebastianraschka.com/feed
+Eugene Yan|https://eugeneyan.com/rss.xml
+Julia Evans|https://jvns.ca/atom.xml
+Armin Ronacher|https://lucumr.pocoo.org/feed.atom
+Martin Fowler|https://martinfowler.com/feed.atom
+Mitchell Hashimoto|https://mitchellh.com/feed.xml
+Josh Comeau|https://www.joshwcomeau.com/rss.xml
+Lea Verou|https://lea.verou.me/feed.xml
+Brad Frost|https://bradfrost.com/feed/
+Steph Ango|https://stephango.com/feed.xml
+Maggie Appleton|https://maggieappleton.com/rss.xml
+Dan Shipper|https://every.to/chain-of-thought/feed.xml
+张鑫旭|https://www.zhangxinxu.com/wordpress/feed/
+Sam Altman|https://blog.samaltman.com/posts.atom
+Bartosz Ciechanowski|https://ciechanow.ski/atom.xml

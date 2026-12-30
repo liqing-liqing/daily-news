@@ -34,7 +34,7 @@ const cards=[];
 function classify(card,id){
  const t=card.querySelector('h4,summary')?.textContent||'';
  if(id==='signals'||/用户反馈|痛点|家长不|困扰/.test(t))return types[1];
- if(/研究发现|研究表明|实验结果|元分析/.test(t)||card.textContent.includes('科学日报 ·'))return types[0];
+ if(/研究发现|研究表明|实验结果|元分析/.test(t+' '+(card.querySelector('p')?.textContent||'')))return types[0];
  if(/教程|方法|技巧|如何|怎么|工作流|指南|实践|入门|策略/.test(t))return types[3];
  if(id==='radar'||/产品|推出|上线|试用|应用|原型|发布|工具/.test(t))return types[2];
  return types[4]
@@ -46,7 +46,8 @@ for(const s of sections){
  if(c.matches('article')){
  const a=c.querySelector('h4 a');if(!a)continue;
  const title=a.textContent;
- const score=(/笔记|记忆|学习|情绪|知识|教育|阅读|心理|陪伴|复习|写作|工作流/.test(title)?10:0)+(/方法|工具|如何|产品|分享|体验|原型|设计/.test(title)?4:0)+(s.id==='aihot'?4:0)-(title.length>49?4:0);
+ const score=Number(c.dataset.value||0)+(/笔记|记忆|学习|情绪|知识|教育|阅读|心理|陪伴|复习|写作|工作流|动画|可视化/.test(title)?6:0)+(/教程|开源|工具|如何|原型|实测|实验|研究发现|生成|自动化|交互|复现|演示/.test(title)?7:0)-(title.length>65?4:0);
+ if(/限时|爆料|传闻|优惠|领券|立减|抽奖|到手价|失窃/.test(title))continue;
  cards.push({c,title,score,id:s.id,url:a.href});
  if(/笔记|记忆|知识|检索|资料|复习|写作|阅读|文档|闪卡|信息整理/.test(title))$('#knowledge').append(c.cloneNode(true))
  }
@@ -55,7 +56,7 @@ for(const s of sections){
 if(!$('#knowledge article'))$('#knowledge').insertAdjacentHTML('beforeend','<p>本期暂无匹配内容</p>');
 const picks=[];
 for(const item of cards.sort((a,b)=>b.score-a.score)){
- if(item.id==='signals'||picks.some(x=>x.id===item.id||x.url===item.url))continue;
+ if(item.score<6||item.id==='signals'||picks.some(x=>x.id===item.id||x.url===item.url))continue;
  picks.push(item);if(picks.length===3)break
 }
 picks.forEach(({c,id},i)=>{
@@ -72,7 +73,18 @@ picks.forEach(({c,id},i)=>{
  }
  $(i?'#duo':'#lead').append(copy)
 });
-let kind='',lastKey='';
+let kind='',lastKey='',subject='';
+const topicBar=$('#topics');
+if(topicBar){
+ const opts=['',...new Set([...document.querySelectorAll('#voices article')].flatMap(c=>(c.dataset.subject||'').split(' · ')))];
+ for(const label of opts){
+  const b=document.createElement('button');b.textContent=label||'全部主题';
+  b.setAttribute('aria-pressed',!label);
+  b.onclick=()=>{subject=label;kind='';for(const t of topicBar.children)t.setAttribute('aria-pressed',b===t);filter('#voices')};
+  topicBar.append(b)
+ }
+}
+
 
 for(const card of document.querySelectorAll('main article,#front article')){
  const a=card.querySelector('h4 a');if(!a)continue;
@@ -115,7 +127,7 @@ function filter(key){
  const bar=$('#types');bar.replaceChildren();
  bar.hidden=onShelf||home||key==='#creators'||key==='#all';
  if(!bar.hidden){
- const items=[...$(key).querySelectorAll('[data-kind]')];
+ const items=[...$(key).querySelectorAll('[data-kind]')].filter(c=>key!=='#voices'||!subject||(c.dataset.subject||'').includes(subject));
  for(const type of ['',...types]){
  const size=items.filter(x=>!type||x.dataset.kind===type).length;
  if(type&&!size)continue;
@@ -132,14 +144,14 @@ function filter(key){
  const included=(key==='#all'&&s.id!=='knowledge')||'#'+s.id===key;
  let matched=false;
  for(const c of s.querySelectorAll('article,#radar details')){
- c.hidden=(!!kind&&c.dataset.kind!==kind)||(!!q&&!c.textContent.toLowerCase().includes(q)) ||
+ c.hidden=(key==="#voices"&&!!subject&&!(c.dataset.subject||'').includes(subject))||(!!kind&&c.dataset.kind!==kind)||(!!q&&!c.textContent.toLowerCase().includes(q)) ||
     (s.id==='creators' && ['zone','topic'].some(k=>$('#'+k).value && $('#'+k).value!==c.dataset[k]));
  if(!c.hidden)matched=true
  }
  const more=s.querySelector('.more');
  if(more){more.open=!!q||!!kind;more.hidden=(!!q||!!kind)&&!more.querySelector('article:not([hidden])')}
  for(const h of s.querySelectorAll('h3'))h.hidden=!!kind||!!q;
- s.hidden=!included||!!q&&!matched&&s.id!=='creators';
+ s.hidden=!included||!!q&&!matched&&s.id!=='creators'&&s.id!=='voices';
  if(!s.hidden&&matched)any=true
  });
  statusLine.textContent=q&&!any&&!onShelf?'本栏目无匹配，试试切换到全部或换个关键词。':''

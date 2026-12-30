@@ -74,7 +74,7 @@ for key,label in [('aihot','AI 前沿'),('news','科技动态')]:
         rows.append('<p>暂未获取到近期精选 · <a href="https://aihot.news/">查看 AIHOT ↗</a></p>' if key=='aihot' else '<p>暂无近期内容</p>')
     nav.append(f'<a href="#{key}">{label} {total}</a>')
     sections.append(f'<section id="{key}"><h2>{label} <small>{total}</small></h2>'+(''.join(rows) or '本期暂无入选内容')+'</section>')
-if not seen: raise SystemExit('No recent stories')
+if not seen: print('No recent news, checking author sources')
 from watch import observation
 for key,label,section in observation(now,"--sample" in sys.argv,selected):
     nav.append(f'<a href="#{key}">{label}</a>')

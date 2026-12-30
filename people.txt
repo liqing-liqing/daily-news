@@ -1,0 +1,459 @@
+# AI 技术演进
+Andrej Karpathy|karpathy
+吴恩达|AndrewYNg
+李飞飞|drfeifei
+Dario Amodei
+Simon Willison|simonw
+Sam Altman|sama
+Demis Hassabis|demishassabis
+Yann LeCun|ylecun
+Geoffrey Hinton|geoffreyhinton
+Yoshua Bengio
+François Chollet|fchollet
+Ilya Sutskever|ilyasut
+Greg Brockman|gdb
+Sebastien Bubeck|SebastienBubeck
+Jeff Dean|JeffDean
+Lilian Weng|lilianweng
+Jim Fan|DrJimFan
+Harrison Chase|hwchase17
+Dylan Patel|dylan522p
+Percy Liang|percyliang
+Noam Brown|polynoamial
+Jason Wei|_jasonwei
+Aidan Gomez|aidangomez
+Mustafa Suleyman|mustafasuleyman
+Aravind Srinivas|AravSrinivas
+Ethan Mollick|emollick
+Nathan Lambert|natolambert
+Rohan Paul|rohanpaul_ai
+Sasha Rush|srush_nlp
+Sebastian Raschka|rasbt
+Chip Huyen|chipro
+Clement Delangue|ClementDelangue
+Thomas Wolf|Thom_Wolf
+Jeremy Howard|jeremyphoward
+Soumith Chintala|soumithchintala
+阿里·戈德西|alighodsi
+Tim Dettmers|Tim_Dettmers
+Tri Dao|tri_dao
+Albert Gu|_albertgu
+李沐|mli
+周志华
+唐杰
+朱军
+梁文锋
+姚顺雨
+陈天奇
+何恺明
+贾扬清
+王小川
+朱松纯
+# AI 创意与数字艺术
+数字生命卡兹克|Khazix0918
+歸藏|op7418
+老师好我叫何同学
+Matt DesLauriers|mattdesl
+Refik Anadol|refikanadol
+Holly Herndon|hollyherndon
+Mat Dryhurst|matdryhurst
+Memo Akten|memo_akten
+Sofia Crespo|soficrespo91
+Mario Klingemann|quasimondo
+Anna Ridler
+Sougwen Chung|sougwen
+Jake Elwes
+Robbie Barrat|videodrome
+Helena Sarin|NeuralBricolage
+Sasha Stiles|sashastiles
+Claire Silver|ClaireSilver12
+Pindar Van Arman
+Casey Reas|REAS
+David OReilly|davidoreilly
+Paul Trillo|paultrillo
+Caleb Ward
+Karen X. Cheng|karenxcheng
+Bilawal Sidhu|bilawalsidhu
+Nick St. Pierre|nickfloats
+Linus Ekenstam|LinusEkenstam
+Pietro Schirano|skirano
+Ammaar Reshi|ammaar
+Justine Moore|venturetwins
+Chase Lean|chaseleantj
+Min Choi|minchoi
+Rowan Cheung|rowancheung
+Allie K. Miller|alliekmiller
+Javi Lopez|javilopen
+Dorian Deicke|doriandeicke
+Joey Korenman
+Niko Pueringer
+Ben Marriott
+Ian Hubert
+Andrew Price|andrewpprice
+Gleb Alexandrov
+Peter France
+影视飓风Tim
+田晓磊
+曹斐
+陆扬
+缪颖
+籽岷
+CZKP
+AIGC洋洋
+# 独立开发与创业
+Pieter Levels|levelsio
+Marc Lou|marc_louvion
+Tony Dinh|tdinh_me
+刘小排
+阮一峰
+Daniel Vassallo|dvassallo
+Damon Chen|damengchen
+Danny Postma|dannypostmaa
+Arvid Kahl|arvidkahl
+Courtland Allen|csallen
+Rob Walling|robwalling
+Justin Jackson|mijustin
+Jason Fried|jasonfried
+David Heinemeier Hansson|dhh
+Paul Graham|paulg
+Sahil Lavingia|shl
+Pat Walls|thepatwalls
+Jon Yongfook|yongfook
+Nathan Barry|nathanbarry
+Derrick Reimer|derrickreimer
+Tyler Tringas|tylertringas
+Rob Fitzpatrick|robfitz
+Paul Jarvis
+Josh Pigford|Shpigford
+Justin Welsh|thejustinwelsh
+Ben Tossell|bentossell
+Nick Huber|sweatystartup
+Jack Butcher|jackbutcher
+Noah Kagan|noahkagan
+Greg Isenberg|gregisenberg
+Guillaume Moubeche
+Simon Høiberg|SimonHoiberg
+Tibo Louis-Lucas|tibo_maker
+Dagobert Renouf|dagorenouf
+Nico Cerdeira|nicocerdeira
+Kilian Valkhof|kilianvalkhof
+Adam Wathan|adamwathan
+Steve Schoger|steveschoger
+Wes Bos|wesbos
+Kitze|thekitze
+Sindre Sorhus|sindresorhus
+Paul Millerd|p_millerd
+亦仁
+张建飞
+John O’Nolan|JohnONolan
+王登科
+小众软件青小蛙
+张小珺
+冯大辉
+玉伯
+# 产品设计与体验
+Julie Zhuo|joulee
+Lenny Rachitsky|lennysan
+Shreyas Doshi|shreyas
+梁宁
+少楠
+Teresa Torres|ttorres
+Elena Verna|elenaverna
+April Dunford|aprildunford
+Marty Cagan|cagan
+Jeff Patton|jeffpatton
+Gibson Biddle|gibsonbiddle
+John Cutler|johncutlefish
+Melissa Perri|lissijean
+Brian Balfour|bbalfour
+Casey Winters|onecaseman
+Reid Hoffman|reidhoffman
+Andrew Chen|andrewchen
+Wes Kao|wes_kao
+Katelyn Bourgoin|KateBour
+Bob Moesta
+Des Traynor|destraynor
+Ryan Singer|rjs
+Ken Norton|kennethn
+Aakash Gupta|aakashg0
+Pawel Huryn|PawelHuryn
+Petra Wille
+Itamar Gilad
+Tomer Sharon
+Don Norman
+Jakob Nielsen
+Jared Spool|jmspool
+Steve Krug
+Erika Hall|mulegirl
+Indi Young
+Kim Goodwin
+Josh Seiden
+Jeff Gothelf
+Luke Wroblewski|lukew
+Brad Frost|brad_frost
+Dan Mall|danmall
+Jony Ive
+Dieter Rams
+张小龙
+俞军
+苏杰
+刘润
+黄有璨
+王慧文
+张亮Leon
+戴雨森
+# 教育与学习科学
+Sal Khan|salkhanacademy
+Grant Sanderson|3blue1brown
+Barbara Oakley|barbaraoakley
+李永乐老师
+毕导
+宋浩老师
+妈咪说MommyTalk
+李自然
+罗翔
+戴建业
+尹建莉
+李玫瑾
+郝景芳
+蔡朝阳
+王立铭
+万维钢
+吴军
+余胜泉
+刘嘉
+王珏
+Daniel Willingham|DTWillingham
+Daisy Christodoulou|daisychristo
+Dylan Wiliam|dylanwiliam
+Robert Bjork
+Elizabeth Bjork
+Henry Roediger
+Pooja Agarwal|PoojaAgarwal
+Megan Sumeracki
+Yana Weinstein
+Benedict Carey
+John Hattie
+Jo Boaler|joboaler
+Dan Meyer|ddmeyer
+Conrad Wolfram
+Mitch Resnick
+Richard Mayer
+Paul Kirschner
+John Sweller
+Carol Dweck
+Angela Duckworth|angeladuckw
+Annie Murphy Paul|anniemurphypaul
+Scott Young|ScottHYoung
+Justin Sung
+Derek Muller|veritasium
+Destin Sandlin|smartereveryday
+Brady Haran|BradyHaran
+Steve Mould
+Tom Scott|tomscott
+Hank Green|hankgreen
+Mark Rober|MarkRober
+# 心理与行为设计
+BJ Fogg|bjfogg
+Adam Grant|AdamMGrant
+Susan David|SusanDavid_PhD
+李松蔚
+陈海贤
+武志红
+黄执中
+徐凯文
+彭凯平
+丛非从
+曾奇峰
+严艺家
+简里里
+钱庄
+陈祉妍
+许燕
+张怡筠
+魏坤琳
+刘擎
+梁永安
+Kristin Neff
+Nir Eyal|nireyal
+James Clear|JamesClear
+Katy Milkman|katy_milkman
+Wendy Wood
+Ayelet Fishbach
+Richard Thaler|R_Thaler
+Cass Sunstein|CassSunstein
+Dan Ariely|danariely
+Lisa Feldman Barrett|LFeldmanBarrett
+Ethan Kross
+Laurie Santos|lauriesantos
+Dacher Keltner
+Sonja Lyubomirsky
+Martin Seligman
+Paul Bloom|paulbloomatyale
+Robert Cialdini
+Brené Brown|BreneBrown
+Esther Perel|EstherPerel
+Gabor Maté
+Julie Gottman
+John Gottman
+Lori Gottlieb|LoriGottlieb1
+Guy Winch|GuyWinch
+Tali Sharot
+Judson Brewer|judbrewer
+Steven Hayes
+Russ Harris
+Daniel Pink|DanielPink
+Oliver Burkeman|oliverburkeman
+# 知识工具与思维
+Andy Matuschak|andy_matuschak
+Tiago Forte|fortelabs
+Cal Newport
+宝玉|dotey
+善用佳软
+阳志平
+张亚勤
+李笑来
+邹欣
+古典
+成甲
+刘未鹏
+李如一
+和菜头
+李书航
+曹将
+秋叶
+黄玄
+张一鸣
+蔡学镛
+Sönke Ahrens
+Nick Milo|NickMilo
+Anne-Laure Le Cunff|neuranne
+Ali Abdaal|AliAbdaal
+Thomas Frank|TomFrankly
+Marie Poulin|mariepoulin
+August Bradley|AugustBradley
+Nat Eliason|nateliason
+David Perell|david_perell
+Maggie Appleton|Mappletons
+Bret Victor|worrydream
+Michael Nielsen|michael_nielsen
+Gwern Branwen|gwern
+Nicky Case|ncasenmare
+Linus Lee|thesephist
+Geoffrey Litt|geoffreylitt
+Peter van Hardenberg|pvh
+Tanner Christensen
+Steph Ango|kepano
+Conor White-Sullivan|Conaw
+Tarjei Vassbotn
+David Allen|gtdguy
+Ryder Carroll
+Shu Omi|shuomi3
+Francesco D'Alessio
+Nicole van der Hoeven|nicolevdh
+Vicky Zhao
+Joel Chan
+Dan Shipper|danshipper
+Packy McCormick|packyM
+# AI 编程与开发工具
+Boris Cherny|bcherny
+Thibault Sottiaux|thsottiaux
+Addy Osmani|addyosmani
+Riley Brown|rileybrown
+Sebastian Bensusan
+Hamel Husain|HamelHusain
+Jason Liu|jxnlco
+Swyx|swyx
+Alessio Fanelli|FanaHOVA
+Logan Kilpatrick|OfficialLoganK
+Ado Kukic|adocomplete
+Peter Steinberger|steipete
+Guillermo Rauch|rauchg
+Lee Robinson|leeerob
+Kent C. Dodds|kentcdodds
+Theo Browne|t3dotgg
+Matt Pocock|mattpocockuk
+Matt Shumer|mattshumer_
+Paul Gauthier|paulgauthier
+Michael Truell|mntruell
+Aman Sanger|amanrsanger
+Arvid Lunnemark|arvid_lunnemark
+Eric Simons|EricSimons40
+Amjad Masad|amasad
+Anton Osika|antonosika
+Steve Yegge|Steve_Yegge
+Gene Kim|RealGeneKim
+Kent Beck|KentBeck
+Martin Fowler|martinfowler
+Gergely Orosz|GergelyOrosz
+Charity Majors|mipsytipsy
+Julia Evans|b0rk
+Mitchell Hashimoto|mitchellh
+Simon Peyton Jones
+Armin Ronacher|mitsuhiko
+Max Woolf|minimaxir
+Eugene Yan|eugeneyan
+Shreya Shankar|sh_reya
+Hugo Bowne-Anderson
+Vicki Boykis|vboykis
+Kelsey Hightower|kelseyhightower
+Andreas Kling|awesomekling
+Jeff Delaney|fireship_dev
+尤雨溪|youyuxi
+Anthony Fu|antfu7
+李宏毅
+廖雪峰
+张鑫旭
+王垠
+陈天
+# 创意编程与交互艺术
+Daniel Shiffman|shiffman
+Lauren McCarthy|laurenleemack
+Ben Fry|ben_fry
+Zach Lieberman|zachlieberman
+Golan Levin|golan
+Joshua Davis|praystation
+Jared Tarbell
+Manolo Gamboa Naon|manoloide
+Tyler Hobbs|tylerxhobbs
+Anders Hoff|inconvergent
+Leander Herzog|leanderherzog
+Saskia Freeke|sasj_nl
+Raven Kwok
+Kyle McDonald|kcimc
+Gene Kogan|genekogan
+Andreas Refsgaard
+Tim Rodenbröker
+Felipe Pantone
+Lia
+Robert Hodgin|flight404
+Patricio Gonzalez Vivo|patriciogv
+Inigo Quilez|iquilezles
+Ricardo Cabello|mrdoob
+Bruno Simon|bruno_simon
+Yuri Artiukh|akella
+Yihui Xie
+Varun Vachhar
+Yuan Chuan|yuanchuan23
+Hakim El Hattab|hakimel
+Sarah Drasner|sarah_edo
+Cassie Evans|cassiecodes
+Ana Tudor|anatudor
+Lea Verou|LeaVerou
+Jhey Tompkins|jh3yy
+Adam Argyle|argyleink
+Josh Comeau|JoshWComeau
+Bartosz Ciechanowski|BCiechanowski
+Amit Patel|redblobgames
+Mike Bostock|mbostock
+Nadieh Bremer|NadiehBremer
+Shirley Wu|sxywu
+Giorgia Lupi|giorgialupi
+Stefanie Posavec
+Mona Chalabi|MonaChalabi
+David McCandless
+Jer Thorp|blprnt
+Nicholas Felton
+Moritz Stefaner|moritz_stefaner
+Jessica Rosenkrantz
+Ryoji Ikeda

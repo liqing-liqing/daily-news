@@ -22,7 +22,7 @@ jobs:
           python-version: '3.12'
       - name: Install local English to Chinese translator
         run: |
-          python -m pip install ctranslate2==4.9.5 sentencepiece==0.2.3
+          python -m pip install ctranslate2==4.9.5 sentencepiece==0.2.3 beautifulsoup4==4.13.5
           curl -fsSL --retry 3 --max-time 120 https://argos-net.com/v1/translate-en_zh-1_9.argosmodel -o /tmp/zh.zip
           echo "433e7c4f034d87fbe2353161e05f18646d7999452f801a4e1f0378522b9850ab  /tmp/zh.zip" | sha256sum -c -
           unzip -qo /tmp/zh.zip -d /tmp

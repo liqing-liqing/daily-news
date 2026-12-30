@@ -55,3 +55,7 @@ nav{background:#eef0fa;position:static;padding:12px;border:0;border-radius:12px}
 #types{padding:25px 0 12px;display:flex;gap:6px;flex-wrap:wrap}#types button{font-size:13px;padding:6px 10px;border-radius:22px;background:#edeff7}
 main,#shelf,#status,footer{clear:both}main section h2{border-color:#6367cc}main article{border:0;border-bottom:1px solid #dfe3eb;border-radius:0;background:transparent;padding:17px 33px 17px 0}footer{padding:24px 0}
 @media(max-width:960px){.tools{float:none;margin:10px 0;flex-wrap:nowrap}.tools input{flex:1}.kicker{padding:6px 0 12px;font-size:20px}.kicker small{font-size:11px}header{gap:6px;padding:12px 0}header button,#menu{font-size:12px;padding:8px}.picker{order:3;width:100%}#lead article{display:flex;flex-direction:column-reverse;align-items:stretch}#lead .dawn{min-height:136px;background:linear-gradient(170deg,#b4baf9,#ffdfce 68%,#9599ff)}.dawn svg{mask-image:none}#lead article>div:first-child{padding:20px}#duo{grid-template-columns:1fr;gap:20px;margin:20px 0}#front article h4 a{font-size:18px}#front article h4{margin:7px 0}#lab summary{flex-wrap:wrap}#lab h3{flex-basis:100%;font-size:17px}#lab .study{grid-template-columns:1fr}#lab .switch strong{width:100%}nav{grid-template-columns:repeat(3,1fr)}#types{padding-top:6px}}
+#topics{grid-column:1/-1}
+#topics{display:flex;flex-wrap:wrap;gap:5px;padding:6px 0}
+#topics button{font-size:14px;padding:6px 9px;color:#464d78}
+#topics button[aria-pressed=true]{background:#e5e8ff;border-radius:8px;color:#222d94}

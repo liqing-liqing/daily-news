@@ -9,10 +9,8 @@ import subprocess
 from urllib.parse import urlsplit
 
 BOARD = 'https://muchensu77-create.github.io/hotspot-tracker/'
-PEOPLE = set('''karpathy AndrewYNg drfeifei sama demishassabis simonw emollick
-anniemurphypaul AdamMGrant bjfogg nireyal lennysan shreyas levelsio thsottiaux
-gdb bcherny addyosmani Khazix0918 rohanpaul_ai mustafasuleyman poteto DashHuang
-elonmusk swyx fchollet ylecun AravSrinivas adocomplete'''.lower().split())
+from monitor import handles,names
+PEOPLE=set(handles)
 PLATFORMS = {'x.com':'X','twitter.com':'X','bilibili.com':'B 站','b23.tv':'B 站',
              'xiaohongshu.com':'小红书','xhslink.com':'小红书','douyin.com':'抖音',
              'youtube.com':'YouTube','mp.weixin.qq.com':'公众号'}
@@ -49,9 +47,7 @@ def board_posts(now,sample):
             date=stamp.replace(month=month,day=day).date()
             if date>stamp.date(): date=date.replace(year=date.year-1)
         except ValueError: continue
-        if not 0<=(now.date()-date).days<7: continue
-        count=re.fullmatch(r'(\d+(?:\.\d+)?)\s*(万?)赞',likes)
-        if not count or float(count[1])*(10000 if count[2] else 1)<1000: continue
+        if not 0<=(now.date()-date).days<=1: continue
         title=re.sub(r' [一-龥]$', '…', title)
         platform='B 站' if 'bilibili.com/' in url else '抖音'
         yield date,author,platform,url,title,'',BOARD,'热点看板 · '+likes
@@ -68,41 +64,57 @@ def feed_posts(now,items):
             u=urlsplit(link)
             date=parsedate_to_datetime(item.findtext('pubDate')).astimezone(now.tzinfo)
         except (ValueError,TypeError): continue
-        if not timedelta(0)<=now-date<timedelta(days=7): continue
+        if not timedelta(0)<=now-date<timedelta(hours=24): continue
         platform=next((v for h,v in PLATFORMS.items() if u.hostname==h or (u.hostname or '').endswith('.'+h)),None)
         if not platform or u.username or '/search' in u.path: continue
         author=by[1]
         if platform=='X':
             handle=re.fullmatch(r'/(\w+)/status/\d+/?',u.path)
             if not handle or handle[1].lower() not in PEOPLE: continue
-            if handle[1].lower()=='khazix0918': author='数字生命卡兹克'
+            author=handles[handle[1].lower()]
         if platform=='公众号':
             author=author.removeprefix('公众号：')
             if author not in ('数字生命卡兹克','歸藏','宝玉','刘小排','少楠','张小珺','晚点张小珺'): continue
+        if author=='晚点张小珺':author='张小珺'
+        if author.casefold() not in names:continue
         title=text(item.findtext('title',''))
         if not title: continue
         summary=text(desc.split('</p>')[0])
         yield date.date(),author,platform,link,title,summary[:160]+('…' if len(summary)>160 else ''),origin,'AIHOT 收录'
 
-def render(now,sample,items):
-    groups=defaultdict(list)
-    used=set()
-    counts=defaultdict(int)
-    posts=[*board_posts(now,sample),*feed_posts(now,items)]
-    for date,author,platform,url,title,summary,source,credit in sorted(posts,key=lambda p:p[0],reverse=True):
-        if url in used: continue
-        used.add(url)
-        counts[platform]+=1
-        body=f'<p>{escape(summary)}</p>' if summary else ''
-        groups[author].append(
-            f'<div class="post"><small>{escape(platform)} · {date:%m/%d} · <a href="{escape(source)}">{escape(credit)}</a></small>'
-            f'<h4><a href="{escape(url)}">{escape(title)} ↗</a></h4>{body}</div>')
-    cards=[]
-    for author,posts in groups.items():
-        other=''
-        if len(posts)>1:
-            other=f'<details><summary>同一作者另外 {len(posts)-1} 条</summary>{"".join(posts[1:])}</details>'
-        cards.append(f'<article><div><b>{escape(author)}</b>{posts[0]}{other}</div></article>')
-    print('名人说',dict(counts))
-    body=''.join(cards) or '<p>暂无可核实的新内容</p>'
-    return f'<section id="voices"><h2>名人说 <small>{len(groups)} 位作者 · {len(used)} 条</small></h2>{body}</section>'
+def direct(now):
+    import json
+    from bs4 import BeautifulSoup
+    def get(url):
+        return subprocess.check_output(['curl','-fsSL','--compressed','--max-time','8','--max-filesize','4000000',url],stderr=subprocess.DEVNULL)
+    from datetime import datetime
+    try:
+        mid='163637592'
+        obj=json.loads(get('https://api.bilibili.com/x/polymer/web-dynamic/v1/feed/space?host_mid='+mid))
+        for item in obj['data']['items']:
+            modules=item['modules']
+            by=modules['module_author']
+            if str(by['mid'])!=mid or by['name']!='老师好我叫何同学' or item['type']!='DYNAMIC_TYPE_AV':continue
+            dt=datetime.fromtimestamp(by['pub_ts'],now.tzinfo)
+            if not timedelta(0)<=now-dt<timedelta(hours=24):continue
+            work=modules['module_dynamic']['major']['archive']
+            if not re.fullmatch(r'BV\w+',work['bvid']):continue
+            url='https://www.bilibili.com/video/'+work['bvid']
+            yield dt.date(),by['name'],'B 站',url,work['title'],work.get('desc','')[:160],url,'原作'
+    except (ValueError,KeyError,TypeError,subprocess.CalledProcessError):print('B站公开动态不可用')
+    for user in ('thsottiaux','karpathy','sama','emollick','simonw'):
+        try:
+            page=get('https://syndication.twitter.com/srv/timeline-profile/screen-name/'+user)
+            data=json.loads(BeautifulSoup(page,'html.parser').find(id='__NEXT_DATA__').string)
+            for row in data['props']['pageProps']['timeline']['entries']:
+                post=row['content'].get('tweet')
+                if not post or post['user']['screen_name'].lower()!=user or post.get('retweeted_status'):continue
+                dt=parsedate_to_datetime(post['created_at']).astimezone(now.tzinfo)
+                if not timedelta(0)<=now-dt<timedelta(hours=24) or not post['id_str'].isdigit():continue
+                url='https://x.com/'+user+'/status/'+post['id_str']
+                title=re.sub(r'https?://\S+','',post['full_text']).strip().splitlines()[0]
+                yield dt.date(),handles[user],'X',url,title[:100],post['full_text'][len(title[:100]):][:160],url,'原帖'
+        except subprocess.CalledProcessError:
+            print('X 公开时间线不可用')
+            break
+        except (ValueError,IndexError,KeyError,TypeError,AttributeError):continue
