@@ -82,8 +82,8 @@ Justine Moore|venturetwins
 Chase Lean|chaseleantj
 Min Choi|minchoi
 Rowan Cheung|rowancheung
-Allie K. Miller|alliekmiller
-Javi Lopez|javilopen
+Zach Lieberman|zachlieberman
+Daniel Shiffman|shiffman
 Dorian Deicke|doriandeicke
 Joey Korenman
 Niko Pueringer
@@ -142,9 +142,9 @@ Steve Schoger|steveschoger
 Wes Bos|wesbos
 Kitze|thekitze
 Sindre Sorhus|sindresorhus
-Paul Millerd|p_millerd
+Steph Ango|kepano
 亦仁
-张建飞
+少楠
 John O’Nolan|JohnONolan
 王登科
 小众软件青小蛙
@@ -167,7 +167,7 @@ John Cutler|johncutlefish
 Melissa Perri|lissijean
 Brian Balfour|bbalfour
 Casey Winters|onecaseman
-Reid Hoffman|reidhoffman
+Nir Eyal|nireyal
 Andrew Chen|andrewchen
 Wes Kao|wes_kao
 Katelyn Bourgoin|KateBour
@@ -193,14 +193,14 @@ Luke Wroblewski|lukew
 Brad Frost|brad_frost
 Dan Mall|danmall
 Jony Ive
-Dieter Rams
+BJ Fogg|bjfogg
 张小龙
 俞军
 苏杰
 刘润
 黄有璨
 王慧文
-张亮Leon
+Andy Matuschak|andy_matuschak
 戴雨森
 # 教育与学习科学
 Sal Khan|salkhanacademy
@@ -210,19 +210,19 @@ Barbara Oakley|barbaraoakley
 毕导
 宋浩老师
 妈咪说MommyTalk
-李自然
+吴恩达|AndrewYNg
 罗翔
 戴建业
 尹建莉
 李玫瑾
 郝景芳
-蔡朝阳
+Andy Matuschak|andy_matuschak
 王立铭
 万维钢
 吴军
 余胜泉
 刘嘉
-王珏
+Daniel Shiffman|shiffman
 Daniel Willingham|DTWillingham
 Daisy Christodoulou|daisychristo
 Dylan Wiliam|dylanwiliam
@@ -232,7 +232,7 @@ Henry Roediger
 Pooja Agarwal|PoojaAgarwal
 Megan Sumeracki
 Yana Weinstein
-Benedict Carey
+李沐|mli
 John Hattie
 Jo Boaler|joboaler
 Dan Meyer|ddmeyer
@@ -250,7 +250,7 @@ Derek Muller|veritasium
 Destin Sandlin|smartereveryday
 Brady Haran|BradyHaran
 Steve Mould
-Tom Scott|tomscott
+Ethan Mollick|emollick
 Hank Green|hankgreen
 Mark Rober|MarkRober
 # 心理与行为设计
@@ -272,8 +272,8 @@ Susan David|SusanDavid_PhD
 许燕
 张怡筠
 魏坤琳
-刘擎
-梁永安
+Carol Dweck
+Angela Duckworth|angeladuckw
 Kristin Neff
 Nir Eyal|nireyal
 James Clear|JamesClear
@@ -311,7 +311,7 @@ Cal Newport
 宝玉|dotey
 善用佳软
 阳志平
-张亚勤
+少楠
 李笑来
 邹欣
 古典
@@ -323,8 +323,8 @@ Cal Newport
 曹将
 秋叶
 黄玄
-张一鸣
-蔡学镛
+Annie Murphy Paul|anniemurphypaul
+Pooja Agarwal|PoojaAgarwal
 Sönke Ahrens
 Nick Milo|NickMilo
 Anne-Laure Le Cunff|neuranne
@@ -354,7 +354,7 @@ Nicole van der Hoeven|nicolevdh
 Vicky Zhao
 Joel Chan
 Dan Shipper|danshipper
-Packy McCormick|packyM
+Simon Willison|simonw
 # AI 编程与开发工具
 Boris Cherny|bcherny
 Thibault Sottiaux|thsottiaux
@@ -391,12 +391,12 @@ Julia Evans|b0rk
 Mitchell Hashimoto|mitchellh
 Simon Peyton Jones
 Armin Ronacher|mitsuhiko
-Max Woolf|minimaxir
+宝玉|dotey
 Eugene Yan|eugeneyan
 Shreya Shankar|sh_reya
-Hugo Bowne-Anderson
+Simon Willison|simonw
 Vicki Boykis|vboykis
-Kelsey Hightower|kelseyhightower
+Andrej Karpathy|karpathy
 Andreas Kling|awesomekling
 Jeff Delaney|fireship_dev
 尤雨溪|youyuxi
@@ -405,7 +405,7 @@ Anthony Fu|antfu7
 廖雪峰
 张鑫旭
 王垠
-陈天
+Harrison Chase|hwchase17
 # 创意编程与交互艺术
 Daniel Shiffman|shiffman
 Lauren McCarthy|laurenleemack
@@ -424,7 +424,7 @@ Kyle McDonald|kcimc
 Gene Kogan|genekogan
 Andreas Refsgaard
 Tim Rodenbröker
-Felipe Pantone
+Casey Reas|REAS
 Lia
 Robert Hodgin|flight404
 Patricio Gonzalez Vivo|patriciogv
@@ -450,10 +450,10 @@ Nadieh Bremer|NadiehBremer
 Shirley Wu|sxywu
 Giorgia Lupi|giorgialupi
 Stefanie Posavec
-Mona Chalabi|MonaChalabi
-David McCandless
+Grant Sanderson|3blue1brown
+Bret Victor|worrydream
 Jer Thorp|blprnt
-Nicholas Felton
+Matt DesLauriers|mattdesl
 Moritz Stefaner|moritz_stefaner
 Jessica Rosenkrantz
 Ryoji Ikeda

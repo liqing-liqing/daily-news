@@ -71,3 +71,18 @@ class WindowTest(unittest.TestCase):
             self.assertEqual(window(NOW,folder),timedelta(hours=29))
             self.assertEqual(window(NOW.replace(hour=5),folder),timedelta(hours=24))
             self.assertEqual(window(NOW.replace(hour=22),folder),timedelta(hours=36))
+
+
+class CreatorRosterTest(unittest.TestCase):
+    def test_cross_field_identity(self):
+        from monitor import roster
+        names,handles,fields=roster(['# A','Alice|alice','Ally|@Alice','# B','ALICE','Bob'])
+        self.assertEqual(fields,{'A':{'Alice'},'B':{'Alice','Bob'}})
+        self.assertEqual(len(set(names.values())),2)
+        self.assertEqual(handles,{'alice':'Alice'})
+
+    def test_field_sizes(self):
+        from monitor import fields, names
+        self.assertEqual(len(fields),9)
+        self.assertTrue(all(len(f)==50 for f in fields.values()))
+        self.assertEqual(set.union(*fields.values()),set(names.values()))

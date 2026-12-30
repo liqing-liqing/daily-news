@@ -7,14 +7,31 @@ from html import escape,unescape
 from pathlib import Path
 import re,subprocess,xml.etree.ElementTree as ET
 
-names={}
-handles={}
-for line in Path('people.txt').read_text().splitlines():
-    if line.startswith('#'):continue
-    person,*account=line.split('|')
-    names[person.casefold()]=person
-    if account:handles[account[0].lower()]=person
-assert len(names)==450
+def roster(lines):
+    names,handles,fields={},{},{}
+    field=None
+    for line in lines:
+        line=line.strip()
+        if not line:continue
+        if line.startswith('#'):
+            field=line[1:].strip()
+            fields.setdefault(field,set())
+            continue
+        person,_,account=line.partition('|')
+        person=person.strip()
+        key=person.casefold()
+        account=account.strip().lstrip('@').casefold()
+        canonical=handles.get(account) or names.get(key,person)
+        if key in names and names[key]!=canonical:
+            raise ValueError(f'Conflicting identities for {person}')
+        names[key]=canonical
+        if account:handles[account]=canonical
+        fields[field].add(canonical)
+    return names,handles,fields
+
+names,handles,fields=roster(Path('people.txt').read_text().splitlines())
+if len(fields)!=9 or any(len(group)!=50 for group in fields.values()):
+    raise ValueError('Expected 50 distinct creators per field')
 sources=dict(line.split('|') for line in Path('subscriptions.txt').read_text().splitlines())
 assert set(sources)<=set(names.values())
 rules={
