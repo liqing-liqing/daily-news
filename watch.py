@@ -59,7 +59,10 @@ def observation(now,sample,selected):
         body=''.join(row for _,row in sorted(rows,reverse=True))
         out.append((key,label,f'<section id="{key}"><h2>{label} <small>{len(rows)}</small></h2>'+(body or '<p>暂无可核实的新内容</p>')+'</section>'))
     social=[*voices.feed_posts(now,data['all']),*(p for p in voices.board_posts(now,sample) if p[1].casefold() in monitor.names)]
-    if not sample:social.extend(voices.direct(now))
+    if not sample:
+        from video_sources import videos
+        social.extend(videos(now,monitor.names))
+        social.extend(voices.direct(now))
     out.append(("voices","创作者动态",monitor.build(now,sample,data,social)))
     return out
 

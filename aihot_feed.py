@@ -67,7 +67,7 @@ def public_posts(fetch=None):
             else:
                 if cursor:
                     time.sleep(1)
-                raw = subprocess.check_output(['curl', '--compressed', '-fsSL', '--max-time', '22',
+                raw = subprocess.check_output(['curl', '--compressed', '-fsSL', '--retry', '1', '--retry-delay', '3', '--max-time', '25',
                                                '--max-filesize', '4000000', url])
             data = json.loads(raw)
             if not isinstance(data.get('items'), list):

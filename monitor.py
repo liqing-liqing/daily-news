@@ -18,14 +18,14 @@ sources=dict(line.split('|') for line in Path('subscriptions.txt').read_text().s
 assert set(sources)<=set(names.values())
 rules={
 'AI 技术':r'模型|推理|训练|大语言|神经网络|\b(LLMs?|models?|inference|pretraining|transformers?|reasoning|benchmark)\b',
-'AI 创作':r'影片|调色|建模|视频|生图|图像|创作|动效|动画|video generat|image|generative art|animation|diffusion|midjourney',
+'AI 创作':r'漫剧|影片|调色|建模|视频|生图|图像|创作|动效|动画|video generat|image|generative art|animation|diffusion|midjourney',
 '独立开发':r'变现|收入|订阅|创业|独立开发|付费|定价|startup|founder|indie|bootstrap|revenue|pricing|monetiz|subscription',
 '产品体验':r'产品|用户|设计|体验|prototyp|增长|交互|留存|product|customer|growth|interface|design|\bux\b|onboarding|retention',
 '教育学习':r'教学|教育|学习|练习|课堂|老师|学生|teach|educat|students?|classroom|curriculum|tutor|(?<!machine )(?<!deep )learning|pedagogy',
 '心理情绪':r'心理|情绪|焦虑|压力|习惯|睡眠|注意力|陪伴|anxiety|emotion|mental health|stress|sleep|motivation|attention|habit|psycholog',
 '知识工具':r'记忆|笔记|知识|文档|阅读|检索|knowledge|memory|notes?\b|reading|documents?|retrieval|notebook',
 'AI 编程':r'编程|代码|开发工具|智能体|\bcode(?:x)?\b|coding|developer|agent|programming|cursor|copilot|github',
-'创意交互':r'渲染|互动|三维|可视化|sparkline|游戏|3d|game|shader|webgl|blender|three\.js|interactive|visualization|rendering'
+'创意交互':r'实机演示|插件预览|渲染|互动|三维|可视化|sparkline|游戏|3d|game|shader|webgl|blender|three\.js|interactive|visualization|rendering'
 }
 def classify(title,body):
     return [k for k,r in rules.items() if re.search(r,title+' '+body,re.I)]
@@ -36,7 +36,7 @@ def value(title,body):
     if re.search(r'^(RT @|转发微博|转发：)|限时优惠|领券|优惠码|抽奖|招聘|career.launch|open jobs|带货|sponsored|discount code|we.re hiring',text,re.I):return 0
     signals=[
         r'实测|对比测试|复现|实验|访谈|留存率|付费率|用户反馈|benchmark|experiment|case study|interviewed|user research',
-        r'工作流|教程|配置实践|我的用法|完整步骤|实现|搭建|新建项目|原型|开源|源码|演示|制作|how (to|I|we)|built|workflow|demo\b|open.source|prototype|tutorial',
+        r'工作流|教程|插件预览|开发日志|我写了|配置实践|我的用法|完整步骤|实现|搭建|新建项目|原型|开源|源码|演示|制作|how (to|I|we)|built|workflow|demo\b|open.source|prototype|tutorial',
         r'新增|支持了|新功能|推出|发布|升级|上线|生成|自动化|released?|introducing|launch|now supports|generat|automat',
         r'教育|情绪|心理|学习|记忆|知识|笔记|teaching|learning|emotion|memory|notes\b'
     ]

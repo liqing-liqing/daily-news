@@ -39,3 +39,17 @@ class SourceTest(unittest.TestCase):
 
     def test_no_profile_data(self):
         self.assertFalse(list(voices.red_notes(NOW,lambda _: b'<html></html>')))
+
+
+class VideoTest(unittest.TestCase):
+    def test_only_new_permalinks(self):
+        from video_sources import videos
+        def fetch(url):
+            if 'api.github.com' in url:
+                return json.dumps([{'name':'2026-12-30_1900_B站.csv'}]).encode()
+            header = '平台,作者,作者id,视频id,链接,发布时间,标题\n'
+            row = 'B站,测试,1,BV1234567890,https://www.bilibili.com/video/BV1234567890,2026-12-30 18:30,AI 动画完整教程\n'
+            return (header+row.replace('2026-12-30','2026-12-27')+row.replace('www.bilibili.com','example.org')+row+row).encode()
+        rows = list(videos(NOW,{},fetch))
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0][3],'https://www.bilibili.com/video/BV1234567890')
