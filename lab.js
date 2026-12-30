@@ -13,7 +13,7 @@ studies.forEach(([label,title,ref,url,test,pay],i)=>{
  $('#trial').innerHTML='<small>原型实验</small><p>'+test+'</p>';
  $('#price').innerHTML='<small>付费假设 · 待验证</small><p>'+pay+'</p>';
  };
- if(i===0)b.click()
+ if(i===(Number($('.picker select').value.slice(8,10))||0)%4)b.click()
 });
 let records={};
 try{records=JSON.parse(localStorage.getItem('rilan.v1')||'{}')}catch{}
@@ -29,7 +29,52 @@ function refresh(){
  })
 }
 let onShelf=false;
-for(const card of document.querySelectorAll('main article')){
+const types=['研究证据','用户需求','产品案例','工具方法','持续观察'];
+const cards=[];
+function classify(card,id){
+ const t=card.querySelector('h4,summary')?.textContent||'';
+ if(id==='signals'||/用户反馈|痛点|家长不|困扰/.test(t))return types[1];
+ if(/研究发现|研究表明|实验结果|元分析/.test(t)||card.textContent.includes('科学日报 ·'))return types[0];
+ if(/教程|方法|技巧|如何|怎么|工作流|指南|实践|入门|策略/.test(t))return types[3];
+ if(id==='radar'||/产品|推出|上线|试用|应用|原型|发布|工具/.test(t))return types[2];
+ return types[4]
+}
+for(const s of sections){
+ if(s.id==='creators')continue;
+ for(const c of s.querySelectorAll('article,#radar details')){
+ c.dataset.kind=classify(c,s.id);
+ if(c.matches('article')){
+ const a=c.querySelector('h4 a');if(!a)continue;
+ const title=a.textContent;
+ const score=(/笔记|记忆|学习|情绪|知识|教育|阅读|心理|陪伴|复习|写作|工作流/.test(title)?10:0)+(/方法|工具|如何|产品|分享|体验|原型|设计/.test(title)?4:0)+(s.id==='aihot'?4:0)-(title.length>49?4:0);
+ cards.push({c,title,score,id:s.id,url:a.href});
+ if(/笔记|记忆|知识|检索|资料|复习|写作|阅读|文档|闪卡|信息整理/.test(title))$('#knowledge').append(c.cloneNode(true))
+ }
+ }
+}
+if(!$('#knowledge article'))$('#knowledge').insertAdjacentHTML('beforeend','<p>本期暂无匹配内容</p>');
+const picks=[];
+for(const item of cards.sort((a,b)=>b.score-a.score)){
+ if(item.id==='signals'||picks.some(x=>x.id===item.id||x.url===item.url))continue;
+ picks.push(item);if(picks.length===3)break
+}
+picks.forEach(({c,id},i)=>{
+ const copy=c.cloneNode(true);
+ copy.querySelectorAll('.art,.links,details').forEach(x=>x.remove());
+ const meta=copy.querySelector('small');
+ meta.textContent='0'+(i+1)+'　/　'+$('#'+id+' h2').firstChild.textContent.trim()+'　·　'+meta.textContent.split(' · ')[0];
+ if(!i){
+ const art=document.createElement('div');art.className='dawn';art.setAttribute('aria-hidden','true');
+ let lines='';
+ for(let n=0;n<75;n++) lines+='<path d="M-40 '+(246+n*2)+' C142 '+(340-n*2)+' 352 '+(12+n*5)+' 670 '+(185+n*2)+'"/>';
+ art.innerHTML='<svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fffbd5"/><stop offset="1" stop-color="#ff8772"/></linearGradient></defs><circle cx="330" cy="157" r="111" fill="url(#sun)"/><g fill="none" stroke="#4249ae" stroke-width="1.3">'+lines+'</g></svg>';
+ copy.append(art)
+ }
+ $(i?'#duo':'#lead').append(copy)
+});
+let kind='',lastKey='';
+
+for(const card of document.querySelectorAll('main article,#front article')){
  const a=card.querySelector('h4 a');if(!a)continue;
  const b=document.createElement('button');b.className='star';card.append(b);
  buttons.push([b,a.href]);
@@ -64,26 +109,41 @@ $('#download').onclick=()=>{
 $('#mode').onclick=()=>{$('#mode').textContent=document.body.classList.toggle('compact')?'图文阅读':'精简阅读'};
 function filter(key){
  const q=$('#query').value.trim().toLowerCase();
- $('#lab').hidden=onShelf||key!=='#all'||!!q;
+ const home=key==='#all'&&!q;
+ $('#front').hidden=onShelf||!home;
+ if(key!==lastKey){kind='';lastKey=key}
+ const bar=$('#types');bar.replaceChildren();
+ bar.hidden=onShelf||home||key==='#creators'||key==='#all';
+ if(!bar.hidden){
+ const items=[...$(key).querySelectorAll('[data-kind]')];
+ for(const type of ['',...types]){
+ const size=items.filter(x=>!type||x.dataset.kind===type).length;
+ if(type&&!size)continue;
+ const b=document.createElement('button');
+ b.textContent=(type||'全部')+' '+size;b.setAttribute('aria-pressed',type===kind);
+ b.onclick=()=>{kind=type;choose()};bar.append(b)
+ }
+ }
  $('#shelf').hidden=!onShelf;
  $('#query').hidden=onShelf;
- $('main').hidden=onShelf;
+ $('main').hidden=onShelf||home;
  let any=false;
  sections.forEach(s=>{
- const included=key==='#all'||'#'+s.id===key;
+ const included=(key==='#all'&&s.id!=='knowledge')||'#'+s.id===key;
  let matched=false;
  for(const c of s.querySelectorAll('article,#radar details')){
- c.hidden=(!!q&&!c.textContent.toLowerCase().includes(q)) ||
+ c.hidden=(!!kind&&c.dataset.kind!==kind)||(!!q&&!c.textContent.toLowerCase().includes(q)) ||
     (s.id==='creators' && ['zone','topic'].some(k=>$('#'+k).value && $('#'+k).value!==c.dataset[k]));
  if(!c.hidden)matched=true
  }
  const more=s.querySelector('.more');
- if(more){more.open=!!q;more.hidden=!!q&&!more.querySelector('article:not([hidden])')}
+ if(more){more.open=!!q||!!kind;more.hidden=(!!q||!!kind)&&!more.querySelector('article:not([hidden])')}
+ for(const h of s.querySelectorAll('h3'))h.hidden=!!kind||!!q;
  s.hidden=!included||!!q&&!matched&&s.id!=='creators';
  if(!s.hidden&&matched)any=true
  });
  statusLine.textContent=q&&!any&&!onShelf?'本栏目无匹配，试试切换到全部或换个关键词。':''
 }
-$('#query').oninput=choose;
+$('#query').oninput=()=>filter(lastKey);
 
 for(const k of ['zone','topic'])$('#'+k).onchange=()=>filter(location.hash||'#all')

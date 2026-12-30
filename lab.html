@@ -1,10 +1,12 @@
-<div class="tools">
-<input id="query" type="search" placeholder="搜索本期…" aria-label="搜索本期">
-<button id="library">☆ 我的收藏</button><button id="mode">精简阅读</button>
-</div>
+<div class="tools"><input id="query" type="search" placeholder="搜索本期内容" aria-label="搜索本期"><button id="mode">精简阅读</button></div>
+<div id="front">
+<div class="kicker">今日必看 <small>@date 更新</small></div>
+<div id="lead"></div><div id="duo"></div>
 <section id="lab">
-<div class="switch"><strong>产品实验室</strong></div>
-<div class="study"><div id="problem"></div><div id="trial"></div><div id="price"></div></div>
+<div class="switch"><strong>产品机会</strong></div>
+<details><summary id="problem"></summary><div class="study"><div id="trial"></div><div id="price"></div></div></details>
 </section>
+</div>
+<div id="types"></div>
 <div id="shelf" hidden><h2>我的收藏</h2><p>仅保存在当前浏览器 · <button id="download">导出 Markdown</button></p><div id="saved"></div></div>
 <div id="status" role="status"></div>

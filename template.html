@@ -32,10 +32,10 @@ article small,.links a{font-size:11px}.links{margin:0}h4 a{font-size:15px}
 #voices article b{font-size:16px}#voices .post small{display:block;margin:3px 0}#voices .post small a{font-size:12px;color:inherit}#voices summary{font-size:13px;padding:4px 0;color:#186157}#voices .post+.post{margin-top:10px}#voices details{border:0;background:transparent}#voices .post p{margin:4px 0}
 @styles
 </style>
-<header id="top"><h1><i>◒</i> 日览</h1><div class="picker">@picker</div><small>@date 北京时间<br>近 24 小时 · @count 条新闻</small></header>
-<nav aria-label="栏目"><a href="#all" aria-current="page">全部</a>@nav</nav>
+<header id="top"><a class="brand" href="#all"><i></i>日览</a><div class="picker">@picker</div><button id="library">收藏</button><button id="menu" aria-expanded="false">浏览主题 ☰</button></header>
+<nav hidden aria-label="栏目"><a href="#all">今日精选</a><a href="#knowledge">知识工具</a>@nav</nav>
 @studio
-<main>@feed</main><footer><small>本期结束 · 部分内容由 OPUS-MT 机翻，原文见标题链接</small><a href="#top">回到顶部 ↑</a></footer>
+<main><section id="knowledge"><h2>知识工具</h2></section>@feed</main><footer><small>本期结束 · 部分内容由 OPUS-MT 机翻，原文见标题链接</small><a href="#top">回到顶部 ↑</a></footer>
 <script>
 document.querySelector('select').onchange=e=>location.assign(e.target.value+location.hash);
 const tabs=[...document.querySelectorAll('nav a') ],sections=[...document.querySelectorAll('main section')];
@@ -47,8 +47,11 @@ function choose(){
  document.querySelectorAll(".picker a").forEach(a=>a.hash=key);
  window.scrollTo(0,0)
 }
-tabs.forEach(a=>a.onclick=e=>{e.preventDefault();onShelf=false;refresh();history.pushState(null,'',a.hash);choose()});
+tabs.forEach(a=>a.onclick=e=>{e.preventDefault();onShelf=false;refresh();$("#query").value="";toggleNav(false);history.pushState(null,'',a.hash);choose()});
 document.querySelector('footer a').onclick=e=>{e.preventDefault();window.scrollTo(0,0)};
 @scripts
-window.onpopstate=choose;choose()
+function toggleNav(show){$('nav').hidden=!show;$('#menu').setAttribute('aria-expanded',show)}
+$('#menu').onclick=()=>toggleNav($('nav').hidden);
+$('.brand').onclick=e=>{e.preventDefault();tabs[0].click()};
+window.onpopstate=()=>{onShelf=false;refresh();choose()};choose()
 </script></html>
