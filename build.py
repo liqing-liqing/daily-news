@@ -1,3 +1,4 @@
+from issue_window import window
 from datetime import datetime,timezone,timedelta
 from email.utils import parsedate_to_datetime
 from html import escape
@@ -38,7 +39,7 @@ for key,label in [('aihot','AI 前沿'),('news','科技动态')]:
         link=item.findtext('link','').strip()
         try: stamp=parsedate_to_datetime(item.findtext('pubDate')).astimezone(tz)
         except (TypeError,ValueError): continue
-        if not timedelta(0)<=now-stamp<timedelta(days=1): continue
+        if not timedelta(0)<=now-stamp<window(now): continue
         if not title or title in seen or not link.startswith(base): continue
         if tech and re.search('优惠|国补|领券|到手价|元起|京东|秒杀',title): continue
         desc=item.findtext('description','')
@@ -79,9 +80,4 @@ from watch import observation
 for key,label,section in observation(now,"--sample" in sys.argv,selected):
     nav.append(f'<a href="#{key}">{label}</a>')
     sections.append(section)
-from studio import signals
-trends=signals(now,"--sample" in sys.argv)
-if trends:
-    sections.insert(0,trends)
-    nav.insert(0,'<a href="#signals">需求线索</a>')
 publish(now,nav,sections,len(seen),"--sample" in sys.argv)

@@ -43,6 +43,11 @@ class Index:
             for g in grams:self.grams[g].add(text)
         return not duplicate
 
+def excluded(url):
+    host=(urlsplit(url).hostname or '').rstrip('.').lower()
+    return any(host==domain or host.endswith('.'+domain)
+               for domain in ('xiaohongshu.com','xhslink.com','rednote.com'))
+
 def dedup(day,folder,feed,nav):
     idx=Index()
     for p in sorted(folder.glob('????-??-??.json')):
@@ -51,8 +56,12 @@ def dedup(day,folder,feed,nav):
         for a in old.select('h4 a, #radar a'):idx.add(a['href'],a.get_text())
     soup=BeautifulSoup(feed,'html.parser')
     menu=BeautifulSoup(nav,'html.parser')
+    # Third-party aggregators may still link to excluded platforms.
+    for card in soup.select('article, #radar details'):
+        if any(excluded(a['href']) for a in card.select('a[href]')):
+            card.decompose()
     news=0
-    for sid in ['voices','aihot','news','education','product','mind','signals','radar']:
+    for sid in ['voices','aihot','news','education','product','mind','radar']:
         s=soup.find(id=sid)
         if not s:continue
         tab=menu.find(href='#'+sid)
@@ -89,6 +98,6 @@ def dedup(day,folder,feed,nav):
         if sid=='voices':
             authors={a.small.get_text().split(' · ')[0] for a in s.find_all('article')}
             s.h2.small.string=str(n)
-        elif s.h2.small and sid!='signals':s.h2.small.string=str(n)
+        elif s.h2.small:s.h2.small.string=str(n)
         if not n and not s.find('p',recursive=False):s.h2.insert_after('本期暂无新增，往期可通过日期查看。')
     return str(soup),str(menu),news

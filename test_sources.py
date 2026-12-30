@@ -37,9 +37,6 @@ class SourceTest(unittest.TestCase):
         self.assertEqual(len(rows),1)
         self.assertFalse(list(voices.feed_posts(NOW,rows)))
 
-    def test_no_profile_data(self):
-        self.assertFalse(list(voices.red_notes(NOW,lambda _: b'<html></html>')))
-
 
 class VideoTest(unittest.TestCase):
     def test_only_new_permalinks(self):
@@ -53,3 +50,24 @@ class VideoTest(unittest.TestCase):
         rows = list(videos(NOW,{},fetch))
         self.assertEqual(len(rows),1)
         self.assertEqual(rows[0][3],'https://www.bilibili.com/video/BV1234567890')
+
+class ExcludedSourcesTest(unittest.TestCase):
+    def test_aggregated_links(self):
+        from fresh import excluded
+        for domain in ('www.xiaohongshu.com','xhslink.com','www.rednote.com'):
+            self.assertTrue(excluded('https://'+domain+'/post'))
+        self.assertFalse(excluded('https://x.com/example/status/123'))
+
+
+class WindowTest(unittest.TestCase):
+    def test_late_run(self):
+        from issue_window import window
+        from datetime import timedelta
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        with TemporaryDirectory() as directory:
+            folder=Path(directory)
+            (folder/'2026-12-29.json').write_text('{"date":"2026.12.29 · 07:00"}')
+            self.assertEqual(window(NOW,folder),timedelta(hours=29))
+            self.assertEqual(window(NOW.replace(hour=5),folder),timedelta(hours=24))
+            self.assertEqual(window(NOW.replace(hour=22),folder),timedelta(hours=36))

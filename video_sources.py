@@ -1,4 +1,5 @@
 """Public video metadata from muchensu77-create/hotspot-tracker. Never fetch media."""
+from issue_window import window
 import csv
 import io
 import json
@@ -35,7 +36,7 @@ def videos(now, names, read=fetch):
         if not m:continue
         try:stamp=datetime.strptime(m[1],'%Y-%m-%d_%H%M').replace(tzinfo=ZONE)
         except ValueError:continue
-        if timedelta(0)<=now-stamp<timedelta(days=1):recent[m[2]].append(file)
+        if timedelta(0)<=now-stamp<window(now):recent[m[2]].append(file)
     seen=set()
     for platform, files in recent.items():
         for file in sorted(files,reverse=True)[:3]:
@@ -51,7 +52,7 @@ def videos(now, names, read=fetch):
                     if url in seen or row['链接'].split('?')[0].rstrip('/')!=url:continue
                     try:dt=datetime.strptime(row['发布时间'],'%Y-%m-%d %H:%M').replace(tzinfo=ZONE)
                     except (ValueError,TypeError):continue
-                    if not timedelta(0)<=now-dt<timedelta(days=1):continue
+                    if not timedelta(0)<=now-dt<window(now):continue
                     author=row['作者'].strip()
                     title=row['标题'].strip()
                     if not author or not title or len(title)>240:continue

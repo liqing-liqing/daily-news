@@ -51,11 +51,16 @@ def supplement(items, now):
     return items
 
 
-def public_posts(fetch=None):
+def public_posts(fetch=None, now=None):
     """Read the whole publication window, retaining good pages on upstream errors."""
     from urllib.parse import urlencode
     import time
     base = API.replace('mode=selected', 'mode=all')
+    from issue_window import window
+    cutoff = None
+    if now and window(now)>timedelta(days=1):
+        cutoff = now-window(now)
+        base = base.replace('window=24h','window=7d')
     cursor = ''
     seen = set()
     rows = []
@@ -72,7 +77,10 @@ def public_posts(fetch=None):
             data = json.loads(raw)
             if not isinstance(data.get('items'), list):
                 break
-            rows.extend(parse_json(raw))
+            batch = parse_json(raw)
+            rows.extend(batch)
+            if cutoff and batch and parsedate_to_datetime(batch[-1].findtext('pubDate')) < cutoff:
+                break
             page = data.get('page') or {}
             cursor = page.get('nextCursor')
             if not page.get('hasMore') or not isinstance(cursor, str) or not cursor or cursor in seen:

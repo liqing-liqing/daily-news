@@ -1,3 +1,4 @@
+from issue_window import window
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timedelta
@@ -71,7 +72,7 @@ def posts(now,sample,data):
         try:
             stamp=i.findtext('pubDate')
             date=(parsedate_to_datetime(stamp) if stamp else datetime.fromisoformat(i.findtext('{*}published') or i.findtext('{*}updated'))).astimezone(now.tzinfo)
-            if not timedelta(0)<=now-date<timedelta(hours=24):continue
+            if not timedelta(0)<=now-date<window(now):continue
             url=i.findtext('link') or next((l.get('href') for l in i.findall('{*}link') if l.get('rel','alternate')=='alternate'),'')
             if not url.startswith('https://'):continue
             title=clean(i.findtext('{*}title'))
@@ -117,7 +118,7 @@ def projects(now):
             for row in rows:
                 if row['fork'] or row['owner']['login'].lower()!=login or not row['description']:continue
                 when=datetime.fromisoformat(row['created_at']).astimezone(now.tzinfo)
-                if not timedelta(0)<=now-when<timedelta(hours=24):continue
+                if not timedelta(0)<=now-when<window(now):continue
                 url=row['html_url']
                 if not url.startswith('https://github.com/'+login+'/'):continue
                 out.append((when.date(),github[login],'GitHub',url,'新建项目 · '+row['name'],row['description'][:240],url,'项目'))

@@ -59,6 +59,7 @@ for(const item of cards.sort((a,b)=>b.score-a.score)){
  if(item.score<6||item.id==='signals'||picks.some(x=>x.id===item.id||x.url===item.url))continue;
  picks.push(item);if(picks.length===3)break
 }
+if(!picks.length)$("#lead").textContent="本期暂无重点推荐，可从「浏览主题」查看其他内容。";
 picks.forEach(({c,id},i)=>{
  const copy=c.cloneNode(true);
  copy.querySelectorAll('.art,.links,details').forEach(x=>x.remove());

@@ -1,3 +1,4 @@
+from issue_window import window
 """Public post links, grouped by author. No copied videos or inferred quotations."""
 from collections import defaultdict
 from datetime import timedelta
@@ -16,7 +17,7 @@ EXTRA={'aiwarts':'卡尔的AI沃茨','indigox':'indigo','krea_ai':'Krea AI','mes
 ACCOUNTS={**EXTRA,**handles}
 PEOPLE=set(ACCOUNTS)
 PLATFORMS = {'x.com':'X','twitter.com':'X','bilibili.com':'B 站','b23.tv':'B 站',
-             'xiaohongshu.com':'小红书','xhslink.com':'小红书','douyin.com':'抖音',
+             'douyin.com':'抖音',
              'youtube.com':'YouTube','mp.weixin.qq.com':'公众号'}
 TOPICS = re.compile(r'AI|大模型|人工智能|编程|产品设计|机器人|开源|智能体|软件|工作流|交互|心理|情绪|焦虑|孤独|陪伴|专注|学习|作文|课堂|教学|教育|习惯|记忆|创意|动画|自制|教程|Claude|ChatGPT',re.I)
 VIDEOS = re.compile(r'<a href="(https://www\.(?:bilibili\.com/video/BV[\w]+|douyin\.com/video/\d+))"[^>]*>\s*<b>[^<]*</b>\s*<span>([^<]+)</span>\s*<em>([^<]+)</em>',re.I)
@@ -68,7 +69,7 @@ def _posts(now,items):
             u=urlsplit(link)
             date=parsedate_to_datetime(item.findtext('pubDate')).astimezone(now.tzinfo)
         except (ValueError,TypeError): continue
-        if not timedelta(0)<=now-date<timedelta(hours=24): continue
+        if not timedelta(0)<=now-date<window(now): continue
         platform=next((v for h,v in PLATFORMS.items() if u.hostname==h or (u.hostname or '').endswith('.'+h)),None)
         if not platform or u.username or '/search' in u.path: continue
         author=by[1]
@@ -92,7 +93,6 @@ def direct(now):
     def get(url):
         return subprocess.check_output(['curl','-fsSL','--compressed','--max-time','8','--max-filesize','4000000',url],stderr=subprocess.DEVNULL)
     from datetime import datetime
-    yield from red_notes(now,get)
     for mid,expected in [('163637592','老师好我叫何同学'),('313468110','数字生命卡兹克')]:
         try:
             obj=json.loads(get('https://api.bilibili.com/x/polymer/web-dynamic/v1/feed/space?host_mid='+mid))
@@ -101,7 +101,7 @@ def direct(now):
                 by=modules['module_author']
                 if str(by['mid'])!=mid or by['name']!=expected or item['type']!='DYNAMIC_TYPE_AV':continue
                 dt=datetime.fromtimestamp(by['pub_ts'],now.tzinfo)
-                if not timedelta(0)<=now-dt<timedelta(hours=24):continue
+                if not timedelta(0)<=now-dt<window(now):continue
                 work=modules['module_dynamic']['major']['archive']
                 if not re.fullmatch(r'BV\w+',work['bvid']):continue
                 url='https://www.bilibili.com/video/'+work['bvid']
@@ -115,7 +115,7 @@ def direct(now):
                 post=row['content'].get('tweet')
                 if not post or post['user']['screen_name'].lower()!=user or post.get('retweeted_status'):continue
                 dt=parsedate_to_datetime(post['created_at']).astimezone(now.tzinfo)
-                if not timedelta(0)<=now-dt<timedelta(hours=24) or not post['id_str'].isdigit():continue
+                if not timedelta(0)<=now-dt<window(now) or not post['id_str'].isdigit():continue
                 url='https://x.com/'+user+'/status/'+post['id_str']
                 title=re.sub(r'https?://\S+','',post['full_text']).strip().splitlines()[0]
                 yield dt.date(),handles[user],'X',url,title[:100],post['full_text'][len(title[:100]):][:160],url,'原帖'
@@ -124,31 +124,6 @@ def direct(now):
             break
         except (ValueError,IndexError,KeyError,TypeError,AttributeError):continue
 
-
-def red_notes(now,get):
-    """Only use dated notes with public permalinks on the linked author page."""
-    from datetime import datetime
-    import json
-    uid='62c98736000000001501e075'
-    page='https://www.xiaohongshu.com/user/profile/'+uid
-    try:
-        raw=get(page).decode()
-        match=re.search(r'window\.__INITIAL_STATE__\s*=\s*(\{.*?\})\s*;?\s*</script>',raw,re.S)
-        if not match:return
-        state=json.loads(re.sub(r'(:\s*)undefined(?=\s*[,}])',r'\1null',match[1]))
-        user=state['user']
-        if user['userPageData']['basicInfo']['nickname']!='数字生命卡兹克':return
-        for row in user['notes'][0]:
-            card=row.get('noteCard') or {}
-            key=card.get('noteId') or row.get('id','')
-            if not re.fullmatch('[a-f0-9]{24}',key) or not card.get('time'):continue
-            if card.get('user',{}).get('userId')!=uid:continue
-            stamp=datetime.fromtimestamp(int(card['time'])/1000,now.tzinfo)
-            title=card.get('displayTitle') or card.get('title')
-            if title and timedelta(0)<=now-stamp<timedelta(hours=24):
-                yield stamp.date(),'数字生命卡兹克','小红书','https://www.xiaohongshu.com/explore/'+key,title,'',page,'作者主页'
-    except (ValueError,KeyError,TypeError,IndexError,AttributeError,OverflowError,OSError,subprocess.CalledProcessError):
-        return
 
 def feed_posts(now,items):
     # Numbered tutorial steps and the full tutorial can arrive in different feeds.
