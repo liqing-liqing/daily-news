@@ -31,6 +31,8 @@ def observation(now,sample,selected):
             return []
     with ThreadPoolExecutor(4) as pool:
         data=dict(zip(feeds,pool.map(read,feeds)))
+    from aihot_feed import public_posts
+    if not sample: data['all'] = public_posts() + data['all']
     data['all']+=selected
     out=[('radar','创意雷达',radar(data['show'],now))]
     used=set()

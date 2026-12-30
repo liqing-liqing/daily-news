@@ -49,3 +49,36 @@ def supplement(items, now):
         except (subprocess.CalledProcessError, KeyError, TypeError, ValueError) as error:
             print('AIHOT 备用接口不可用', error)
     return items
+
+
+def public_posts(fetch=None):
+    """Read the whole publication window, retaining good pages on upstream errors."""
+    from urllib.parse import urlencode
+    import time
+    base = API.replace('mode=selected', 'mode=all')
+    cursor = ''
+    seen = set()
+    rows = []
+    for _ in range(10):
+        url = base + ('&' + urlencode({'cursor': cursor}) if cursor else '')
+        try:
+            if fetch:
+                raw = fetch(url)
+            else:
+                if cursor:
+                    time.sleep(1)
+                raw = subprocess.check_output(['curl', '--compressed', '-fsSL', '--max-time', '22',
+                                               '--max-filesize', '4000000', url])
+            data = json.loads(raw)
+            if not isinstance(data.get('items'), list):
+                break
+            rows.extend(parse_json(raw))
+            page = data.get('page') or {}
+            cursor = page.get('nextCursor')
+            if not page.get('hasMore') or not isinstance(cursor, str) or not cursor or cursor in seen:
+                break
+            seen.add(cursor)
+        except (OSError, subprocess.CalledProcessError, ValueError, TypeError, AttributeError):
+            break
+    print('AIHOT 公开条目', len(rows))
+    return rows

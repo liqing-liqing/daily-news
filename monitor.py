@@ -1,3 +1,4 @@
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timedelta
 from email.utils import parsedate_to_datetime
@@ -17,7 +18,7 @@ sources=dict(line.split('|') for line in Path('subscriptions.txt').read_text().s
 assert set(sources)<=set(names.values())
 rules={
 'AI 技术':r'模型|推理|训练|大语言|神经网络|\b(LLMs?|models?|inference|pretraining|transformers?|reasoning|benchmark)\b',
-'AI 创作':r'视频|生图|图像|创作|动效|动画|video generat|image|generative art|animation|diffusion|midjourney',
+'AI 创作':r'影片|调色|建模|视频|生图|图像|创作|动效|动画|video generat|image|generative art|animation|diffusion|midjourney',
 '独立开发':r'变现|收入|订阅|创业|独立开发|付费|定价|startup|founder|indie|bootstrap|revenue|pricing|monetiz|subscription',
 '产品体验':r'产品|用户|设计|体验|prototyp|增长|交互|留存|product|customer|growth|interface|design|\bux\b|onboarding|retention',
 '教育学习':r'教学|教育|学习|练习|课堂|老师|学生|teach|educat|students?|classroom|curriculum|tutor|(?<!machine )(?<!deep )learning|pedagogy',
@@ -35,7 +36,7 @@ def value(title,body):
     if re.search(r'^(RT @|转发微博|转发：)|限时优惠|领券|优惠码|抽奖|招聘|career.launch|open jobs|带货|sponsored|discount code|we.re hiring',text,re.I):return 0
     signals=[
         r'实测|对比测试|复现|实验|访谈|留存率|付费率|用户反馈|benchmark|experiment|case study|interviewed|user research',
-        r'工作流|教程|实现|搭建|新建项目|原型|开源|源码|演示|制作|how (to|I|we)|built|workflow|demo\b|open.source|prototype|tutorial',
+        r'工作流|教程|配置实践|我的用法|完整步骤|实现|搭建|新建项目|原型|开源|源码|演示|制作|how (to|I|we)|built|workflow|demo\b|open.source|prototype|tutorial',
         r'新增|支持了|新功能|推出|发布|升级|上线|生成|自动化|released?|introducing|launch|now supports|generat|automat',
         r'教育|情绪|心理|学习|记忆|知识|笔记|teaching|learning|emotion|memory|notes\b'
     ]
@@ -86,10 +87,17 @@ def build(now,sample,data,social):
     used=set()
     authors=set()
     cards=[]
+    crossposts=defaultdict(list)
     for date,author,platform,url,title,body,source,credit in sorted(items+list(social),key=lambda x:(value(x[4],x[5]),x[0]),reverse=True):
         score=value(title,body)
         tags=classify(title,body)
         if not score or not tags or url in used:continue
+        # Compare the distinctive tool names of cross-platform writeups.
+        tools=set(re.findall(r'[a-z][a-z0-9]{3,}',(title+' '+body).lower()))
+        if any(other!=platform and len(tools & old)>=3 and
+               len(tools & old)>=0.65*min(len(tools),len(old))
+               for other,old in crossposts[author]):continue
+        crossposts[author].append((platform,tools))
         used.add(url)
         authors.add(author)
         badge=' · '.join(tags)

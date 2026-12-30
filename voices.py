@@ -10,7 +10,11 @@ from urllib.parse import urlsplit
 
 BOARD = 'https://muchensu77-create.github.io/hotspot-tracker/'
 from monitor import handles,names
-PEOPLE=set(handles)
+# Public author and studio accounts with hands-on production examples.
+EXTRA={'aiwarts':'卡尔的AI沃茨','indigox':'indigo','krea_ai':'Krea AI','meshyai':'Meshy',
+       'lumalabsai':'Luma AI','pixverse':'PixVerse','elevenlabs':'ElevenLabs','openaidevs':'OpenAI Developers'}
+ACCOUNTS={**EXTRA,**handles}
+PEOPLE=set(ACCOUNTS)
 PLATFORMS = {'x.com':'X','twitter.com':'X','bilibili.com':'B 站','b23.tv':'B 站',
              'xiaohongshu.com':'小红书','xhslink.com':'小红书','douyin.com':'抖音',
              'youtube.com':'YouTube','mp.weixin.qq.com':'公众号'}
@@ -52,7 +56,7 @@ def board_posts(now,sample):
         platform='B 站' if 'bilibili.com/' in url else '抖音'
         yield date,author,platform,url,title,'',BOARD,'热点看板 · '+likes
 
-def feed_posts(now,items):
+def _posts(now,items):
     for item in items:
         desc=item.findtext('description','')
         match=re.search(r'href="(https://[^"]+)">阅读原文',desc)
@@ -71,16 +75,16 @@ def feed_posts(now,items):
         if platform=='X':
             handle=re.fullmatch(r'/(\w+)/status/\d+/?',u.path)
             if not handle or handle[1].lower() not in PEOPLE: continue
-            author=handles[handle[1].lower()]
+            author=ACCOUNTS[handle[1].lower()]
         if platform=='公众号':
             author=author.removeprefix('公众号：')
-            if author not in ('数字生命卡兹克','歸藏','宝玉','刘小排','少楠','张小珺','晚点张小珺'): continue
+            if author not in ('数字生命卡兹克','歸藏','宝玉','刘小排','少楠','张小珺','晚点张小珺','卡尔的AI沃茨'): continue
         if author=='晚点张小珺':author='张小珺'
-        if author.casefold() not in names:continue
+        if author.casefold() not in names and author not in EXTRA.values():continue
         title=text(item.findtext('title',''))
         if not title: continue
         summary=text(desc.split('</p>')[0])
-        yield date.date(),author,platform,link,title,summary[:160]+('…' if len(summary)>160 else ''),origin,'AIHOT 收录'
+        yield date,author,platform,link,title,summary[:160]+('…' if len(summary)>160 else ''),origin,'AIHOT 收录'
 
 def direct(now):
     import json
@@ -88,20 +92,21 @@ def direct(now):
     def get(url):
         return subprocess.check_output(['curl','-fsSL','--compressed','--max-time','8','--max-filesize','4000000',url],stderr=subprocess.DEVNULL)
     from datetime import datetime
-    try:
-        mid='163637592'
-        obj=json.loads(get('https://api.bilibili.com/x/polymer/web-dynamic/v1/feed/space?host_mid='+mid))
-        for item in obj['data']['items']:
-            modules=item['modules']
-            by=modules['module_author']
-            if str(by['mid'])!=mid or by['name']!='老师好我叫何同学' or item['type']!='DYNAMIC_TYPE_AV':continue
-            dt=datetime.fromtimestamp(by['pub_ts'],now.tzinfo)
-            if not timedelta(0)<=now-dt<timedelta(hours=24):continue
-            work=modules['module_dynamic']['major']['archive']
-            if not re.fullmatch(r'BV\w+',work['bvid']):continue
-            url='https://www.bilibili.com/video/'+work['bvid']
-            yield dt.date(),by['name'],'B 站',url,work['title'],work.get('desc','')[:160],url,'原作'
-    except (ValueError,KeyError,TypeError,subprocess.CalledProcessError):print('B站公开动态不可用')
+    yield from red_notes(now,get)
+    for mid,expected in [('163637592','老师好我叫何同学'),('313468110','数字生命卡兹克')]:
+        try:
+            obj=json.loads(get('https://api.bilibili.com/x/polymer/web-dynamic/v1/feed/space?host_mid='+mid))
+            for item in obj['data']['items']:
+                modules=item['modules']
+                by=modules['module_author']
+                if str(by['mid'])!=mid or by['name']!=expected or item['type']!='DYNAMIC_TYPE_AV':continue
+                dt=datetime.fromtimestamp(by['pub_ts'],now.tzinfo)
+                if not timedelta(0)<=now-dt<timedelta(hours=24):continue
+                work=modules['module_dynamic']['major']['archive']
+                if not re.fullmatch(r'BV\w+',work['bvid']):continue
+                url='https://www.bilibili.com/video/'+work['bvid']
+                yield dt.date(),by['name'],'B 站',url,work['title'],work.get('desc','')[:160],url,'原作'
+        except (ValueError,KeyError,TypeError,subprocess.CalledProcessError):break
     for user in ('thsottiaux','karpathy','sama','emollick','simonw'):
         try:
             page=get('https://syndication.twitter.com/srv/timeline-profile/screen-name/'+user)
@@ -118,3 +123,45 @@ def direct(now):
             print('X 公开时间线不可用')
             break
         except (ValueError,IndexError,KeyError,TypeError,AttributeError):continue
+
+
+def red_notes(now,get):
+    """Only use dated notes with public permalinks on the linked author page."""
+    from datetime import datetime
+    import json
+    uid='62c98736000000001501e075'
+    page='https://www.xiaohongshu.com/user/profile/'+uid
+    try:
+        raw=get(page).decode()
+        match=re.search(r'window\.__INITIAL_STATE__\s*=\s*(\{.*?\})\s*;?\s*</script>',raw,re.S)
+        if not match:return
+        state=json.loads(re.sub(r'(:\s*)undefined(?=\s*[,}])',r'\1null',match[1]))
+        user=state['user']
+        if user['userPageData']['basicInfo']['nickname']!='数字生命卡兹克':return
+        for row in user['notes'][0]:
+            card=row.get('noteCard') or {}
+            key=card.get('noteId') or row.get('id','')
+            if not re.fullmatch('[a-f0-9]{24}',key) or not card.get('time'):continue
+            if card.get('user',{}).get('userId')!=uid:continue
+            stamp=datetime.fromtimestamp(int(card['time'])/1000,now.tzinfo)
+            title=card.get('displayTitle') or card.get('title')
+            if title and timedelta(0)<=now-stamp<timedelta(hours=24):
+                yield stamp.date(),'数字生命卡兹克','小红书','https://www.xiaohongshu.com/explore/'+key,title,'',page,'作者主页'
+    except (ValueError,KeyError,TypeError,IndexError,AttributeError,OverflowError,OSError,subprocess.CalledProcessError):
+        return
+
+def feed_posts(now,items):
+    # Numbered tutorial steps and the full tutorial can arrive in different feeds.
+    unique={}
+    for post in _posts(now,items):
+        unique.setdefault(post[3],post)
+    rows=list(unique.values())
+    guides=defaultdict(list)
+    for dt,author,platform,url,title,body,source,credit in rows:
+        if platform=='X' and re.search('完整教程|完整流程|full tutorial',title,re.I):
+            guides[author].append(dt)
+    for dt,author,platform,url,title,body,source,credit in rows:
+        if platform=='X' and re.match(r'^\d{1,2}[.、]\s+',body) and any(
+                abs(dt-guide)<timedelta(minutes=90) for guide in guides[author]):
+            continue
+        yield dt.date(),author,platform,url,title,body,source,credit
