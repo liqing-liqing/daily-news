@@ -27,6 +27,8 @@ jobs:
           echo "433e7c4f034d87fbe2353161e05f18646d7999452f801a4e1f0378522b9850ab  /tmp/zh.zip" | sha256sum -c -
           unzip -qo /tmp/zh.zip -d /tmp
       - run: python3 build.py
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Save Beijing daily edition
         run: |
           git config user.name "github-actions[bot]"

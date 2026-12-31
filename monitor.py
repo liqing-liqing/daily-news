@@ -141,14 +141,18 @@ github=dict(line.split('|') for line in Path('github-authors.txt').read_text().s
 assert set(github.values())<=set(names.values())
 
 def projects(now):
-    import json
+    import json,os
     def fetch(login):
         try:
-            raw=subprocess.check_output(['curl','-fsS','--max-time','10',f'https://api.github.com/users/{login}/repos?sort=created&per_page=10'],stderr=subprocess.DEVNULL)
+            endpoint=f'/users/{login}/repos?type=owner&sort=created&per_page=10'
+            cmd=['curl','-fsS','--max-time','10','https://api.github.com'+endpoint]
+            if os.environ.get('GH_TOKEN'):
+                cmd=['gh','api','--hostname','github.com',endpoint]
+            raw=subprocess.check_output(cmd,timeout=15,stderr=subprocess.DEVNULL)
             rows=json.loads(raw)
             out=[]
             for row in rows:
-                if row['fork'] or row['owner']['login'].lower()!=login or not row['description']:continue
+                if row.get('private',True) or row['fork'] or row['owner']['login'].lower()!=login or not row['description']:continue
                 when=datetime.fromisoformat(row['created_at']).astimezone(now.tzinfo)
                 if not timedelta(0)<=now-when<window(now):continue
                 url=row['html_url']
