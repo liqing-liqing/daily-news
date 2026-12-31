@@ -10,7 +10,7 @@ import subprocess
 from urllib.parse import urlsplit
 
 BOARD = 'https://muchensu77-create.github.io/hotspot-tracker/'
-from monitor import handles,names
+from monitor import handles,names,PRIORITY
 # Public author and studio accounts with hands-on production examples.
 EXTRA={'higgsfield':'Higgsfield AI','aiwarts':'卡尔的AI沃茨','indigox':'indigo','krea_ai':'Krea AI','meshyai':'Meshy',
        'lumalabsai':'Luma AI','pixverse':'PixVerse','elevenlabs':'ElevenLabs','openaidevs':'OpenAI Developers'}
@@ -79,13 +79,13 @@ def _posts(now,items):
             author=ACCOUNTS[handle[1].lower()]
         if platform=='公众号':
             author=author.removeprefix('公众号：')
-            if author not in ('数字生命卡兹克','歸藏','宝玉','刘小排','少楠','张小珺','晚点张小珺','卡尔的AI沃茨'): continue
+            if author not in PRIORITY and author not in ('晚点张小珺','卡尔的AI沃茨'): continue
         if author=='晚点张小珺':author='张小珺'
         if author.casefold() not in names and author not in EXTRA.values():continue
         title=text(item.findtext('title',''))
         if not title: continue
         summary=text(desc.split('</p>')[0])
-        yield date,author,platform,link,title,summary[:160]+('…' if len(summary)>160 else ''),origin,'AIHOT 收录'
+        yield date,author,platform,link,title,summary[:160]+('…' if len(summary)>160 else ''),origin,'AI HOT 转述'
 
 def direct(now):
     import json
@@ -93,7 +93,7 @@ def direct(now):
     def get(url):
         return subprocess.check_output(['curl','-fsSL','--compressed','--max-time','8','--max-filesize','4000000',url],stderr=subprocess.DEVNULL)
     from datetime import datetime
-    for mid,expected in [('163637592','老师好我叫何同学'),('313468110','数字生命卡兹克')]:
+    for mid,expected in [('163637592','老师好我叫何同学'),('313468110','数字生命卡兹克'),('946974','影视飓风'),('254463269','毕导THU'),('43914163','李永乐老师')]:
         try:
             obj=json.loads(get('https://api.bilibili.com/x/polymer/web-dynamic/v1/feed/space?host_mid='+mid))
             for item in obj['data']['items']:
@@ -105,9 +105,11 @@ def direct(now):
                 work=modules['module_dynamic']['major']['archive']
                 if not re.fullmatch(r'BV\w+',work['bvid']):continue
                 url='https://www.bilibili.com/video/'+work['bvid']
-                yield dt.date(),by['name'],'B 站',url,work['title'],work.get('desc','')[:160],url,'原作'
+                yield dt.date(),{'影视飓风':'影视飓风Tim','毕导THU':'毕导'}.get(expected,expected),'B 站',url,work['title'],work.get('desc','')[:160],url,'原作'
         except (ValueError,KeyError,TypeError,subprocess.CalledProcessError):break
-    for user in ('thsottiaux','karpathy','sama','emollick','simonw'):
+    featured=[login for login,name in handles.items() if name in PRIORITY and login not in ('thsottiaux','darioamodei')]
+    offset=(now.date().toordinal()*6)%len(featured) if featured else 0
+    for user in ['thsottiaux','darioamodei']+(featured[offset:]+featured[:offset])[:6]:
         try:
             page=get('https://syndication.twitter.com/srv/timeline-profile/screen-name/'+user)
             data=json.loads(BeautifulSoup(page,'html.parser').find(id='__NEXT_DATA__').string)

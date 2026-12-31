@@ -33,6 +33,8 @@ const types=['研究证据','用户需求','产品案例','工具方法','持续
 const cards=[];
 function classify(card,id){
  const t=card.querySelector('h4,summary')?.textContent||'';
+ if(card.dataset.reference)return '专题选读';
+ if(id==='opc'&&/付费|访谈|订单|获客/.test(t))return types[1];
  if(id==='signals'||/用户反馈|痛点|家长不|困扰/.test(t))return types[1];
  if(/研究发现|研究表明|实验结果|元分析/.test(t+' '+(card.querySelector('p')?.textContent||'')))return types[0];
  if(/教程|方法|技巧|如何|怎么|工作流|指南|实践|入门|策略/.test(t))return types[3];
@@ -40,15 +42,20 @@ function classify(card,id){
  return types[4]
 }
 for(const s of sections){
- if(s.id==='creators')continue;
+ if(s.id==='creators'||(focused&&s.id==='voices'))continue;
  for(const c of s.querySelectorAll('article,#radar details')){
  c.dataset.kind=classify(c,s.id);
  if(c.matches('article')){
  const a=c.querySelector('h4 a');if(!a)continue;
  const title=a.textContent;
- const score=Number(c.dataset.value||0)+(/笔记|记忆|学习|情绪|知识|教育|阅读|心理|陪伴|复习|写作|工作流|动画|可视化/.test(title)?6:0)+(/教程|开源|工具|如何|原型|实测|实验|研究发现|生成|自动化|交互|复现|演示/.test(title)?7:0)-(title.length>65?4:0);
+ if(focused && !c.dataset.reference && (c.dataset.priority||/ · (X|B ?站|抖音|作者专栏|公众号|YouTube|GitHub|Show HN) · /.test(c.querySelector('small')?.textContent||''))){
+   $('#voices').append(c.cloneNode(true))
+ }
+ if(c.dataset.reference)continue;
+ const score=(c.dataset.priority?4:0)+(/3D|工作流|互动案例|创作|作品集/.test(title)?6:0)+Number(c.dataset.value||0)+(/笔记|记忆|学习|情绪|知识|教育|阅读|心理|陪伴|复习|写作|工作流|动画|可视化/.test(title)?6:0)+(/教程|开源|工具|如何|原型|实测|实验|研究发现|生成|自动化|交互|复现|演示/.test(title)?7:0)-(title.length>65?4:0);
  if(/限时|爆料|传闻|优惠|领券|立减|抽奖|到手价|失窃/.test(title))continue;
- cards.push({c,title,score,id:s.id,url:a.href});
+ if(!focused || (c.querySelector('p')?.textContent.trim().length>=12 && !/译文待校对/.test(title)))
+   cards.push({c,title,score,id:s.id,url:a.href});
  if(/笔记|记忆|知识|检索|资料|复习|写作|阅读|文档|闪卡|信息整理/.test(title))$('#knowledge').append(c.cloneNode(true))
  }
  }
@@ -59,12 +66,37 @@ for(const item of cards.sort((a,b)=>b.score-a.score)){
  if(item.score<6||item.id==='signals'||picks.some(x=>x.id===item.id||x.url===item.url))continue;
  picks.push(item);if(picks.length===3)break
 }
+if(focused){
+ const displayed=new Set(picks.map(x=>x.url));
+ $('#lab').hidden=true;
+ if(!$('#voices article'))$('#voices').insertAdjacentHTML('beforeend','<p>本期没有新的创作者动态。</p>');
+ const index=$('#desks');index.hidden=false;
+ for(const desk of [...document.querySelectorAll('[data-desk]'),$('#voices')]){
+  const b=document.createElement('button');b.type='button';
+  const label=desk.dataset.desk||'创作者动态';
+  const first=[...desk.querySelectorAll('article h4 a')].find(a=>!displayed.has(a.href));
+  if(first)displayed.add(first.href);
+  const key=document.createElement('strong');key.textContent=label;
+  const preview=document.createElement('span');
+  preview.textContent=first?.textContent.replace(/ *↗$/,'')||'查看本期';
+  if(first?.closest('article').dataset.reference)preview.textContent='选读 · '+preview.textContent;
+  if(desk.id==='voices'){
+    const names=[...new Set([...desk.querySelectorAll('[data-priority] small:first-child')].map(el=>el.textContent.split(' · ')[0]))];
+    if(names.length)preview.textContent=names.slice(0,3).join('、');
+  }
+  b.append(key,preview);
+  b.onclick=()=>tabs.find(a=>a.hash==='#'+desk.id).click();
+  index.append(b)
+ }
+}
 if(!picks.length)$("#lead").textContent="本期暂无重点推荐，可从「浏览主题」查看其他内容。";
 picks.forEach(({c,id},i)=>{
  const copy=c.cloneNode(true);
  copy.querySelectorAll('.art,.links,details').forEach(x=>x.remove());
+ const headline=copy.querySelector('h4 a');
+ headline.textContent=headline.textContent.replace(/ *↗$/,'');
  const meta=copy.querySelector('small');
- meta.textContent='0'+(i+1)+'　/　'+$('#'+id+' h2').firstChild.textContent.trim()+'　·　'+meta.textContent.split(' · ')[0];
+ meta.textContent='0'+(i+1)+'　/　'+$('#'+id+' h2').firstChild.textContent.trim()+'　·　'+meta.textContent.split(' · ')[0]+(/AI ?HOT 转述/.test(meta.textContent)?' · AI HOT 转述':'');
  if(!i){
  const art=document.createElement('div');art.className='dawn';art.setAttribute('aria-hidden','true');
  let lines='';
@@ -120,6 +152,9 @@ $('#download').onclick=()=>{
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));link.download='日览收藏.md';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
 };
 $('#mode').onclick=()=>{$('#mode').textContent=document.body.classList.toggle('compact')?'图文阅读':'精简阅读'};
+function matchesKind(card,type){
+ return type==='重点作者'?card.dataset.priority==='yes':card.dataset.kind===type
+}
 function filter(key){
  const q=$('#query').value.trim().toLowerCase();
  const home=key==='#all'&&!q;
@@ -129,8 +164,8 @@ function filter(key){
  bar.hidden=onShelf||home||key==='#creators'||key==='#all';
  if(!bar.hidden){
  const items=[...$(key).querySelectorAll('[data-kind]')].filter(c=>key!=='#voices'||!subject||(c.dataset.subject||'').includes(subject));
- for(const type of ['',...types]){
- const size=items.filter(x=>!type||x.dataset.kind===type).length;
+ for(const type of ['','重点作者',...types,'专题选读']){
+ const size=items.filter(x=>!type||matchesKind(x,type)).length;
  if(type&&!size)continue;
  const b=document.createElement('button');
  b.textContent=(type||'全部')+' '+size;b.setAttribute('aria-pressed',type===kind);
@@ -142,10 +177,10 @@ function filter(key){
  $('main').hidden=onShelf||home;
  let any=false;
  sections.forEach(s=>{
- const included=(key==='#all'&&s.id!=='knowledge')||'#'+s.id===key;
+ const included=(key==='#all'&&s.id!=='knowledge'&&(!focused||s.id!=='voices'))||'#'+s.id===key;
  let matched=false;
  for(const c of s.querySelectorAll('article,#radar details')){
- c.hidden=(key==="#voices"&&!!subject&&!(c.dataset.subject||'').includes(subject))||(!!kind&&c.dataset.kind!==kind)||(!!q&&!c.textContent.toLowerCase().includes(q)) ||
+ c.hidden=(key==="#voices"&&!!subject&&!(c.dataset.subject||'').includes(subject))||(!!kind&&!matchesKind(c,kind))||(!!q&&!c.textContent.toLowerCase().includes(q)) ||
     (s.id==='creators' && ['zone','topic'].some(k=>$('#'+k).value && $('#'+k).value!==c.dataset[k]));
  if(!c.hidden)matched=true
  }
@@ -159,4 +194,4 @@ function filter(key){
 }
 $('#query').oninput=()=>filter(lastKey);
 
-for(const k of ['zone','topic'])$('#'+k).onchange=()=>filter(location.hash||'#all')
+for(const k of ['zone','topic'])$('#'+k).onchange=()=>filter(lastKey)

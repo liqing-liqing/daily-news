@@ -96,3 +96,33 @@ class BylineTest(unittest.TestCase):
         self.assertFalse(matches_byline('Jeremy Howard',item))
         item=fromstring('<entry><author><name>Paul A. Kirschner</name></author></entry>')
         self.assertTrue(matches_byline('Paul Kirschner',item))
+
+
+class FocusTest(unittest.TestCase):
+    def test_same_author_different_topics(self):
+        from focus import route
+        self.assertEqual(route('独立开发者的第一次付费复盘','','voices'),'opc')
+        self.assertEqual(route('给学生的语音练习工具','','voices'),'education')
+        self.assertEqual(route('情绪记录应用的交互设计','','voices'),'mind')
+        self.assertEqual(route('用户界面设计系统','','voices'),'product')
+        self.assertIsNone(route('手机优惠促销和限时补贴','','news'))
+        self.assertIsNone(route('How to say hi in French','','duo'))
+
+    def test_reference_dates_and_duplicates(self):
+        from focus import arrange,reading
+        from bs4 import BeautifulSoup
+        feed,_,n=arrange('')
+        self.assertEqual(n,0)
+        self.assertNotIn('Sal Khan',reading(feed,'2026-01-01'))
+        text=reading(feed,'2027-01-01')
+        self.assertEqual(text,reading(text,'2027-01-01'))
+        self.assertEqual(len(BeautifulSoup(text,'html.parser').select('[data-desk]')),7)
+
+    def test_prefer_firsthand_post(self):
+        from focus import arrange,card
+        src=card('tech','Thibault Sottiaux · X','12/31','https://x.com/thsottiaux/status/123','Codex 重置说明','')
+        other=card('tech','某媒体','12/31','https://example.org/','转述 Codex 限额重置','')
+        feed,_,n=arrange('<section id="brief">'+other+src+'</section>')
+        self.assertEqual(n,1)
+        self.assertIn('data-priority="yes"',feed)
+        self.assertNotIn('example.org',feed)

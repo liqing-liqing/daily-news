@@ -32,10 +32,13 @@ def roster(lines):
 names,handles,fields=roster(Path('people.txt').read_text().splitlines())
 if len(fields)!=9 or any(len(group)!=50 for group in fields.values()):
     raise ValueError('Expected 50 distinct creators per field')
+from focus import PRIORITY
 sources=dict(line.split('|') for line in Path('subscriptions.txt').read_text().splitlines())
 assert set(sources)<=set(names.values())
+assert set(PRIORITY)<=set(names.values())
+sources=dict(sorted(sources.items(),key=lambda item:item[0] not in PRIORITY))
 rules={
-'AI 技术':r'模型|推理|训练|大语言|神经网络|\b(LLMs?|models?|inference|pretraining|transformers?|reasoning|benchmark)\b',
+'AI 技术':r'Codex|模型|推理|训练|大语言|神经网络|\b(LLMs?|models?|inference|pretraining|transformers?|reasoning|benchmark)\b',
 'AI 创作':r'剪辑|分镜|像素画|漫剧|影片|调色|建模|视频|生图|图像|创作|动效|动画|video generat|image|generative art|animation|diffusion|midjourney',
 '独立开发':r'变现|收入|订阅|创业|独立开发|付费|定价|startup|founder|indie|bootstrap|revenue|pricing|monetiz|subscription',
 '产品体验':r'产品|用户|设计|体验|prototyp|增长|交互|留存|product|customer|growth|interface|design|\bux\b|onboarding|retention',
@@ -122,7 +125,12 @@ def build(now,sample,data,social):
     for date,author,platform,url,title,body,source,credit in sorted(items+list(social),key=lambda x:(value(x[4],x[5]),x[0]),reverse=True):
         score=value(title,body)
         tags=classify(title,body)
-        if not score or not tags or url in used:continue
+        if not score and (author in PRIORITY or re.search(r'独立开发|一人公司|bootstrapp|solopreneur|solo founder',title+' '+body,re.I)):
+            from focus import route
+            if not re.search('抽奖|转发微博|限时优惠|招聘|^RT @|sponsored',title+' '+body,re.I) and route(title,body,'voices') and re.search('观点|复盘|反思|原因|建议|思考|重置|用量|限额|体验设计|付费|收入|获客|续订|lessons|why |learned|trade.off|pricing|limits?|reset|revenue|sales|churn',title,re.I):
+                score=6
+        if not score or url in used:continue
+        if not tags:tags=['作者观点']
         # Compare the distinctive tool names of cross-platform writeups.
         tools=set(re.findall(r'[a-z][a-z0-9]{3,}',(title+' '+body).lower()))
         if any(other!=platform and len(tools & old)>=3 and
@@ -133,7 +141,8 @@ def build(now,sample,data,social):
         authors.add(author)
         badge=' · '.join(tags)
         ref=f'<a href="{escape(source)}">{escape(credit)}</a>' if source!=url else ''
-        cards.append(f'<article data-value="{score}" data-subject="{badge}"><div><small>{escape(author)} · {escape(platform)} · {date:%m/%d} {ref}</small><h4><a href="{escape(url)}">{escape(title)} ↗</a></h4><p>{escape(body)}</p><small>{badge}</small></div></article>')
+        priority=' data-priority="yes"' if author in PRIORITY else ''
+        cards.append(f'<article{priority} data-value="{score}" data-subject="{badge}"><div><small>{escape(author)} · {escape(platform)} · {date:%m/%d} {ref}</small><h4><a href="{escape(url)}">{escape(title)} ↗</a></h4><p>{escape(body)}</p><small>{badge}</small></div></article>')
     print('创作者动态',len(working),len(authors),len(cards))
     return f'<section id="voices"><h2>创作者动态 <small>{len(authors)} 位作者 · {len(cards)} 条</small></h2><div id="topics"></div>'+''.join(cards)+" </section>"
 

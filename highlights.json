@@ -1,0 +1,12 @@
+[
+ ["2026-12-31T16:13:18+08:00", "数字生命卡兹克 · X · AI HOT 转述", "works", "https://x.com/Khazix0918/status/2138549042108084612", "把一年的「鹈鹕骑车」做成一座 3D 展馆", "卡兹克把 11 件作品剪进一支 2 分 43 秒的动画，让一对鹈鹕母子当观众。技术演进有了一个具体的观看视角。这个叙事手法也适合孩子的作品集和个人年度回顾。"],
+ ["2026-12-31T18:56:46+08:00", "erkanerol · Show HN", "education", "https://news.ycombinator.com/item?id=51131131", "用同一家小公司的故事，教会六个系统思考概念", "作者把反馈循环、延迟和临界点等概念放进同一个互动案例。做教学工具时，可以让用户先预测改变一个条件的后果，再观察结果。"],
+ ["2026-12-31T12:13:28+08:00", "Thibault Sottiaux · X · AI HOT 转述", "tech", "https://x.com/thsottiaux/status/2138488687654748540", "Tibo 解释近期多次用量重置", "据 AI HOT 摘要，Tibo 称近期多次重置是人工操作。现有信息无法确认下一次重置的具体时间、适用套餐，或每位用户的 Codex 限额。"],
+ ["2026-12-31T21:21:08+08:00", "MohilV · Show HN", "opc", "https://news.ycombinator.com/item?id=51132380", "IndieTower 按天整理两大应用商店的上新产品", "作者把 App Store 和 Google Play 的新品按日期排列。独立开发者可以连续看一周同类新品如何定位，再回访它们是否继续更新。上架数量不能证明付费意愿。"],
+ ["2026-12-31T21:21:33+08:00", "biswarup_das · Show HN", "ideas", "https://news.ycombinator.com/item?id=51132383", "ViewerGap 把没人回答的评论变成下一期选题", "创作者把评论里的未解问题和原句放在一起。一个可试的想法是把同样的机制用在教学视频里，让老师看到哪一步最值得补讲。"],
+ ["2026-12-31T19:00:00+08:00", "Eli Susman · 伯克利幸福科学中心", "mind", "https://greatergood.berkeley.edu/podcasts/item/the_science_of_habits_so_small_they_stick", "把 30 秒的情绪练习接在一个老习惯后面", "心理学家 Eli Susman 讨论如何让短练习更容易坚持。节目建议把练习接在刷牙或给手机充电之后。产品设计可以让用户先选生活场景，再决定是否需要提醒。"],
+ ["2026-12-31T21:40:25+08:00", "heonny · Show HN", "works", "https://news.ycombinator.com/item?id=51132561", "BeeHerd 让几个 AI 在同一块看板上讨论", "这个自托管工具把不同助手的讨论放在一起。用户提出一个问题，只在需要拍板时介入，减少在多个聊天窗口之间转述的步骤。"],
+ ["2026-12-31T15:31:57+08:00", "jackyrwj · Show HN", "product", "https://news.ycombinator.com/item?id=51129709", "Scrim UI 把 AI 交互和动效做成可复用的组件", "作者展示了 197 个 React 组件，覆盖动效、着色器和 AI 界面。适合在原型阶段比较不同的等待反馈与状态变化。"],
+ ["2026-12-31T22:01:04+08:00", "OpenBMB · X · AI HOT 转述", "tech", "https://x.com/OpenBMB/status/2138636558827958570", "镜头前逐件摆食材，模型一边计数一边报库存", "OpenBMB 展示的 PineaFresh 用语音开始扫描，摄像头识别食材，也能直接读取购物小票。值得观察的是，语音、连续画面和清单如何在一次操作中配合。"],
+ ["2026-12-31T13:24:44+08:00", "zpwsmile · Show HN", "works", "https://news.ycombinator.com/item?id=51128985", "Tellawynn 在浏览器里造了一颗能走进去的星球", "作者用 WebGL 2 做了一个无需安装和注册的三维世界。先从远处旋转星球，再选地面上的一个位置进入，适合参考探索式学习的导航设计。"]
+]

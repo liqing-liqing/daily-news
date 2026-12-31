@@ -59,3 +59,21 @@ main,#shelf,#status,footer{clear:both}main section h2{border-color:#6367cc}main 
 #topics{display:flex;flex-wrap:wrap;gap:5px;padding:6px 0}
 #topics button{font-size:14px;padding:6px 9px;color:#464d78}
 #topics button[aria-pressed=true]{background:#e5e8ff;border-radius:8px;color:#222d94}
+#desks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5%;padding:5px 0 14px;clear:both}
+#desks button{display:flex;align-items:center;gap:14px;font-size:15px;text-align:left;border-top:1px solid #dce0ef;padding:17px 0;min-width:0}
+#desks button:after{content:'→';margin-left:auto;color:#6367ac}
+#desks strong{flex:0 0 5em;color:#3d4388;font-weight:600}
+#desks span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#485069}
+#desks button:hover span{color:#242acc}
+main [data-desk] article p,main #voices article p{display:block;line-height:1.7;color:#475268}
+.compact main article p{display:none}
+[data-reference] small{color:#95502b}
+[data-priority] small:first-child{color:#424da7}
+nav{flex-wrap:wrap}
+@media(max-width:960px){#desks{grid-template-columns:minmax(0,1fr)}#desks button{padding:14px 0;gap:8px;font-size:14px}}
+
+#front article p{display:block;overflow:visible}
+#front article h4 a{text-wrap:balance}
+#front article h4 a:hover{text-decoration:underline;text-underline-offset:4px}
+#front #duo:has(>article:only-child){grid-template-columns:1fr}
+.compact #front article p{display:none}

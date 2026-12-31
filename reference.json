@@ -1,0 +1,11 @@
+[
+ ["education", "2026-10-21", "Sal Khan · 可汗学院创始人", "https://blog.khanacademy.org/5-things-ive-come-to-believe-as-the-founder-of-a-nonprofit/", "教育工具到底在为谁设计？", "Sal Khan 提醒，选择工具的人、付费的人和真正使用工具的人可能各不相同。评估一款教育产品时，可以分别记录学校的采购理由、教师的备课负担和学生的学习结果。"],
+ ["education", "2026-12-15", "Caroline Hu Flexer · Khan Academy Kids 联合创始人", "https://blog.khanacademy.org/sesame-street-lessons-kids-apps/", "设计儿童应用时，也给坐在旁边的家长留个位置", "她从《芝麻街》学到，让大人也喜欢角色和故事，亲子就有机会一起参与。团队还邀请儿童和家长一起试用新活动，观察他们在哪些地方愿意共同探索。"],
+ ["education", "2026-11-17", "可汗学院 · 评测设计", "https://blog.khanacademy.org/explain-your-thinking-wrong-answers/", "同样算错折后价，下一句该问什么？", "有人忘了从原价里减掉优惠，有人误以为打七五折只要付四分之一。可汗学院用不带提示的追问让学生讲解过程，区分失误和概念误解。"],
+ ["mind", "2026-12-23", "Margaret Fan · 伯克利幸福科学中心", "https://greatergood.berkeley.edu/article/item/can_you_get_happier_and_more_resilient_in_one_month", "想少刷手机，四周练习如何安排？", "团队把一个月拆成四次练习，每周只引入一个做法。其中一周专门练习离开屏幕。设计上可以观察用户能否在生活中完成练习，打开应用的次数无法回答这个问题。"],
+ ["opc", "2026-01-23", "Arvid Kahl · The Bootstrapped Founder", "https://thebootstrappedfounder.com/the-1-improvement-myth-why-customer-conversations-beat-micro-improvements-every-time/", "一个人做产品，怎样识别看似勤奋的无效改动？", "Kahl 以反复修改落地页文案、重排任务清单为例，建议回到用户对话里确认问题，再决定下一步把时间花在哪。"],
+ ["product", "2026-12-22", "Victor Yocco · Smashing Magazine", "https://smashingmagazine.com/2026/12/designing-ai-recommendations-users-can-own/", "AI 建议批量修改记录，只有接受和拒绝够吗？", "Yocco 建议先显示影响范围，再允许用户排除个别记录、改写条件或转交他人。撤销时也要交代哪些影响已经发生，例如发出去的通知。"],
+ ["ideas", "2026-12-16", "Teresa Torres · Product Talk", "https://www.producttalk.org/where-discovery-starts/", "手里已经有了一个方案，如何找回它要解决的问题？", "Torres 提出，产品探索可以从一个指定方案起步。先把方案背后的需求和预期结果说清楚，再检验关键假设。"],
+ ["works", "2026-12-30", "Manoela Ilic · Codrops", "https://tympanus.net/codrops/2026/12/30/new-on-the-creative-web-3/", "把 Blender 场景搬进网页，保留动画、光照和声音", "Codrops 介绍了 Andrew Woan 的 Blended Export。它把浏览器当作三维场景的展示空间，适合参考互动展览和可探索的课程。"],
+ ["tech", "2026-12-21", "Liquid AI · Hugging Face", "https://huggingface.co/blog/LiquidAI/lfm3-dflash2", "让手机和笔记本上的语言模型更快生成", "团队介绍了用 DFlash2 草稿模型加速 LFM3 推理的方法。文中加速数字来自作者测试，实际表现取决于设备与任务。"]
+]

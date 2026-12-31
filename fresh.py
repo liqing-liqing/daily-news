@@ -61,7 +61,7 @@ def dedup(day,folder,feed,nav):
         if any(excluded(a['href']) for a in card.select('a[href]')):
             card.decompose()
     news=0
-    for sid in ['voices','aihot','news','education','product','mind','radar']:
+    for sid in ['brief','voices','aihot','news','education','product','mind','radar']:
         s=soup.find(id=sid)
         if not s:continue
         tab=menu.find(href='#'+sid)
@@ -95,6 +95,7 @@ def dedup(day,folder,feed,nav):
             tab.string=re.sub(r'\d+$',str(n),tab.get_text())
         if not n:
             s.decompose();tab.decompose();continue
+        if sid=='brief':continue
         if sid=='voices':
             authors={a.small.get_text().split(' · ')[0] for a in s.find_all('article')}
             s.h2.small.string=str(n)

@@ -46,7 +46,9 @@ def publish(now,nav,sections,count,sample):
     day=now.date().isoformat()
     from fresh import dedup
     raw,menu,count=dedup(day,Path("archive"),"".join(sections),"".join(nav))
-    data=dict(date=now.strftime("%Y.%m.%d · %H:%M"),nav=menu,feed=fill_photos(raw,sample),count=str(count))
+    import focus
+    raw,menu,count=focus.arrange(raw)
+    data=dict(focused=True,date=now.strftime("%Y.%m.%d · %H:%M"),nav=menu,feed=fill_photos(raw,sample),count=str(count))
     folder=Path('archive')
     if not sample and not count and '<article' not in raw: raise SystemExit('No new edition')
     if not sample:
@@ -59,6 +61,8 @@ def publish(now,nav,sections,count,sample):
     render_zh(issues)
     guide=directory()
     for issue in issues.values():
+        if issue.get('focused'):
+            issue['feed']=focus.reading(issue['feed'],issue['date'][:10].replace('.','-'))
         issue['nav']='<a href="#creators">博主指南</a>'+issue['nav']
         issue['feed']+=guide
     days=sorted(issues,reverse=True)

@@ -38,10 +38,21 @@ article small,.links a{font-size:11px}.links{margin:0}h4 a{font-size:15px}
 <main><section id="knowledge"><h2>知识工具</h2></section>@feed</main><footer><small>本期结束 · 部分内容由 OPUS-MT 机翻，原文见标题链接</small><a href="#top">回到顶部 ↑</a></footer>
 <script>
 document.querySelector('select').onchange=e=>location.assign(e.target.value+location.hash);
+const focused=!!document.querySelector('[data-desk]');
+if(focused){
+ const section=document.createElement('section');
+ section.id='voices';
+ section.innerHTML='<h2>创作者动态</h2>';
+ document.querySelector('main').append(section);
+ const link=document.createElement('a');link.href='#voices';link.textContent='创作者动态';
+ document.querySelector('nav').append(link);
+}
 const tabs=[...document.querySelectorAll('nav a') ],sections=[...document.querySelectorAll('main section')];
 function choose(){
  if(location.hash==="#watch") history.replaceState(null,"","#product");
- const key=tabs.some(a=>a.hash===location.hash)?location.hash:'#all';
+ const alias=focused?{'#news':'#tech','#aihot':'#tech','#radar':'#works'}:{};
+ const target=alias[location.hash]||location.hash;
+ const key=tabs.some(a=>a.hash===target)?target:'#all';
  tabs.forEach(a=>a.toggleAttribute('aria-current',a.hash===key));
  filter(key);
  document.querySelectorAll(".picker a").forEach(a=>a.hash=key);
