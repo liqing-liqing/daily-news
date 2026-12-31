@@ -56,7 +56,7 @@ def observation(now,sample,selected):
                 used.add(link)
                 excerpt=clean(desc)
                 excerpt=excerpt[:160]+('…' if len(excerpt)>160 else '')
-                rows.append((date,f'<article><div><small>{escape(tag)} · {date:%m/%d}</small><h4><a href="{escape(link)}">{escape(title)} ↗</a></h4><p>{escape(excerpt)}</p></div></article>'))
+                rows.append((date,f'<article><div><small>{escape(tag)} · {date:%m/%d %H:%M}</small><h4><a href="{escape(link)}">{escape(title)} ↗</a></h4><p>{escape(excerpt)}</p></div></article>'))
         print(label,len(rows))
         body=''.join(row for _,row in sorted(rows,reverse=True))
         out.append((key,label,f'<section id="{key}"><h2>{label} <small>{len(rows)}</small></h2>'+(body or '<p>暂无可核实的新内容</p>')+'</section>'))
@@ -92,6 +92,6 @@ def radar(items, now):
         except (TypeError,ValueError): continue
         if not timedelta(0)<=now-date<timedelta(days=7): continue
         author=item.findtext('{http://purl.org/dc/elements/1.1/}creator','')
-        links[link]=f'<p><small>{date:%m.%d} · {html.escape(author)}</small><br><a href="{html.escape(link)}">{html.escape(title[9:])} ↗</a></p>'
+        links[link]=f'<p><small>{date:%m.%d %H:%M} · {html.escape(author)}</small><br><a href="{html.escape(link)}">{html.escape(title[9:])} ↗</a></p>'
     out.append(f'<details><summary>近七天更多创意 · {len(links)} 条英文原帖</summary>'+(''.join(links.values()) or '暂无可用帖子')+'</details></section>')
     return ''.join(out)

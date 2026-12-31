@@ -101,7 +101,7 @@ def professional(now,data):
                 if not topic:continue
                 by=clean(item.findtext('{*}creator') or item.findtext('{*}author/{*}name'))
                 via=by+' · '+name if by and by!=name else name
-                yield dt.date(),via,topic,link,title,body[:190]
+                yield dt,via,topic,link,title,body[:190]
             except (TypeError,AttributeError,ValueError):continue
 
 
@@ -115,9 +115,9 @@ def highlights(now,data):
     for stamp,by,topic,url,title,body in json.loads(Path('highlights.json').read_text()):
         dt=datetime.fromisoformat(stamp).astimezone(now.tzinfo)
         if timedelta(0)<=now-dt<window(now):
-            rows.append(card(topic,by,dt.strftime('%m/%d'),url,title,body,22))
+            rows.append(card(topic,by,dt.strftime('%m/%d %H:%M'),url,title,body,22))
     for day,by,topic,url,title,body in professional(now,data):
-        rows.append(card(topic,by,day.strftime('%m/%d'),url,title,body,9))
+        rows.append(card(topic,by,day.strftime('%m/%d %H:%M'),url,title,body,9))
     return ''.join(rows)
 
 

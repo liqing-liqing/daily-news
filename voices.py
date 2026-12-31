@@ -106,7 +106,7 @@ def direct(now):
                 work=modules['module_dynamic']['major']['archive']
                 if not re.fullmatch(r'BV\w+',work['bvid']):continue
                 url='https://www.bilibili.com/video/'+work['bvid']
-                yield dt.date(),{'影视飓风':'影视飓风Tim','毕导THU':'毕导'}.get(expected,expected),'B 站',url,work['title'],work.get('desc','')[:160],url,'原作'
+                yield dt,{'影视飓风':'影视飓风Tim','毕导THU':'毕导'}.get(expected,expected),'B 站',url,work['title'],work.get('desc','')[:160],url,'原作'
         except (ValueError,KeyError,TypeError,subprocess.CalledProcessError):break
     featured=[login for login,name in handles.items() if name in PRIORITY and login not in ('thsottiaux','darioamodei')]
     offset=(now.date().toordinal()*6)%len(featured) if featured else 0
@@ -121,7 +121,7 @@ def direct(now):
                 if not timedelta(0)<=now-dt<window(now) or not post['id_str'].isdigit():continue
                 url='https://x.com/'+user+'/status/'+post['id_str']
                 title=re.sub(r'https?://\S+','',post['full_text']).strip().splitlines()[0]
-                yield dt.date(),handles[user],'X',url,title[:100],post['full_text'][len(title[:100]):][:160],url,'原帖'
+                yield dt,handles[user],'X',url,title[:100],post['full_text'][len(title[:100]):][:160],url,'原帖'
         except subprocess.CalledProcessError:
             print('X 公开时间线不可用')
             break
@@ -142,4 +142,4 @@ def feed_posts(now,items):
         if platform=='X' and re.match(r'^\d{1,2}[.、]\s+',body) and any(
                 abs(dt-guide)<timedelta(minutes=90) for guide in guides[author]):
             continue
-        yield dt.date(),author,platform,url,title,body,source,credit
+        yield dt,author,platform,url,title,body,source,credit

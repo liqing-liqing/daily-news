@@ -107,7 +107,7 @@ def posts(now,sample,data):
             else:
                 date=(parsedate_to_datetime(stamp) if stamp else datetime.fromisoformat(i.findtext('{*}published') or i.findtext('{*}updated'))).astimezone(now.tzinfo)
                 if not timedelta(0)<=now-date<window(now):continue
-                day=date.date()
+                day=date
             url=i.findtext('link') or next((l.get('href') for l in i.findall('{*}link') if l.get('rel','alternate')=='alternate'),'')
             if not url.startswith('https://'):continue
             title=clean(i.findtext('{*}title'))
@@ -123,13 +123,13 @@ def build(now,sample,data,social):
     for stamp,author,platform,url,title,body in json.loads(Path("spotlights.json").read_text()):
         dt=datetime.fromisoformat(stamp).astimezone(now.tzinfo)
         if timedelta(0)<=now-dt<window(now):
-            items.append((dt.date(),author,platform,url,title,body,url,"原帖"))
+            items.append((dt,author,platform,url,title,body,url,"原帖"))
     if not sample:items.extend(projects(now))
     used=set()
     authors=set()
     cards=[]
     crossposts=defaultdict(list)
-    for date,author,platform,url,title,body,source,credit in sorted(items+list(social),key=lambda x:(value(x[4],x[5]),x[0]),reverse=True):
+    for date,author,platform,url,title,body,source,credit in sorted(items+list(social),key=lambda x:(value(x[4],x[5]),x[0].isoformat()),reverse=True):
         score=value(title,body)
         tags=classify(title,body)
         if not score and (author in PRIORITY or re.search(r'独立开发|一人公司|bootstrapp|solopreneur|solo founder',title+' '+body,re.I)):
@@ -153,7 +153,8 @@ def build(now,sample,data,social):
         ref=f'<a href="{escape(source)}">{escape(credit)}</a>' if source!=url else ''
         priority=' data-priority="yes"' if author in PRIORITY else ''
         if practical:priority+=' data-practice="yes"'
-        cards.append(f'<article{priority} data-value="{score}" data-subject="{badge}"><div><small>{escape(author)} · {escape(platform)} · {date:%m/%d} {ref}</small><h4><a href="{escape(url)}">{escape(title)} ↗</a></h4><p>{escape(body)}</p><small>{badge}</small></div></article>')
+        when=date.strftime('%m/%d %H:%M' if isinstance(date,datetime) else '%m/%d')
+        cards.append(f'<article{priority} data-value="{score}" data-subject="{badge}"><div><small>{escape(author)} · {escape(platform)} · {when} {ref}</small><h4><a href="{escape(url)}">{escape(title)} ↗</a></h4><p>{escape(body)}</p><small>{badge}</small></div></article>')
     print('创作者动态',len(working),len(authors),len(cards))
     return f'<section id="voices"><h2>创作者动态 <small>{len(authors)} 位作者 · {len(cards)} 条</small></h2><div id="topics"></div>'+''.join(cards)+" </section>"
 
@@ -177,7 +178,7 @@ def projects(now):
                 if not timedelta(0)<=now-when<window(now):continue
                 url=row['html_url']
                 if not url.lower().startswith('https://github.com/'+login+'/'):continue
-                out.append((when.date(),github[login],'GitHub',url,'新建项目 · '+row['name'],row['description'][:240],url,'项目'))
+                out.append((when,github[login],'GitHub',url,'新建项目 · '+row['name'],row['description'][:240],url,'项目'))
             return out
         except (subprocess.CalledProcessError,ValueError,KeyError,TypeError):return None
     with ThreadPoolExecutor(3) as pool:

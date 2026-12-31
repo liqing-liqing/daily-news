@@ -1,68 +1,28 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>日览 · 每日精选</title>
-<style>
-*{box-sizing:border-box}body{margin:auto;max-width:1020px;padding:0 4% 60px;background:#fafaf7;color:#173530;font:16px/1.6 system-ui}header,summary,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}header{padding:24px 0 18px;border-bottom:2px solid}h1{margin:0;font-size:26px}i{color:#dc592b;font-style:normal}small,h3{font-size:13px;color:#58706b;font-weight:400;font-variant-numeric:tabular-nums}nav{display:flex;flex-wrap:wrap;gap:5px;padding:12px 0;background:#fafaf7;position:sticky;top:0;border-bottom:1px solid #dce4df}nav a{padding:6px 11px;font-size:14px;text-decoration:none;color:inherit;border-radius:6px}nav a:hover,summary:hover{background:#e9f1ec}nav a[aria-current]{background:#124c41;color:white}h2{font-size:21px;margin:26px 0 10px;border-left:4px solid #df6033;padding-left:10px;line-height:1.2}h3{margin:18px 0 6px}details{border-bottom:1px solid #dce4df}summary{cursor:pointer;padding:13px 8px;font-weight:550;list-style:none}summary::-webkit-details-marker{display:none}summary small{margin-left:auto;white-space:nowrap}summary:after{content:'＋';color:#637d76}details[open]{background:#eef4ee;padding-bottom:16px}details[open] summary:after{content:'−'}p,details>a{margin:6px 12px 12px;max-width:72ch}a{color:#97421e;text-underline-offset:4px;font-size:14px}footer{padding-top:26px}section{scroll-margin-top:130px}
-@media(max-width:660px){summary{display:grid;grid-template-columns:1fr auto;gap:4px}summary small{grid-column:1;margin:0}summary:after{grid-column:2;grid-row:1}header small{max-width:160px;text-align:right}nav a{padding:4px 7px}nav{position:static}}
-.picker{display:flex;align-items:center;gap:10px}.picker a,.picker span{font:24px system-ui;text-decoration:none;padding:0 7px}.picker span{color:#a6b9b4}.picker select{color:#174339;background:white;border:1px solid #baccc5;border-radius:8px;padding:9px;font:600 15px system-ui}
-article{display:grid;grid-template-columns:clamp(150px,21vw,218px) 1fr;gap:22px;padding:20px 0;border-bottom:1px solid #dce4df}.art{position:relative;aspect-ratio:20/13;border-radius:10px;overflow:hidden}.art>*{position:absolute;width:100%;height:100%;object-fit:cover}h4{margin:4px 0;line-height:1.45}h4 a{font-size:19px;color:inherit;text-decoration:none}h4 a:hover{text-decoration:underline}article p{font-size:15px;line-height:1.65;margin:6px 0 10px;overflow-wrap:anywhere}.links a{font-size:13px}
-@media(max-width:660px){header{flex-wrap:wrap}.picker{order:3;width:100%;justify-content:center}article{grid-template-columns:1fr 104px;gap:12px}article>div:last-child{display:contents}.art{grid-column:2;grid-row:1/3;align-self:center}article p,.links{grid-column:1/-1;margin:0}h4 a{font-size:16px}h4{margin:0}article small{font-size:12px}}
-article:not(:has(.art)){display:block}article:not(:has(.art))>div:last-child{display:block}article:not(:has(.art)) p{max-width:none;margin:6px 0 10px}.art{align-self:center}body{max-width:1920px;padding:0 clamp(14px,2.3vw,44px) 32px}
-header{padding:10px 0}nav{padding:7px 0;z-index:5}h2{font-size:18px;margin:16px 0 0}
-article{min-width:0;gap:12px;padding:11px 0;grid-template-columns:112px minmax(0,1fr)}
-article>div:last-child{min-width:0}
-article small,.links a{font-size:12px}
-article small{display:block;line-height:18px}
-.links{float:right;line-height:18px}
-h4{clear:both;margin:4px 0;line-height:1.4;overflow-wrap:anywhere}
-h4 a{font-size:16px}
-article p,article:not(:has(.art)) p,.more article p{margin:0;max-width:none;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.art{aspect-ratio:4/3;border-radius:6px}
-details{padding:4px 0}summary{padding:8px 4px}
-@media(min-width:960px){
-section:not([hidden]):has(>article),.more[open]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
-section>h2,.more,.more>summary{grid-column:1/-1}
-}
-@media(min-width:1660px){section:not([hidden]):has(>article),.more[open]{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:660px){
-header{gap:5px}h1{font-size:22px}.picker select{padding:4px}nav{gap:2px}
-article{grid-template-columns:minmax(0,1fr) 80px;gap:5px 10px}
-article>div:last-child{display:block;grid-area:1/1/2/2}
-.art{grid-area:1/2/2/3}
-article small,.links a{font-size:11px}.links{margin:0}h4 a{font-size:15px}
-}
-#voices article b{font-size:16px}#voices .post small{display:block;margin:3px 0}#voices .post small a{font-size:12px;color:inherit}#voices summary{font-size:13px;padding:4px 0;color:#186157}#voices .post+.post{margin-top:10px}#voices details{border:0;background:transparent}#voices .post p{margin:4px 0}
-@styles
-</style>
-<header id="top"><a class="brand" href="#all"><i></i>日览</a><div class="picker">@picker</div><button id="library">收藏</button><button id="menu" aria-expanded="false">浏览主题 ☰</button></header>
-<nav hidden aria-label="栏目"><a href="#all">今日精选</a><a href="#knowledge">知识工具</a>@nav</nav>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafafc">
+<title>日览 · 模块总览</title>
+<style>@styles</style>
+</head>
+<body>
+<header id="top">
+ <a class="brand" href="#all"><i></i>日览</a>
+ <nav aria-label="主导航">
+  <a href="#all">首页</a><a href="#voices">创作者动态</a><a href="#creators">博主指南</a>
+ </nav>
+ <button id="library"></button>
+</header>
 @studio
-<main><section id="knowledge"><h2>知识工具</h2></section>@feed</main><footer><small>本期结束 · 部分内容由 OPUS-MT 机翻，原文见标题链接</small><a href="#top">回到顶部 ↑</a></footer>
-<script>
-document.querySelector('select').onchange=e=>location.assign(e.target.value+location.hash);
-const focused=!!document.querySelector('[data-desk]');
-if(focused){
- const section=document.createElement('section');
- section.id='voices';
- section.innerHTML='<h2>创作者动态</h2>';
- document.querySelector('main').append(section);
- const link=document.createElement('a');link.href='#voices';link.textContent='创作者动态';
- document.querySelector('nav').append(link);
-}
-const tabs=[...document.querySelectorAll('nav a') ],sections=[...document.querySelectorAll('main section')];
-function choose(){
- if(location.hash==="#watch") history.replaceState(null,"","#product");
- const alias=focused?{'#news':'#tech','#aihot':'#tech','#radar':'#works'}:{};
- const target=alias[location.hash]||location.hash;
- const key=tabs.some(a=>a.hash===target)?target:'#all';
- tabs.forEach(a=>a.toggleAttribute('aria-current',a.hash===key));
- filter(key);
- document.querySelectorAll(".picker a").forEach(a=>a.hash=key);
- window.scrollTo(0,0)
-}
-tabs.forEach(a=>a.onclick=e=>{e.preventDefault();onShelf=false;refresh();$("#query").value="";toggleNav(false);history.pushState(null,'',a.hash);choose()});
-document.querySelector('footer a').onclick=e=>{e.preventDefault();window.scrollTo(0,0)};
-@scripts
-function toggleNav(show){$('nav').hidden=!show;$('#menu').setAttribute('aria-expanded',show)}
-$('#menu').onclick=()=>toggleNav($('nav').hidden);
-$('.brand').onclick=e=>{e.preventDefault();tabs[0].click()};
-window.onpopstate=()=>{onShelf=false;refresh();choose()};choose()
-</script></html>
+<main>
+ <div id="feed"></div>
+ <div id="directory" hidden>@guide</div>
+ <section id="shelf" hidden><h1>我的收藏</h1><p>仅保存在当前浏览器　<button id="download">导出 Markdown</button></p><div id="saved"></div></section>
+</main>
+<footer><small>日览　·　北京时间　·　部分内容由 OPUS-MT 机翻</small><a href="#top" id="back">回到顶部 ↑</a></footer>
+<script type="application/json" id="dataset">@data</script>
+<script>@scripts</script>
+</body>
+</html>

@@ -66,6 +66,6 @@ def videos(now, names, read=fetch):
                     if not known and not (METHOD.search(title) and TOPIC.search(title)):continue
                     if re.search('引流|私信|加群|领资料|求投币|限时免费',title):continue
                     seen.add(url)
-                    yield dt.date(),author,platform,url,title,'',source,'视频索引'
+                    yield dt,author,platform,url,title,'',source,'视频索引'
             except (OSError,ValueError,KeyError,AttributeError,csv.Error,subprocess.CalledProcessError):
                 continue

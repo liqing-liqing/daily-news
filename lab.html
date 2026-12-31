@@ -1,13 +1,27 @@
-<div class="tools"><input id="query" type="search" placeholder="搜索本期内容" aria-label="搜索本期"><button id="mode">精简阅读</button></div>
-<div id="front">
-<div class="kicker">今日必看 <small>@date 更新</small></div>
-<div id="lead"></div><div id="duo"></div>
-<div id="desks" hidden></div>
-<section id="lab">
-<div class="switch"><strong>产品机会</strong></div>
-<details><summary id="problem"></summary><div class="study"><div id="trial"></div><div id="price"></div></div></details>
-</section>
+<div id="hero">
+ <div><h1 id="heading">模块总览</h1><p id="updated"></p></div>
+ <svg viewBox="0 0 440 100" aria-hidden="true" preserveAspectRatio="xMaxYMid slice">
+  <defs><linearGradient id="glow" x1="0" x2="0" y1="0" y2="1">
+   <stop stop-color="#ffd59b"/><stop offset="1" stop-color="#ff765d"/>
+  </linearGradient></defs>
+  <circle cx="312" cy="53" r="38" fill="url(#glow)"/>
+  <path d="M0 70Q80 87 166 58T316 64Q378 81 448 44V100H0Z" fill="#fafafc"/>
+  <g id="waves" fill="none" stroke="#7475c2" stroke-width="1.05"></g>
+ </svg>
 </div>
-<div id="types"></div>
-<div id="shelf" hidden><h2>我的收藏</h2><p>仅保存在当前浏览器 · <button id="download">导出 Markdown</button></p><div id="saved"></div></div>
+<nav id="modules" aria-label="切换模块" hidden></nav>
+<div id="tools">
+ <div id="period" role="group" aria-label="时间范围">
+  <button data-range="7">近 7 天</button><button data-range="30">近 30 天</button><button data-range="all">全部历史</button>
+  <button id="custom" aria-expanded="false" aria-controls="dates">自选日期</button>
+ </div>
+ <label id="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg><input id="query" type="search" placeholder="搜索所有模块" aria-label="搜索内容"></label>
+ <button id="mode" aria-pressed="false">精简阅读</button>
+</div>
+<form id="dates" hidden>
+ <label>从 <input type="date" id="from" required></label>
+ <label>至 <input type="date" id="to" required></label>
+ <button type="submit">应用</button><button id="close" type="button">收起</button>
+</form>
+<div id="types" role="group" aria-label="内容类型"></div>
 <div id="status" role="status"></div>
