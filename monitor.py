@@ -36,7 +36,7 @@ sources=dict(line.split('|') for line in Path('subscriptions.txt').read_text().s
 assert set(sources)<=set(names.values())
 rules={
 'AI 技术':r'模型|推理|训练|大语言|神经网络|\b(LLMs?|models?|inference|pretraining|transformers?|reasoning|benchmark)\b',
-'AI 创作':r'漫剧|影片|调色|建模|视频|生图|图像|创作|动效|动画|video generat|image|generative art|animation|diffusion|midjourney',
+'AI 创作':r'剪辑|分镜|像素画|漫剧|影片|调色|建模|视频|生图|图像|创作|动效|动画|video generat|image|generative art|animation|diffusion|midjourney',
 '独立开发':r'变现|收入|订阅|创业|独立开发|付费|定价|startup|founder|indie|bootstrap|revenue|pricing|monetiz|subscription',
 '产品体验':r'产品|用户|设计|体验|prototyp|增长|交互|留存|product|customer|growth|interface|design|\bux\b|onboarding|retention',
 '教育学习':r'教学|教育|学习|练习|课堂|老师|学生|teach|educat|students?|classroom|curriculum|tutor|(?<!machine )(?<!deep )learning|pedagogy',
@@ -53,8 +53,8 @@ def value(title,body):
     text=title+' '+body
     if re.search(r'^(RT @|转发微博|转发：)|限时优惠|领券|优惠码|抽奖|招聘|career.launch|open jobs|带货|sponsored|discount code|we.re hiring',text,re.I):return 0
     signals=[
-        r'实测|对比测试|复现|实验|访谈|留存率|付费率|用户反馈|benchmark|experiment|case study|interviewed|user research',
-        r'工作流|教程|插件预览|开发日志|我写了|配置实践|我的用法|完整步骤|实现|搭建|新建项目|原型|开源|源码|演示|制作|how (to|I|we)|built|workflow|demo\b|open.source|prototype|tutorial',
+        r'安全优先级|缓存预热|剪辑点|镜头连续性|分镜表|导入.{0,20}会话|实测|对比测试|复现|实验|访谈|留存率|付费率|用户反馈|benchmark|experiment|case study|interviewed|user research',
+        r'工作流|教程|插件预览|开发日志|我写了|配置实践|我的用法|完整步骤|实现|搭建|新建项目|原型|人工选片|练习方式|自适应训练|收到预订|开源|源码|演示|制作|how (to|I|we)|built|workflow|demo\b|open.source|prototype|tutorial',
         r'新增|支持了|新功能|推出|发布|升级|上线|生成|自动化|released?|introducing|launch|now supports|generat|automat',
         r'教育|情绪|心理|学习|记忆|知识|笔记|teaching|learning|emotion|memory|notes\b'
     ]
@@ -73,12 +73,20 @@ def read(pair,sample):
 def clean(s):
     return ' '.join(unescape(re.sub('<[^>]+>',' ',s or '')).split())
 
+def matches_byline(name,item):
+    # Shared publications can carry another writer's work.
+    patterns={'Jeremy Howard':r'\bJeremy Howard\b','Paul Kirschner':r'\bPaul (?:A\.? )?Kirschner\b'}
+    if name not in patterns:return True
+    by=item.findtext('{*}creator') or item.findtext('{*}author/{*}name') or item.findtext('author') or ''
+    return bool(re.search(patterns[name],by,re.I))
+
 def posts(now,sample,data):
     with ThreadPoolExecutor(7) as pool:
         fetched=dict(zip(sources,pool.map(lambda pair:read(pair,sample),sources.items())))
     entries=[]
     for n,items in fetched.items():
-        for i in items:entries.append((n,i,'YouTube' if 'youtube.com' in sources[n] else '作者专栏'))
+        for i in items:
+            if matches_byline(n,i):entries.append((n,i,'YouTube' if 'youtube.com' in sources[n] else '作者专栏'))
     for items in data.values():
         for i in items:
             for tag in ('{*}creator','author'):
@@ -101,6 +109,11 @@ def posts(now,sample,data):
 
 def build(now,sample,data,social):
     items,working=posts(now,sample,data)
+    import json
+    for stamp,author,platform,url,title,body in json.loads(Path("spotlights.json").read_text()):
+        dt=datetime.fromisoformat(stamp).astimezone(now.tzinfo)
+        if timedelta(0)<=now-dt<window(now):
+            items.append((dt.date(),author,platform,url,title,body,url,"原帖"))
     if not sample:items.extend(projects(now))
     used=set()
     authors=set()
@@ -124,7 +137,9 @@ def build(now,sample,data,social):
     print('创作者动态',len(working),len(authors),len(cards))
     return f'<section id="voices"><h2>创作者动态 <small>{len(authors)} 位作者 · {len(cards)} 条</small></h2><div id="topics"></div>'+''.join(cards)+" </section>"
 
-github={'karpathy':'Andrej Karpathy','simonw':'Simon Willison','3b1b':'Grant Sanderson','shiffman':'Daniel Shiffman','antfu':'Anthony Fu','yyx990803':'尤雨溪','rauchg':'Guillermo Rauch','kentcdodds':'Kent C. Dodds'}
+github=dict(line.split('|') for line in Path('github-authors.txt').read_text().splitlines())
+assert set(github.values())<=set(names.values())
+
 def projects(now):
     import json
     def fetch(login):
@@ -137,7 +152,7 @@ def projects(now):
                 when=datetime.fromisoformat(row['created_at']).astimezone(now.tzinfo)
                 if not timedelta(0)<=now-when<window(now):continue
                 url=row['html_url']
-                if not url.startswith('https://github.com/'+login+'/'):continue
+                if not url.lower().startswith('https://github.com/'+login+'/'):continue
                 out.append((when.date(),github[login],'GitHub',url,'新建项目 · '+row['name'],row['description'][:240],url,'项目'))
             return out
         except (subprocess.CalledProcessError,ValueError,KeyError,TypeError):return None

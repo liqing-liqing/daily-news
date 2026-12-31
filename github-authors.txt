@@ -1,0 +1,36 @@
+3b1b|Grant Sanderson
+addyosmani|Addy Osmani
+antfu|Anthony Fu
+bcherny|Boris Cherny
+dhh|David Heinemeier Hansson
+fchollet|François Chollet
+hakimel|Hakim El Hattab
+jeremyhoward|Jeremy Howard
+jvns|Julia Evans
+jxnl|Jason Liu
+karpathy|Andrej Karpathy
+kentcdodds|Kent C. Dodds
+kepano|Steph Ango
+leaverou|Lea Verou
+leerob|Lee Robinson
+mattdesl|Matt DesLauriers
+mbostock|Mike Bostock
+mitchellh|Mitchell Hashimoto
+mli|李沐
+ncase|Nicky Case
+patriciogonzalezvivo|Patricio Gonzalez Vivo
+rauchg|Guillermo Rauch
+redblobgames|Amit Patel
+ruanyf|阮一峰
+shiffman|Daniel Shiffman
+shreyashankar|Shreya Shankar
+simonw|Simon Willison
+sindresorhus|Sindre Sorhus
+steipete|Peter Steinberger
+thesephist|Linus Lee
+timdettmers|Tim Dettmers
+tqchen|陈天奇
+tridao|Tri Dao
+wesbos|Wes Bos
+yihui|Yihui Xie
+yyx990803|尤雨溪

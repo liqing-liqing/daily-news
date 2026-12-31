@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 BOARD = 'https://muchensu77-create.github.io/hotspot-tracker/'
 from monitor import handles,names
 # Public author and studio accounts with hands-on production examples.
-EXTRA={'aiwarts':'卡尔的AI沃茨','indigox':'indigo','krea_ai':'Krea AI','meshyai':'Meshy',
+EXTRA={'higgsfield':'Higgsfield AI','aiwarts':'卡尔的AI沃茨','indigox':'indigo','krea_ai':'Krea AI','meshyai':'Meshy',
        'lumalabsai':'Luma AI','pixverse':'PixVerse','elevenlabs':'ElevenLabs','openaidevs':'OpenAI Developers'}
 ACCOUNTS={**EXTRA,**handles}
 PEOPLE=set(ACCOUNTS)
@@ -133,7 +133,7 @@ def feed_posts(now,items):
     rows=list(unique.values())
     guides=defaultdict(list)
     for dt,author,platform,url,title,body,source,credit in rows:
-        if platform=='X' and re.search('完整教程|完整流程|full tutorial',title,re.I):
+        if platform=='X' and re.search('完整教程|完整流程|动画制作法|full tutorial',title,re.I):
             guides[author].append(dt)
     for dt,author,platform,url,title,body,source,credit in rows:
         if platform=='X' and re.match(r'^\d{1,2}[.、]\s+',body) and any(

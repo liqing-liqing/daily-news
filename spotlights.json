@@ -1,0 +1,7 @@
+[
+ ["2026-12-31T05:15:59+08:00","iliashad","Show HN","https://news.ycombinator.com/item?id=51124486","Orcah Studio 从安装求助里找到了付费机会","作者在免费协助安装时发现，用户常卡在 Docker 配置。他把视频检索工具做成原生 Mac 应用，自述在开发完成前就收到预订，未披露数量。"],
+ ["2026-12-31T06:10:23+08:00","AlexFromClarena","Show HN","https://news.ycombinator.com/item?id=51125228","Clarena 把记忆训练的进步限定在具体任务里","产品提供 26 项练习，区分固定难度和自适应训练。设计细节是只比较相似条件下的成绩，避免把练习得分当成整体认知能力。"],
+ ["2026-12-31T02:38:40+08:00","ahmedashraaff","Show HN","https://news.ycombinator.com/item?id=51122322","Syntaxle 每天一题，换一种编程语言练习","这款学习工具轮换 20 种语言，用户可在浏览器里直接跑样例。可以借鉴它的练习方式，用相同概念、不同表达检验知识迁移。"],
+ ["2026-12-31T01:58:21+08:00","jackandjay","Show HN","https://news.ycombinator.com/item?id=51121815","NewTube 只推荐播放不足 500 次的视频","团队为独立作者设计了另一种发现机制。先按播放量上限缩小候选范围，再人工选片。适合用来寻找尚未被热门榜覆盖的创意。"],
+ ["2026-12-31T01:21:59+08:00","DeadInternetStudios","GitHub","https://github.com/DeadInternetStudios/wet-pixels","Wet Pixels 让静止的像素画跟着灯光变化","开源项目演示了在 Godot 里给二维像素画加入实时光照和天气。角色原画保持不动，光线扫过时，面具上的高光和阴影随之移动。"]
+]

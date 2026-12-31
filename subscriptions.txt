@@ -51,3 +51,39 @@ Dan Shipper|https://every.to/chain-of-thought/feed.xml
 张鑫旭|https://www.zhangxinxu.com/wordpress/feed/
 Sam Altman|https://blog.samaltman.com/posts.atom
 Bartosz Ciechanowski|https://ciechanow.ski/atom.xml
+Adam Argyle|https://nerdy.dev/rss.xml
+Amit Patel|https://www.redblobgames.com/blog/posts.xml
+Anthony Fu|https://antfu.me/feed.xml
+Arvid Kahl|https://thebootstrappedfounder.com/feed/
+Barbara Oakley|https://barbaraoakley.com/feed/
+Boris Cherny|https://borischerny.com/feed.xml
+Casey Winters|https://caseyaccidental.com/feed/
+Charity Majors|https://charity.wtf/feed/
+Dan Ariely|https://danariely.com/feed/
+Dan Mall|https://danmall.com/rss.xml
+Geoffrey Litt|https://www.geoffreylitt.com/feed.xml
+Itamar Gilad|https://itamargilad.com/feed/
+Jason Wei|https://www.jasonwei.net/blog?format=rss
+Jeff Gothelf|https://jeffgothelf.com/feed/
+Jeff Patton|https://jpattonassociates.com/feed/
+Jeremy Howard|https://fast.ai/index.xml
+Ken Norton|https://www.bringthedonuts.com/feed.xml
+Kent C. Dodds|https://kentcdodds.com/blog/rss.xml
+Kilian Valkhof|https://kilianvalkhof.com/feed/
+Lilian Weng|https://lilianweng.github.io/index.xml
+Linus Lee|https://thesephist.com/index.xml
+Marie Poulin|https://mariepoulin.com/feed/
+Nadieh Bremer|https://www.visualcinnamon.com/index.xml
+Nathan Barry|https://nathanbarry.com/feed/
+Nicky Case|https://blog.ncase.me/rss/
+Noah Kagan|https://noahkagan.com/feed/
+Paul Kirschner|https://3starlearningexperiences.wordpress.com/feed/
+Peter Steinberger|https://steipete.me/rss.xml
+Petra Wille|https://www.petra-wille.com/blog?format=rss
+Swyx|https://www.swyx.io/rss.xml
+Tim Dettmers|https://timdettmers.com/feed/
+Vicki Boykis|https://vickiboykis.com/index.xml
+Wes Bos|https://wesbos.com/rss.xml
+Wes Kao|https://newsletter.weskao.com/feed
+Yihui Xie|https://yihui.org/index.xml
+Yoshua Bengio|https://yoshuabengio.org/feed/

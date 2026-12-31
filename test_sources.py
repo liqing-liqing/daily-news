@@ -86,3 +86,13 @@ class CreatorRosterTest(unittest.TestCase):
         self.assertEqual(len(fields),9)
         self.assertTrue(all(len(f)==50 for f in fields.values()))
         self.assertEqual(set.union(*fields.values()),set(names.values()))
+
+
+class BylineTest(unittest.TestCase):
+    def test_shared_feeds(self):
+        from monitor import matches_byline
+        from xml.etree.ElementTree import fromstring
+        item=fromstring('<item><author>Rachel Thomas</author></item>')
+        self.assertFalse(matches_byline('Jeremy Howard',item))
+        item=fromstring('<entry><author><name>Paul A. Kirschner</name></author></entry>')
+        self.assertTrue(matches_byline('Paul Kirschner',item))

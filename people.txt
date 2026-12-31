@@ -2,7 +2,7 @@
 Andrej Karpathy|karpathy
 吴恩达|AndrewYNg
 李飞飞|drfeifei
-Dario Amodei
+Dario Amodei|DarioAmodei
 Simon Willison|simonw
 Sam Altman|sama
 Demis Hassabis|demishassabis
