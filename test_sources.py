@@ -126,3 +126,77 @@ class FocusTest(unittest.TestCase):
         self.assertEqual(n,1)
         self.assertIn('data-priority="yes"',feed)
         self.assertNotIn('example.org',feed)
+
+
+class PractitionerTest(unittest.TestCase):
+    def test_cases_are_separate_from_daily_news(self):
+        from bs4 import BeautifulSoup
+        from directory import directory
+        from practice import CASES, AUTHORS
+        from focus import PRIORITY
+        from fresh import excluded
+        self.assertEqual(len(AUTHORS),len(CASES))
+        self.assertEqual(len(PRIORITY),40)
+        guide=BeautifulSoup(directory(),'html.parser')
+        self.assertEqual(len(guide.select('[data-series="领域推荐"]')),40)
+        self.assertEqual(len(guide.select('[data-series="抖音肩部候选"]')),6)
+        self.assertFalse(guide.select('[data-practice]'))
+        for r in CASES:
+            self.assertFalse(excluded(r['url']))
+            self.assertIn(r['url'],[a['href'] for a in guide.select('h4 a')])
+            if 'followers' in r:
+                self.assertEqual(r['platform'],'抖音')
+                self.assertTrue(100000<=r['followers']<1000000)
+                self.assertGreaterEqual(r['snapshot'][:10],r['date'])
+
+    def test_practice_identity_and_classification(self):
+        from unittest.mock import patch
+        from video_sources import videos
+        from practice import VIDEO_IDS
+        import monitor, focus
+        author='Wuli郑在稿'
+        account=VIDEO_IDS['抖音',author]
+        def fetch(url):
+            if 'api.github.com' in url:
+                return json.dumps([{'name':'2026-12-30_1900_抖音.csv'}]).encode()
+            header='平台,作者,作者id,视频id,链接,发布时间,标题\n'
+            def row(ident,n,title):
+                key=str(7722018815778204794+n)
+                return f'抖音,{author},{ident},{key},https://www.douyin.com/video/{key},2026-12-30 18:30,{title}\n'
+            return (header+row('wrong',1,'AI 工作流完整教程')+row(account,2,'手搓交互课件 #教育')+
+                    row(account,3,'手搓交互课件 #抽奖')+row(account,4,'开源桌宠演示')).encode()
+        rows=list(videos(NOW,{},fetch))
+        self.assertEqual([r[4] for r in rows],['手搓交互课件','开源桌宠演示'])
+        with patch('monitor.posts',return_value=([],set())):
+            content=monitor.build(NOW,True,{},rows)
+        feed,_,n=focus.arrange(content)
+        self.assertEqual(n,2)
+        self.assertEqual(feed.count('data-practice="yes"'),2)
+        self.assertEqual(focus.route(rows[0][4],'','voices'),'education')
+        self.assertEqual(focus.route(rows[1][4],'','voices'),'mind')
+
+    def test_date_only_blog(self):
+        from unittest.mock import patch
+        from xml.etree.ElementTree import fromstring
+        import monitor
+        author='Ben · Tiny Projects'
+        def post(stamp):
+            return fromstring(f'<item><title>Prototype</title><pubDate>{stamp}</pubDate><link>https://daily.tinyprojects.dev/231</link></item>')
+        samples=[post('Wed, 30 Dec 2026'),post('Thu, 31 Dec 2026'),post('Mon, 28 Dec 2026')]
+        with patch.dict(monitor.sources,{author:monitor.sources[author]},clear=True),patch('monitor.read',return_value=samples):
+            posts,_=monitor.posts(NOW,True,{})
+        self.assertEqual([r[0] for r in posts],[NOW.date()])
+
+    def test_product_lessons_over_generic_updates(self):
+        from monitor import value
+        from focus import route
+        for title,body,topic in [
+            ('Product update','Fixing and improving a tool for handwritten blogging','product'),
+            ('I cut $16,200/yr in costs','Server optimizations and AI model changes','opc'),
+            ('A launch','Customers reacting to new subscription changes','product'),
+            ('短片《一秒》','全片由作者制作','works'),
+        ]:
+            self.assertGreater(value(title,body),0)
+            self.assertEqual(route(title,body,'voices'),topic)
+        self.assertFalse(value('随便聊聊','祝大家新年快乐'))
+        self.assertFalse(value('抽奖','课件制作完整教程'))

@@ -11,8 +11,9 @@ from urllib.parse import urlsplit
 
 BOARD = 'https://muchensu77-create.github.io/hotspot-tracker/'
 from monitor import handles,names,PRIORITY
+from practice import BILI,HANDLES
 # Public author and studio accounts with hands-on production examples.
-EXTRA={'higgsfield':'Higgsfield AI','aiwarts':'卡尔的AI沃茨','indigox':'indigo','krea_ai':'Krea AI','meshyai':'Meshy',
+EXTRA={**HANDLES,'higgsfield':'Higgsfield AI','aiwarts':'卡尔的AI沃茨','indigox':'indigo','krea_ai':'Krea AI','meshyai':'Meshy',
        'lumalabsai':'Luma AI','pixverse':'PixVerse','elevenlabs':'ElevenLabs','openaidevs':'OpenAI Developers'}
 ACCOUNTS={**EXTRA,**handles}
 PEOPLE=set(ACCOUNTS)
@@ -93,7 +94,7 @@ def direct(now):
     def get(url):
         return subprocess.check_output(['curl','-fsSL','--compressed','--max-time','8','--max-filesize','4000000',url],stderr=subprocess.DEVNULL)
     from datetime import datetime
-    for mid,expected in [('163637592','老师好我叫何同学'),('313468110','数字生命卡兹克'),('946974','影视飓风'),('254463269','毕导THU'),('43914163','李永乐老师')]:
+    for mid,expected in [('163637592','老师好我叫何同学'),('313468110','数字生命卡兹克'),('946974','影视飓风'),('254463269','毕导THU'),('43914163','李永乐老师'),*BILI]:
         try:
             obj=json.loads(get('https://api.bilibili.com/x/polymer/web-dynamic/v1/feed/space?host_mid='+mid))
             for item in obj['data']['items']:

@@ -87,3 +87,4 @@ Wes Bos|https://wesbos.com/rss.xml
 Wes Kao|https://newsletter.weskao.com/feed
 Yihui Xie|https://yihui.org/index.xml
 Yoshua Bengio|https://yoshuabengio.org/feed/
+Ben · Tiny Projects|https://daily.tinyprojects.dev/daily-blog.xml

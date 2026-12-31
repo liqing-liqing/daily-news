@@ -35,16 +35,16 @@ SPECIAL = {
 }
 NOISE=r'否认|指责|暗讽|口水战|水印|转发.{0,24}演示|业绩|股价|专利战|融资|裁员|爆料|传闻|疑似|优惠|领券|补贴|国补|跑分|预售|促销|抽奖|限时免费|广告投放|泄露|失窃|job opening|conference announced|sponsored|webinar|black friday|gift guide|year in review'
 MATCH={
- 'opc':r'一人公司|单人创业|独立开发者|独立创业|首批付费|独立产品|单人团队|独立开发|\b(?:indie hacker|solopreneur|solo founder|bootstrapp(?:ing|ed)|solo business|one.person business|side project)\b',
- 'mind':r'焦虑|情绪|幸福感|心理健康|孤独|正念|冥想|陪伴|情感|心理干预|减压|心理产品|习惯养成|mental health|loneliness|emotional|mindfulness|well.being|stress relief|anxiety|micropractic|habits? ',
- 'education':r'课程|学习工具|教学|课堂|学生|孩子|教育|复习|错题|练习|闪卡|家教|记忆训练|认知训练|\b(?:classroom|teaching|students?|tutor|edtech|study skills|learning science|retrieval practice|flashcards?|education|language learning)\b',
- 'product':r'交互设计|产品设计|界面|可用性|设计系统|用户研究|引导流程|无障碍|原型|交互组件|动效|设计组件|设计面板|用户体验|付费墙|\b(?:design systems?|UX|UI|interaction design|interface|accessibility|onboarding|paywall|usability|prototyping|user research)\b',
+ 'opc':r'一人公司|单人创业|独立开发者|独立创业|首批付费|独立产品|单人团队|独立开发|\b(?:indie hacker|solopreneur|solo (?:founder|entrepreneur)|open startup|bootstrapp(?:ing|ed)|solo business|one.person business|side project)\b',
+ 'mind':r'桌宠|焦虑|情绪|幸福感|心理健康|孤独|正念|冥想|陪伴|情感|心理干预|减压|心理产品|习惯养成|mental health|loneliness|emotional|mindfulness|well.being|stress relief|anxiety|micropractic|habits? ',
+ 'education':r'课件|讲解.{0,12}(物理|数学).{0,5}题|课程|学习工具|教学|课堂|学生|孩子|教育|复习|错题|练习|闪卡|家教|记忆训练|认知训练|\b(?:classroom|teaching|students?|tutor|edtech|study skills|learning science|retrieval practice|flashcards?|education|language learning)\b',
+ 'product':r'subscription changes|handwritten blogging|交互设计|产品设计|界面|可用性|设计系统|用户研究|引导流程|无障碍|原型|交互组件|动效|设计组件|设计面板|用户体验|付费墙|\b(?:design systems?|UX|UI|interaction design|interface|accessibility|onboarding|paywall|usability|prototyping|user research)\b',
  'ideas':r'构想|灵感|创意实验|概念验证|新玩法|重新想象|concept design|proof of concept|creative coding|reimagin|design experiment',
- 'works':r'做了|做出|写了|作品|实机|实测|试做|新建项目|演示|搭建|剪辑|工作流|可视化|动画|插件|短片|建模|创作|我用|工具箱|模拟器|\b(?:i built|i made|demo|visuali[sz]ation|interactive|animation|simulator|workflow|plugin|prototype)\b',
+ 'works':r'全片由.{1,25}制作|科研(?:全)?流程|做了|做出|写了|作品|实机|实测|试做|新建项目|演示|搭建|剪辑|工作流|可视化|动画|插件|短片|建模|创作|我用|工具箱|模拟器|\b(?:i built|i made|demo|visuali[sz]ation|interactive|animation|simulator|workflow|plugin|prototype)\b',
  'tech':r'开源|模型|智能体|技术|算法|多模态|编程|推理|生成|实时语音|渲染|语音识别|人工智能|大语言|API|Claude|Codex|LLM|GPT|Gemini|transformer|inference|agentic|machine learning'
 }
-DESIGN=r'产品|应用|功能|交互|设计|练习|用户|方法|训练|案例|方案|课程|工具|实验|研究|app\b|tool|design|intervention|experiment|practice|strategy|strategies|assessment|study|trial|implementation|research|habit|feedback'
-EVIDENCE=r'展示|实测|案例|演示|研究|实验|对比|开发|设计|支持|教程|方法|原型|开源|接入|新增|自制|做出|做了|搭建|上线|生成|工作流|发布|推出|实现|复刻|重置|building|built|demo|review|introducing|launch|in practice|how (to|we|i)|workflow|experiment|released?|case study|prototype|lessons|research|design'
+DESIGN=r'桌宠|课件|讲解|产品|应用|功能|交互|设计|练习|用户|方法|训练|案例|方案|课程|工具|实验|研究|app\b|tool|design|intervention|experiment|practice|strategy|strategies|assessment|study|trial|implementation|research|habit|feedback'
+EVIDENCE=r'fixing|sharing metrics|subscription changes|展示|实测|案例|演示|研究|实验|对比|开发|设计|支持|教程|方法|原型|开源|接入|新增|自制|做出|做了|搭建|上线|生成|工作流|发布|推出|实现|复刻|重置|building|built|demo|review|introducing|launch|in practice|how (to|we|i)|workflow|experiment|released?|case study|prototype|lessons|research|design'
 
 def hits(pattern,text):
     return bool(re.search(pattern,text,re.I))
@@ -66,7 +66,8 @@ def route(title,body,origin):
         if origin in ('hf','openai','githubnews') and not hits(MATCH['tech']+'|release|training|model|coding|audio|video|image|developer|copilot',title):return None
         if origin=='smashing' and not hits(MATCH['product']+'|design|recommendation',title):return None
         return SPECIAL[origin]
-    if origin=='voices' and hits(MATCH['opc'],body) and hits('订阅|付费|定价|获客|复盘|收入|revenue|pricing|sales|churn|monetiz',text):return 'opc'
+    if origin=='voices' and hits(r'(cut|sav(?:e|ed|ing)) .{0,15}[$£€][0-9,.]+.{0,15}(?:costs|/yr|/mo)',title) and hits('server|hosting|infrastructure|cloud|AI models?',body):return 'opc'
+    if origin=='voices' and hits(MATCH['opc'],body) and hits('订阅|付费|定价|获客|复盘|收入|revenue|pricing|sales|churn|monetiz|metrics|my startup',text):return 'opc'
     if origin=='show' and not hits('|'.join(MATCH.values())+r'|interactive|design|3d|creative|animation|workflow|modeler|learning|visual|educat|video editor|authoring|motion|storytelling',title):return None
     if origin=='voices' and hits('思考|启发|实验|尝试',body) and hits('展望|时代|想法|点子',title):return 'ideas'
     for key,pattern in MATCH.items():

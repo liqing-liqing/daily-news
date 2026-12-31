@@ -77,3 +77,7 @@ nav{flex-wrap:wrap}
 #front article h4 a:hover{text-decoration:underline;text-underline-offset:4px}
 #front #duo:has(>article:only-child){grid-template-columns:1fr}
 .compact #front article p{display:none}
+#creators .pick select{color:#373d75;border-color:#d7daea}
+#creators article{padding-right:14px}
+#creators article small:last-child{display:block;margin-top:8px;font-size:12px;line-height:1.6}
+#creators article small a{font-size:inherit;white-space:nowrap;font-weight:500;color:inherit}

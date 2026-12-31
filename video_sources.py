@@ -1,5 +1,6 @@
 """Public video metadata from muchensu77-create/hotspot-tracker. Never fetch media."""
 from issue_window import window
+from practice import VIDEO_IDS
 import csv
 import io
 import json
@@ -12,8 +13,7 @@ REPO = 'muchensu77-create/hotspot-tracker'
 ROOT = f'https://api.github.com/repos/{REPO}/contents/'
 ZONE = timezone(timedelta(hours=8))
 BASE = {'B站':'https://www.bilibili.com/video/', '抖音':'https://www.douyin.com/video/'}
-FOLLOW = {'26978344':'派酱llm-party', '3546774797027546':'绘梦_无用师',
-          '10712616':'我真是鲨鱼', '687907116':'MickyDot'}
+FOLLOW = {'3546774797027546':'绘梦_无用师','10712616':'我真是鲨鱼'}
 METHOD = re.compile(r'工作流|实机演示|完整教程|开发日志|插件预览|制作过程|实现原理|我写了|我开发|操作演示|交互原型|开源项目|手把手|零基础.{0,10}教程')
 TOPIC = re.compile(r'AI|模型|游戏|智能体|学习|教学|动画|建模|视频|教育|心理|编程|知识|交互|GPT|插件|Blender|DeepSeek',re.I)
 
@@ -55,8 +55,14 @@ def videos(now, names, read=fetch):
                     if not timedelta(0)<=now-dt<window(now):continue
                     author=row['作者'].strip()
                     title=row['标题'].strip()
+                    account=VIDEO_IDS.get((platform,author))
+                    if account:
+                        if row.get('作者id')!=account:continue
+                        if re.search('引流|私信|加群|领资料|求投币|限时免费|抽奖|优惠码',title):continue
+                        title=re.sub(r'(?:^|\s)#[^\s#]+(?:#[^\s#]+)*',' ',title).strip()
+                        title=re.sub(r'(?<=[\u4e00-\u9fff。！…])#.*$','',title).strip()
                     if not author or not title or len(title)>240:continue
-                    known=author.casefold() in names or (platform=='B站' and FOLLOW.get(row['作者id'])==author)
+                    known=bool(account) or author.casefold() in names or (platform=='B站' and FOLLOW.get(row.get('作者id'))==author)
                     if not known and not (METHOD.search(title) and TOPIC.search(title)):continue
                     if re.search('引流|私信|加群|领资料|求投币|限时免费',title):continue
                     seen.add(url)

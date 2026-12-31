@@ -48,7 +48,7 @@ for(const s of sections){
  if(c.matches('article')){
  const a=c.querySelector('h4 a');if(!a)continue;
  const title=a.textContent;
- if(focused && !c.dataset.reference && (c.dataset.priority||/ · (X|B ?站|抖音|作者专栏|公众号|YouTube|GitHub|Show HN) · /.test(c.querySelector('small')?.textContent||''))){
+ if(focused && !c.dataset.reference && (c.dataset.priority||c.dataset.practice||/ · (X|B ?站|抖音|作者专栏|公众号|YouTube|GitHub|Show HN) · /.test(c.querySelector('small')?.textContent||''))){
    $('#voices').append(c.cloneNode(true))
  }
  if(c.dataset.reference)continue;
@@ -153,7 +153,13 @@ $('#download').onclick=()=>{
 };
 $('#mode').onclick=()=>{$('#mode').textContent=document.body.classList.toggle('compact')?'图文阅读':'精简阅读'};
 function matchesKind(card,type){
+ if(type==='实战作者')return card.dataset.practice==='yes';
  return type==='重点作者'?card.dataset.priority==='yes':card.dataset.kind===type
+}
+function inGuide(card){
+ const series=$('#series').value;
+ if(series==='实战作者' ? card.dataset.series==='领域推荐' : series && series!==card.dataset.series)return false;
+ return ['zone','topic'].every(k=>!$('#'+k).value || $('#'+k).value===card.dataset[k])
 }
 function filter(key){
  const q=$('#query').value.trim().toLowerCase();
@@ -164,7 +170,7 @@ function filter(key){
  bar.hidden=onShelf||home||key==='#creators'||key==='#all';
  if(!bar.hidden){
  const items=[...$(key).querySelectorAll('[data-kind]')].filter(c=>key!=='#voices'||!subject||(c.dataset.subject||'').includes(subject));
- for(const type of ['','重点作者',...types,'专题选读']){
+ for(const type of ['','实战作者','重点作者',...types,'专题选读']){
  const size=items.filter(x=>!type||matchesKind(x,type)).length;
  if(type&&!size)continue;
  const b=document.createElement('button');
@@ -181,7 +187,7 @@ function filter(key){
  let matched=false;
  for(const c of s.querySelectorAll('article,#radar details')){
  c.hidden=(key==="#voices"&&!!subject&&!(c.dataset.subject||'').includes(subject))||(!!kind&&!matchesKind(c,kind))||(!!q&&!c.textContent.toLowerCase().includes(q)) ||
-    (s.id==='creators' && ['zone','topic'].some(k=>$('#'+k).value && $('#'+k).value!==c.dataset[k]));
+    (s.id==='creators' && key==='#creators' && !inGuide(c));
  if(!c.hidden)matched=true
  }
  const more=s.querySelector('.more');
@@ -190,8 +196,10 @@ function filter(key){
  s.hidden=!included||!!q&&!matched&&s.id!=='creators'&&s.id!=='voices';
  if(!s.hidden&&matched)any=true
  });
+ const count=document.querySelectorAll('#creators article:not([hidden])').length;
+ $('#guide-count').textContent=count?count+' 位':'没有符合条件的作者，试试其他筛选';
  statusLine.textContent=q&&!any&&!onShelf?'本栏目无匹配，试试切换到全部或换个关键词。':''
 }
 $('#query').oninput=()=>filter(lastKey);
 
-for(const k of ['zone','topic'])$('#'+k).onchange=()=>filter(lastKey)
+for(const k of ['series','zone','topic'])$('#'+k).onchange=()=>filter(lastKey)
