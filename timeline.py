@@ -112,6 +112,8 @@ def entries(day, issue):
                 topic='knowledge'
             if topic not in MODULES:continue
             item=dict(topic=topic,at=published,source=source,title=title,url=link['href'],body=body)
+            if block.get('data-feedback') in MODULES:
+                item.update(topic=block['data-feedback'],proof='用户反馈',feedback=True)
             if fallback:item['collected']=True
             if block.has_attr('data-reference'):item['reference']=True
             if block.has_attr('data-priority') or source.split(' · ')[0] in PRIORITY:item['priority']=True
@@ -176,6 +178,7 @@ def publish_library(issues, out, cases=None):
         (out/filename).write_text(inline(rows))
         chunks.append(dict(path=filename,last=rows[0]['at'][:10],first=rows[-1]['at'][:10]))
     data=dict(updated=issues[current]['date'],start=items[-1]['at'][:10] if items else current,
+              caseDates={r['study']['id']:r['at'][:10] for r in items if r.get('study')},
               topics=curation.DESKS,subtopics=curation.SUBTOPICS,recent=latest,history=chunks)
     guide=re.sub(r'<a href="https?://[^"]+"',lambda m:m[0]+' target="_blank" rel="noopener noreferrer"',directory())
     fields={'styles':Path('lab.css').read_text(),'scripts':Path('lab.js').read_text(),

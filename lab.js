@@ -7,7 +7,7 @@ function today(){return new Date(Date.now()+8*3600000).toISOString().slice(0,10)
 function shift(d,n){return new Date(Date.parse(d)+n*day).toISOString().slice(0,10)}
 const chunks=new Map();
 let rows=[],moduleId='all',kind='',limit=30,loading=false,failed=false,request=0;
-let range,from,to,full;
+let range,from,to,full,currentCase='',lane='';
 const records=readShelf();
 function readShelf(){
  try{return JSON.parse(localStorage.getItem('rilan.v1')||'{}')||{}}catch{return {}}
@@ -48,7 +48,7 @@ function star(row){
   if(records[row.url]){
    if(records[row.url].note&&!confirm('同时删除收藏笔记？'))return;
    delete records[row.url]
-  }else records[row.url]={title:row.title,source:row.source,test:row.test,proof:row.proof,body:row.test?row.body:'',note:''};
+  }else records[row.url]={title:row.title,source:row.source,study:row.study,test:row.test,proof:row.proof,body:row.test?row.body:'',note:''};
   persist();
   if(moduleId==='saved')shelf();
   updateStars()
@@ -67,18 +67,20 @@ function shelf(){
   note.oninput=()=>{r.note=note.value;persist()};
   article.append(element('small',[r.source,r.proof].filter(Boolean).join(' · ')),h);
   if(r.body)article.append(element('p',r.body));
+  if(r.study)article.append(internal('重读拆解 →','cases/'+r.study.id,'readstudy'));
   if(r.test)article.append(element('div','试一试　'+r.test,'exercise'));
   article.append(note,star({...r,url}));root.append(article)
  }
 }
 $('#download').onclick=()=>{
- const md=Object.entries(records).map(([url,r])=>'## '+r.title+'\n'+r.source+'\n'+url+'\n\n'+[r.proof,r.body,r.test&&'试一试　'+r.test,r.note].filter(Boolean).join('\n\n')).join('\n\n');
+ const md=Object.entries(records).map(([url,r])=>'## '+r.title+'\n'+r.source+'\n'+url+'\n\n'+[r.proof,r.body,r.study?.focus,...(r.study?.parts||[]).map(part=>part.join('　')),r.study?.limit,r.test&&'试一试　'+r.test,r.note].filter(Boolean).join('\n\n')).join('\n\n');
  const a=element('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));
  a.download='日览收藏.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 };
 const types=['研究证据','用户需求','产品案例','工具方法','持续观察'];
 function classify(row){
  const t=row.title;
+ if(row.feedback)return types[1];
  if(row.reference)return '专题选读';
  if(row.desk==='opc')return '经营案例';
  if(row.test)return /访谈|研究方法/.test(row.proof)?types[3]:types[2];
@@ -89,17 +91,19 @@ function classify(row){
  return types[4]
 }
 function matches(row,type){
+ if(type==='含拆解')return !!row.study;
  if(type==='带练习')return !!row.test;
  if(type==='价格方案')return /定价|报价/.test(row.proof);
- if(type==='付费与流失')return /付费|预订|流失/.test(row.proof);
+ if(type==='付费与流失')return !row.feedback&&/付费|预订|流失|收入|首单|交易/.test(row.proof);
+ if(type==='获客复盘')return /获客/.test(row.proof);
  if(type==='实战作者')return row.practice;
  if(type==='重点作者')return row.priority;
  return !type||classify(row)===type
 }
 function filters(items){
  const bar=$('#types');bar.replaceChildren();
- const options=['','带练习'];
- if(moduleId==='opc')options.push('价格方案','付费与流失');
+ const options=['','含拆解','带练习'];
+ if(moduleId==='opc')options.push('获客复盘','价格方案','付费与流失');
  else if(moduleId==='voices')options.push('实战作者','重点作者',...types,'经营案例');
  else options.push(...types,'专题选读','实战作者','重点作者');
  if(['vertical','education','knowledge','mind','ideas','works'].includes(moduleId)){
@@ -141,7 +145,10 @@ function story(r,preview){
   const d=element('details',undefined,'practice');
   const prompt={opc:'怎么验证付费',product:'做一次设计对照',behavior:'观察用户行为',vertical:'怎么验证效果',ideas:'试做一个原型',tech:'怎么实测'};
   d.append(element('summary',prompt[r.desk]||'试一试'),element('div',r.test,'exercise'));
-  box.append(d)
+  if(r.study){
+   const line=element('div',undefined,'actions');
+   line.append(internal('看拆解 →','cases/'+r.study.id,'readstudy'),d);box.append(line)
+  }else box.append(d)
  }
  box.append(star(r));
  return box
@@ -184,6 +191,95 @@ function guide(q){
  }
  $('#guide-count').textContent=count?count+' 位':'没有符合条件的作者，试试其他筛选'
 }
+const lanes={need:'用户需求',design:'设计取舍',business:'获客与收入'};
+function renderCases(root,q){
+ root.className='casebook';
+ const studies=rows.filter(r=>r.study&&(!q||[r.title,r.source,r.body,r.test,r.study.focus,...r.study.parts.flat(),r.study.limit].join(' ').toLowerCase().includes(q)));
+ const chosen=studies.find(r=>r.study.id===currentCase);
+ if(chosen&&lane&&lane!==chosen.study.kind)lane='';
+ const nav=$('#types');
+ for(const id of ['',...Object.keys(lanes)]){
+  const count=studies.filter(x=>!id||x.study.kind===id).length;
+  const tab=button((lanes[id]||'全部')+' '+count,()=>{
+   lane=id;currentCase='';
+   history.replaceState(null,'','#cases');render()
+  });
+  tab.setAttribute('aria-pressed',id===lane);nav.append(tab)
+ }
+ if(range!=='all')nav.append(button('看历年复盘 →',()=>changeRange('all'),'history'));
+ const visible=studies.filter(x=>!lane||x.study.kind===lane);
+ const active=chosen||visible[0];
+ if(!active){
+  const p=element('p',q?'没有符合条件的拆解。':'这段时间还没有相关拆解。','empty');
+  if(q||lane)p.append(button('清除筛选',()=>{$('#query').value='';lane='';render()}));
+  if(range!=='all')p.append(button('查看历年复盘',()=>changeRange('all')));
+  root.append(p);return
+ }
+ const list=element('div',undefined,'caseList');
+ list.setAttribute('role','navigation');list.setAttribute('aria-label','案例目录');
+ const pane=element('article',undefined,'analysis');
+ pane.tabIndex=-1;
+ for(const row of visible){
+  const a=internal('','cases/'+row.study.id);
+  a.dataset.at=row.at;
+  a.append(element('small',row.at.slice(0,10)+'　'+lanes[row.study.kind]),element('span',row.title));
+  if(row===active)a.setAttribute('aria-current','page');
+  list.append(a)
+ }
+ const s=active.study;
+ pane.dataset.lane=s.kind;
+ const source=element('small',undefined,'byline');
+ source.append(element('b',active.proof),element('span',active.source),element('time',active.at));
+ const h=element('h2',active.title);
+ const refs=element('div',undefined,'references');
+ refs.append(link('阅读原文 ↗',active.url));
+ for(const pair of [active.credit,s.related])if(pair)refs.append(link(pair[0]+' ↗',pair[1]));
+ pane.append(source,h,star(active),element('p',active.body,'abstract'),refs,element('h3',s.focus));
+ const steps=element('ol',undefined,'turns');
+ for(const [label,body] of s.parts){
+  const li=element('li');li.append(element('strong',label),element('p',body));steps.append(li)
+ }
+ pane.append(steps,element('div',s.limit,'caveat'));
+ const action=element('div',undefined,'experiment');
+ action.append(element('b','可以这样验证'),element('p',active.test));pane.append(action);
+ if(s.kind==='business')pane.append(calculator());
+ const next=element('div',undefined,'pager'),pos=visible.indexOf(active);
+ if(pos>0)next.append(internal('← 上一篇','cases/'+visible[pos-1].study.id));
+ if(pos+1<visible.length)next.append(internal('下一篇 →','cases/'+visible[pos+1].study.id));
+ pane.append(next);
+ const browse=element('details',undefined,'browse');
+ browse.open=matchMedia('(min-width: 851px)').matches;
+ browse.append(element('summary','选择案例　'+(pos+1)+' / '+visible.length),list);
+ root.append(browse,pane);
+ browse.addEventListener('toggle',()=>{
+  if(browse.open&&selected)list.scrollTop=Math.max(0,selected.offsetTop-list.clientHeight/3)
+ });
+ const selected=list.querySelector('[aria-current]');
+ if(browse.open&&selected)list.scrollTop=Math.max(0,selected.offsetTop-list.clientHeight/3)
+}
+function calculator(){
+ const d=element('details',undefined,'calculator');
+ d.append(element('summary','用自己的数字算一笔账'));
+ const fields=element('div',undefined,'fields'),out=element('output');
+ const hint=element('small','按一个月、同一币种估算。填入自己的假设，数据仅在本页计算。');
+ const inputs=['每单实收','每单变动成本','每月固定成本','月订单数'].map((t,i)=>{
+  const l=element('label',t),v=element('input');
+  v.type='number';v.min='0';v.step=i===3?'1':'0.01';v.max='100000000';v.inputMode=i===3?'numeric':'decimal';
+  l.append(v);fields.append(l);return v
+ });
+ fields.oninput=()=>{
+  if(inputs.some(i=>!i.checkValidity())){out.textContent='请填非负金额，订单数须是整数。';return}
+  if(inputs.some(i=>!i.value)){out.textContent='';return}
+  const [price,cost,fixed,n]=inputs.map(i=>i.valueAsNumber);
+  const margin=Math.round(price*100)-Math.round(cost*100),base=Math.round(fixed*100);
+  if(!Number.isSafeInteger(margin*n-base)){out.textContent='金额超出计算范围。';return}
+  const volume=margin>0?'覆盖固定成本需要 '+Math.ceil(base/margin)+' 单':margin===0?'每单没有结余':'每多卖一单，亏损就会增加';
+  out.textContent='每单结余 '+(margin/100).toFixed(2)+'　·　月结余 '+((margin*n-base)/100).toFixed(2)+'　·　'+volume;
+ };
+ d.append(hint,fields,out,element('small','月结余只扣除所填成本。记得计入服务工时、渠道费与退款。'));
+ return d
+}
+
 function render(){
  const root=$('#feed'),q=$('#query').value.trim().toLowerCase();
  root.replaceChildren();$('#types').replaceChildren();$('#status').replaceChildren();
@@ -192,11 +288,12 @@ function render(){
  else if(loading)$('#status').textContent='正在读取历史内容…';
  else if(failed)$('#status').append('历史内容暂时无法加载。',button('重试',load));
  else{
+  if(moduleId==='cases'){renderCases(root,q);updateStars();return}
   const all=moduleId==='all';
   root.className=all?'overview':'detail';
   root.classList.toggle('curated',!full);
   const sub=Object.hasOwn(data.subtopics,moduleId);
-  const found=rows.filter(r=>(full||r.selected)&&(all||(moduleId==='voices'?r.voice:sub?r.topic===moduleId:r.desk===moduleId))&&(!q||[r.title,r.source,r.body,r.test,r.proof].join(' ').toLowerCase().includes(q)));
+  const found=rows.filter(r=>(full||r.selected)&&(all||(moduleId==='voices'?r.voice:sub?r.topic===moduleId:r.desk===moduleId))&&(!q||[r.title,r.source,r.body,r.test,r.proof,r.study?.focus].join(' ').toLowerCase().includes(q)));
   if(all){
    for(const id of modules){
     const list=found.filter(r=>r.desk===id);
@@ -224,8 +321,18 @@ function readLocation(){
  const a=params.get('from'),b=params.get('to');
  if(validDay(a)&&validDay(b)&&a<=b&&b<=today()){range='custom';from=a;to=b}
  const alias={news:'tech',aihot:'tech',radar:'works',watch:'product'};
- const hash=location.hash.slice(1);
- moduleId=[...modules,...Object.keys(data.subtopics),'voices','creators','saved'].includes(hash)?hash:(Object.hasOwn(alias,hash)?alias[hash]:'all')
+ let hash=location.hash.slice(1);
+ currentCase='';
+ if(hash.startsWith('cases/')){
+  const id=hash.slice(6);
+  const date=data.caseDates[id];
+  if(typeof date==='string'&&validDay(date)){
+   currentCase=id;
+   if(date<from||date>to){range='all';from=data.start;to=today()}
+  }
+  hash='cases'
+ }
+ moduleId=[...modules,...Object.keys(data.subtopics),'cases','voices','creators','saved'].includes(hash)?hash:(Object.hasOwn(alias,hash)?alias[hash]:'all')
 }
 function scope(all){
  const url=new URL(location.href);
@@ -259,20 +366,23 @@ async function fetchChunk(info){
 async function load(){
  const ticket=++request,previous=moduleId;
  readLocation();
+ const study=moduleId==='cases';
  const guideMode=moduleId==='creators',saved=moduleId==='saved',all=moduleId==='all';
  if(previous!==moduleId && !(previous==='all'&&modules.includes(moduleId)))$('#query').value='';
+ if(!study||previous!==moduleId||!currentCase)lane='';
  kind='';limit=30;failed=false;
  toggleCalendar(false);
  $('#hero').hidden=guideMode||saved;
- $('#modules').hidden=guideMode||saved;
+ $('#modules').hidden=guideMode||saved||study;
  $('#feed').hidden=guideMode||saved;
  $('#tools').hidden=saved;
- $('#scope').hidden=$('#period').hidden=$('#mode').hidden=guideMode;
+ $('#period').hidden=guideMode;
+ $('#scope').hidden=$('#mode').hidden=guideMode||study;
  for(const b of document.querySelectorAll('[data-scope]'))b.setAttribute('aria-pressed',full===(b.dataset.scope==='all'));
  $('#directory').hidden=!guideMode;
  $('#shelf').hidden=!saved;
- $('#query').placeholder=guideMode?'搜索作者或作品':all?'搜索所有模块':'搜索当前模块';
- const heading=topics[moduleId]||data.subtopics[moduleId]||{all:'产品灵感库',creators:'博主指南',voices:'创作者动态',saved:'我的收藏'}[moduleId];
+ $('#query').placeholder=study?'搜索拆解、产品或作者':guideMode?'搜索作者或作品':all?'搜索所有模块':'搜索当前模块';
+ const heading=topics[moduleId]||data.subtopics[moduleId]||{all:'产品灵感库',cases:'案例拆解',creators:'博主指南',voices:'创作者动态',saved:'我的收藏'}[moduleId];
  $('#heading').textContent=heading;document.title=heading+' · 日览';
  const span=from.replaceAll('-','.')+' – '+to.replaceAll('-','.');
  $('#updated').textContent=span+'　·　'+data.updated.slice(5).replace(' · ',' ')+' 更新';
@@ -307,7 +417,10 @@ $('#dates').onsubmit=e=>{
  changeRange('custom',a,b)
 };
 $('#dates').oninput=()=>$('#to').setCustomValidity('');
-$('#query').oninput=()=>{limit=30;render()};
+$('#query').oninput=()=>{
+ if(moduleId==='cases'&&currentCase){currentCase='';history.replaceState(null,'','#cases')}
+ limit=30;render()
+};
 for(const id of ['zone','topic','series'])$('#'+id).onchange=render;
 $('#mode').onclick=()=>{
  const compact=document.body.classList.toggle('compact');
@@ -315,12 +428,12 @@ $('#mode').onclick=()=>{
 };
 let lastModule='all';
 function go(id){
- if(id==='all')$('#query').value='';
+ if(id==='all'||id==='cases')$('#query').value='';
  history.pushState(null,'','#'+id);load()
 }
 $('#library').onclick=()=>{
  if(moduleId==='saved')go(lastModule);
- else{lastModule=moduleId;go('saved')}
+ else{lastModule=currentCase?'cases/'+currentCase:moduleId;go('saved')}
 };
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');

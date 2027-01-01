@@ -12,7 +12,7 @@ DESKS = {
     'behavior':'用户心理与行为', 'vertical':'领域产品', 'tech':'新技术与能力',
 }
 SUBTOPICS = {'education':'教育产品','knowledge':'知识工具','mind':'情绪产品','works':'新作品'}
-BUSINESS = re.compile('首单|第一笔|获客|订阅收入|付费用户|付费功能|付费客户|续费|买断|退款|付费转化|流失率|每月收入|月收入|月营收|定价策略|预订者|首批客户|MRR')
+BUSINESS = re.compile('首单|第一笔|首批用户|付费订阅|付费人数|付费率|自然流量|试用转化|获客|订阅收入|付费用户|付费功能|付费客户|续费|买断|退款|付费转化|流失率|每月收入|月收入|月营收|定价策略|预订者|首批客户|MRR')
 BEHAVIOR = re.compile('拖延|成瘾|分心|注意力|打卡|自控|习惯|内疚|使用动机|认知偏差|选择过载|奖励机制|心理负担')
 JUNK = re.compile('华尔街|曝光|终极|大礼|资本|市场份额|市值|资本重估|跑分|参数量|融资|上市公司|传闻|爆料|发布会|战报|营销号|领券|促销|故障通报|年度精选|推理榜|排行榜登顶|代金券|年终总结|转发抽|新年快乐|限免|优惠|广告位|译文待校对|https?://|[▁�]|(.{3,14})' + r'\1{2}')
 QUALITY = {
@@ -29,7 +29,7 @@ def section(item):
     text=item['title']+' '+item['body']
     topic=item['topic']
     if not item.get('test'):
-        if BUSINESS.search(text):return 'opc'
+        if not item.get('feedback') and BUSINESS.search(text):return 'opc'
         if BEHAVIOR.search(text) and (topic=='mind' or BEHAVIOR.search(item['title'])):return 'behavior'
     if topic in ('knowledge','education','mind'):return 'vertical'
     if topic=='works':return 'ideas'
@@ -44,12 +44,14 @@ def meaningful(item):
     if len(extra)<20 or item.get('collected'):return False
     # A price, an endorsement, or a bare release notice alone is not a case.
     if item.get('reference'):return True
+    if item.get('feedback'):
+        return bool(re.search('希望|每次|无法|找不到|只能|我想|不得不|不方便|看不|没能|丢失|不能|需要|我们|我的',b))
     if 'thsottiaux/status/' in item['url'] and re.search('重置|额度|限额|限制',t+b):return True
     if re.match(r'^(?:[0-9]+[.、]|新年好|大家好.{0,6}新年)',b):return False
     if 'V2EX' in item['source'] and re.search('接前贴|官网：|开源书|新年好',b):return False
     if item['desk']=='product' and not re.search('等待反馈|表单|分组|误触|流程|点击|操作按钮|菜单|访谈|测试|跳转|任务|通知|[用点打]开|输入|关闭|设计思考|可用性|找不到|对比|引导|登陆|登录|用户研究',b):return False
     if item['desk']=='opc':
-        concrete=re.search('订阅收入|付费用户|付费客户|首单|首批客户|流失率|定价策略|转化率|付费功能|买断|客单价|每月收入|月收入|退款|付费转化|续费|月营收|MRR',b)
+        concrete=re.search('付费订阅|首批用户|付费人数|试用转化|付费率|订阅收入|付费用户|付费客户|首单|首批客户|流失率|定价策略|转化率|付费功能|买断|客单价|每月收入|月收入|退款|付费转化|续费|月营收|MRR',b)
         if not concrete or not re.search('从.{1,35}到|[0-9]|付费反馈|试卖|尝试|改成|我们|我[把做用]|降[低至]|收[到取]|失去|原因|放弃|停服|停止|决定|免费|试用',b):return False
     if item['desk']=='tech' and re.search('开服|游戏《|上架|确认将登陆|论文|临界点|手段|[？?]$',t):return False
     if item['source'].startswith(('IT之家','IT 之家','AIHOT')) and not re.search('耗时|用时|复刻|对比演示|操作步骤|工作流拆解|实测.{0,24}[0-9]+(?:秒|分钟|次|%)',b):return False
@@ -64,6 +66,7 @@ def key(url):
 def valid(row):
     urls=[row['url']]
     if row.get('credit'):urls.append(row['credit'][1])
+    if row.get('study',{}).get('related'):urls.append(row['study']['related'][1])
     return (all(url.startswith('https://') and urlsplit(url).hostname and not excluded(url) for url in urls)
             and not BLOCKED.search(' '.join([row['source'],row['title'],row['body'],*urls])))
 
@@ -78,7 +81,7 @@ def edit(items,current,cases=None):
     for url,note in notes.items():
         old=existing.pop(url,{})
         item={k:old[k] for k in ('priority','practice','voice','image') if k in old}
-        item.update(note,selected=True)
+        item.update(note,selected=not note.get('catalogOnly',False))
         item['desk']=section(item)
         result.append(item)
     for url,row in existing.items():
@@ -86,7 +89,7 @@ def edit(items,current,cases=None):
         item=dict(row,desk=section(row))
         if meaningful(item):
             item['selected']=True
-            if item['desk']=='opc':
+            if item['desk']=='opc' and not item.get('feedback'):
                 item['proof']='作者自述' if 'Hacker News · 本人回复' in item['source'] else '经营线索'
             elif item.get('credit') and 'AI' in item['credit'][0]:
                 item['proof']='平台转述'

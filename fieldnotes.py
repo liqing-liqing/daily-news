@@ -22,7 +22,7 @@ SOURCES = {
 }
 BLOCKED = re.compile(r'小红书|xiaohongshu|xhslink|rednote\.com', re.I)
 EXCLUDE = re.compile(r'邀请码|求互助|返利|薅羊毛|抽奖|优惠码|限时特价|加群|sponsored|giveaway', re.I)
-BUSINESS = re.compile(r'获客|定价|买断|续费|试用转|付费用户|付费功能|付费客户|退款|首单|客户流失|订阅收入|每月收入|pricing|purchased for [$€£]\d|paying customers?|first (?:customer|sale)|revenue|churn|upsell|acquisition|conversions?|monetiz', re.I)
+BUSINESS = re.compile(r'获客|试用转化|首批用户|首位客户|付费订阅|自然流量|自然访问|月营收|月流水|付费人数|付费率|每月经常性收入|定价|买断|续费|试用转|付费用户|付费功能|付费客户|退款|首单|客户流失|订阅收入|每月收入|pricing|purchased for [$€£]\d|paying customers?|first (?:customer|sale)|revenue|churn|upsell|acquisition|conversions?|monetiz', re.I)
 DESIGN = re.compile(r'交互|设计|体验|表单|用户调研|导航|UX\b|usability|onboarding|design|accessibility|checkout', re.I)
 PRODUCT = re.compile(r'学习|情绪|写作|英语|复习|练字|习惯|知识库|笔记|转写|背单词|记忆|专注|提醒|打卡|反馈|焦虑|屏幕时间|识别|无障碍|可视化|flashcard|learn(ing)?|habits?|attention|mindfulness|journaling|transcrib|note.taking|visualiz|friction', re.I)
 
