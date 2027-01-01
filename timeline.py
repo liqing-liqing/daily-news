@@ -11,10 +11,11 @@ from bs4 import BeautifulSoup
 from focus import TOPICS, PRIORITY, route
 from fresh import canonical, excluded, title as normalize
 from practice import AUTHORS
+import curation
 
 MODULES = {**TOPICS, 'knowledge': '知识工具'}
 STAMP = re.compile(r'(?<!\d)(?:(\d{4})-)?(\d{2})[./-](\d{2})(?:[ T](\d{2}):(\d{2}))?(?!\d)')
-CREATOR = re.compile(r'(?:^| · )(?:X|B ?站|抖音|作者专栏|公众号|YouTube|GitHub|Show HN|创业者作品分享)(?: · |$)')
+CREATOR = re.compile(r'(?:^| · )(?:X|V2EX|Hacker News|B ?站|抖音|作者专栏|公众号|YouTube|GitHub|Show HN|创业者作品分享)(?: · |$)')
 KNOWLEDGE = re.compile(r'笔记(?!本)|截图自动命名|离线转写|思维导图|知识库|知识管理|知识工具|文献检索|资料整理|闪卡|信息整理|阅读工具|读书摘录|双链|知识图谱|复习卡|note.taking|NotebookLM|Obsidian|Notion\b',re.I)
 PUBLISHED = {canonical(url):datetime.fromisoformat(dt).strftime('%Y-%m-%d %H:%M')
              for file in ('spotlights.json','highlights.json')
@@ -145,7 +146,7 @@ def inline(value):
     return json.dumps(value,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
 
 
-def publish_library(issues, out):
+def publish_library(issues, out, cases=None):
     from chinese import render_zh
     from directory import directory
     from focus import reading,arrange
@@ -161,6 +162,7 @@ def publish_library(issues, out):
         if key not in links:
             links.add(key)
             items.append(row)
+    items=curation.edit(items,current,cases)
     items.sort(key=lambda x:x['at'],reverse=True)
     start=(date.fromisoformat(current)-timedelta(days=6)).isoformat()
     latest=[]
@@ -174,7 +176,7 @@ def publish_library(issues, out):
         (out/filename).write_text(inline(rows))
         chunks.append(dict(path=filename,last=rows[0]['at'][:10],first=rows[-1]['at'][:10]))
     data=dict(updated=issues[current]['date'],start=items[-1]['at'][:10] if items else current,
-              topics=MODULES,recent=latest,history=chunks)
+              topics=curation.DESKS,subtopics=curation.SUBTOPICS,recent=latest,history=chunks)
     guide=re.sub(r'<a href="https?://[^"]+"',lambda m:m[0]+' target="_blank" rel="noopener noreferrer"',directory())
     fields={'styles':Path('lab.css').read_text(),'scripts':Path('lab.js').read_text(),
             'studio':Path('lab.html').read_text(),'guide':guide,'data':inline(data)}

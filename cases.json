@@ -1,0 +1,358 @@
+[
+  {
+    "at": "2027-01-01 07:47",
+    "source": "Simon Willison · 作者专栏",
+    "url": "https://simonwillison.net/2026/Dec/31/unkernel/",
+    "topic": "tech",
+    "voice": true,
+    "title": "打开网页就能试 Linux，省去第一节课的环境安装",
+    "body": "Willison 介绍了 unkernel。它把 Linux 编译为 WebAssembly，在浏览器里运行。课堂里的首次练习有机会从安装环境直接跳到操作。",
+    "proof": "项目介绍",
+    "test": "给新手同一道入门题，对比本机安装和网页练习。记下首次运行成功前的时间，并检查关掉网页后如何带走作业。",
+    "credit": [
+      "查看源码",
+      "https://github.com/pithings/unkernel"
+    ]
+  },
+  {
+    "at": "2027-01-01 06:56",
+    "source": "M. Scott · UX Collective",
+    "url": "https://uxdesign.cc/gems-games-and-guilt-my-year-of-duolingo-dbb677a000bb",
+    "topic": "product",
+    "voice": true,
+    "title": "多邻国练完一课，为什么还得点那么多次？",
+    "body": "M. Scott 用了一年多邻国，发现下课后要连续查看经验值、连胜等奖励。想退出排行榜，又舍不得和好友互动。",
+    "proof": "个人体验",
+    "test": "画两版课后页，一版分屏，一版把奖励收在成绩下方。请 5 人找到下一课，再问他们能否单独关闭排名。记录误点和次日自发练习。"
+  },
+  {
+    "at": "2027-01-01 04:59",
+    "source": "Brisk4t · Show HN",
+    "url": "https://news.ycombinator.com/item?id=51138658",
+    "topic": "tech",
+    "voice": true,
+    "title": "一块小芯片离线听写，6.9 秒英语花了 7.35 秒",
+    "body": "TinyASR-Mosaico 的作者在 ESP32-S31 上跑了这段英语样本。一次计时无法说明中文准确率、长时运行或嘈杂环境的表现。",
+    "proof": "作者实测",
+    "test": "先用获授权的普通话短句测试安静和嘈杂两组，记录漏字率与等待时间。再判断它适不适合做离线口语练习器。",
+    "credit": [
+      "查看源码",
+      "https://github.com/Brisk4t/TinyASR-Mosaico"
+    ]
+  },
+  {
+    "at": "2027-01-01 01:04",
+    "source": "apariser · Show HN",
+    "url": "https://news.ycombinator.com/item?id=51135512",
+    "topic": "behavior",
+    "voice": true,
+    "title": "把新年目标做成一张能连线的宾果卡",
+    "body": "作者把纸上的 25 个目标搬到网页上。可以先在本地填写，再决定要不要登录同步或分享，第一步就能改格子。",
+    "proof": "作品自述",
+    "test": "把同一组小目标做成长清单和格子卡，观察首次完成哪件事、是否主动回来，以及用户会不会只挑容易连线的任务。",
+    "credit": [
+      "体验作品",
+      "https://newyearsbingo.app/"
+    ]
+  },
+  {
+    "at": "2027-01-01 00:26",
+    "source": "xiaohou · V2EX",
+    "url": "https://www.v2ex.com/t/1269186",
+    "topic": "opc",
+    "voice": true,
+    "title": "合同不敢上传，离线处理工具怎么收费？",
+    "body": "KiwiDoc 在本机处理 PDF，免费试用 7 天，无需绑卡。作者给 1.x 版开出 9.9 元首发买断价，限两台设备，销量未知。",
+    "proof": "作者报价",
+    "test": "用虚构合同演示离线脱敏。分别展示“文件留在本机”和“24 项工具”两个入口，比较完成首次导出、实际购买和退款的人数。"
+  },
+  {
+    "at": "2027-01-01 00:22",
+    "source": "freetonik · Show HN",
+    "url": "https://news.ycombinator.com/item?id=51134895",
+    "topic": "knowledge",
+    "voice": true,
+    "title": "在思维导图里分叉提问，保留每条推理的来路",
+    "body": "Maiar 把提问和回答放在相连的节点上。读者能从同一问题分出不同方向，也可以在图像上标注再提问。",
+    "proof": "开源项目",
+    "test": "给同一份学习材料，用线性聊天和分叉视图各问三轮。隔天让用户找回某个答案的前提，比较找对率和耗时。",
+    "credit": [
+      "查看源码",
+      "https://github.com/freetonik/maiar"
+    ]
+  },
+  {
+    "at": "2027-01-01 00:18",
+    "source": "leeswal · V2EX",
+    "url": "https://www.v2ex.com/t/1269185",
+    "topic": "opc",
+    "voice": true,
+    "title": "贺卡免费，把对方的名字放进烟花里要 6.68 元",
+    "body": "悦笺允许免费写长信、放三张照片。寄件人可以先预览姓名烟花，生成专属链接才扣 10 积分，收件人免费看。公开定价无法说明有多少人买单。",
+    "proof": "公开定价",
+    "test": "挑一次真实的生日场景，给出免费普通卡和可付费定制的姓名动画。按预览、付款、发出、收件人打开四步记录人数，算一单要花多少制作时间。",
+    "credit": [
+      "查看作品与价格",
+      "https://yayble.com/zh"
+    ]
+  },
+  {
+    "at": "2026-12-31 23:09",
+    "source": "卡尔的AI沃茨 · 公众号 · AI HOT 转述",
+    "url": "https://mp.weixin.qq.com/s/ztQ5EY0lF6zdH4ayxQTJlQ",
+    "topic": "works",
+    "voice": true,
+    "title": "个人工作台接上知识库，拿英文公开课和长报告来试",
+    "body": "据 AI HOT 转述，作者用豆包连接飞书知识库，拿公开课精读、带图报告核查等五类任务测试，并分享了提示词。",
+    "proof": "实测转述",
+    "test": "用同一节公开课，比较直接生成摘要和先检索笔记再讲解。请读者回到视频找依据，数找对时间点的次数和纠正错误的耗时。",
+    "credit": [
+      "查看转述",
+      "https://aihot.news/items/qkotmvyo0i0e8va2j6tozax2f"
+    ]
+  },
+  {
+    "at": "2026-12-31 22:16",
+    "source": "bluesnowmonkey · Hacker News",
+    "url": "https://news.ycombinator.com/item?id=51133048",
+    "topic": "opc",
+    "voice": true,
+    "title": "Stumpy 有付费客户，为什么做了不到一年就要关？",
+    "body": "作者说，年初开始做智能助手，年底准备停服。他把客户陆续离开归因于大公司提供了便宜甚至免费的替代品。没有公布流失率或财务数据。",
+    "proof": "作者自述 · 流失",
+    "test": "让 3 位使用者拿免费工具重做同一件事。记下仍然得手工补的步骤、耗时和出错代价。只为这些差异报价，观察谁愿意继续付费。"
+  },
+  {
+    "topic": "tech",
+    "at": "2026-12-31 22:01",
+    "source": "OpenBMB · X · AI HOT 转述",
+    "title": "镜头前逐件摆食材，模型一边计数一边报库存",
+    "url": "https://x.com/OpenBMB/status/2138636558827958570",
+    "body": "OpenBMB 展示的 PineaFresh 能用语音开始扫描，摄像头识别食材，也能读取购物小票。演示没说明遮挡和重复计数怎么处理。",
+    "voice": true,
+    "proof": "演示转述",
+    "test": "让同一个物品两次经过镜头。试试实时撤销和扫完后统一修改，比较漏改数和修正时间。"
+  },
+  {
+    "topic": "ideas",
+    "at": "2026-12-31 21:40",
+    "source": "heonny · Show HN",
+    "title": "BeeHerd 把多个 AI 的讨论搬到同一块看板",
+    "url": "https://news.ycombinator.com/item?id=51132561",
+    "body": "用户只提一次问题，不同助手在同一个自托管看板上讨论，等到需要拍板时再请人介入。",
+    "voice": true,
+    "proof": "协作工具",
+    "test": "让两个人各用一组聊天窗口和一块看板做选题。比较转述信息的次数，最后请他们各指出一条没有解决的分歧。"
+  },
+  {
+    "topic": "opc",
+    "at": "2026-12-31 21:21",
+    "source": "biswarup_das · Show HN",
+    "title": "ViewerGap 免费帮人找选题，批量分析和导出要收费",
+    "url": "https://news.ycombinator.com/item?id=51132383",
+    "body": "它从视频评论中挑出没人解答的问题。免费版每月可分析 3 条视频，创作者版每月 15 美元，可处理 60 条并导出结果。公开价目表没有显示成交量。",
+    "voice": true,
+    "proof": "公开定价",
+    "test": "找一位持续更新的老师，用一节公开课的评论做一页补讲清单。给下周的整理服务报一次价，记录是否付费、每单耗时和下一周是否续订。",
+    "credit": [
+      "查看定价",
+      "https://viewergap.com/"
+    ]
+  },
+  {
+    "topic": "ideas",
+    "at": "2026-12-31 21:21",
+    "source": "MohilV · Show HN",
+    "title": "IndieTower 把两大应用商店的新品按天排在一起",
+    "url": "https://news.ycombinator.com/item?id=51132380",
+    "body": "可以横向比较同类新品在商店里怎样描述用户和场景。上架数量只能说明供给，产品是否有人持续付费还需另查。",
+    "voice": true,
+    "proof": "开发者工具",
+    "test": "选 5 个解决同一任务的工具，抄下各自承诺节省的那一步。再看用户公开评价中，哪一步依旧有人抱怨。"
+  },
+  {
+    "at": "2026-12-31 21:09",
+    "source": "dadadat · Show HN",
+    "url": "https://news.ycombinator.com/item?id=51132271",
+    "topic": "works",
+    "voice": true,
+    "title": "孩子画一辆车，它就开进了小镇",
+    "body": "Golb 把涂鸦变成小镇里的立体玩具。车能开、树会摇，孩子画下的东西可以直接参与场景。",
+    "proof": "互动作品",
+    "test": "用纸片和短动画先模拟一次。观察孩子会不会主动再画一样东西，让它和第一件作品发生关系。",
+    "credit": [
+      "体验作品",
+      "https://golb.fun/"
+    ]
+  },
+  {
+    "topic": "mind",
+    "at": "2026-12-31 19:00",
+    "source": "Eli Susman · 伯克利幸福科学中心",
+    "title": "把半分钟的情绪练习接在给手机充电之后",
+    "url": "https://greatergood.berkeley.edu/podcasts/item/the_science_of_habits_so_small_they_stick",
+    "body": "心理学家 Eli Susman 建议把短练习接在熟悉动作后面，比如刷牙或给手机充电。访谈提供的是练习思路，不能据此推断治疗效果。",
+    "proof": "专家访谈",
+    "test": "让用户自己选一个触发场景，对比固定时间提醒。观察漏掉一天后是否愿意再练，也询问提醒会不会增加负担。"
+  },
+  {
+    "topic": "education",
+    "at": "2026-12-31 18:56",
+    "source": "erkanerol · Show HN",
+    "title": "六个系统思考概念，放进同一家公司的故事里",
+    "url": "https://news.ycombinator.com/item?id=51131131",
+    "body": "这门互动课反复使用同一家公司的情境，演示反馈循环、延迟和临界点。读者可以沿着前一次选择继续推演。",
+    "voice": true,
+    "proof": "互动课程",
+    "test": "让学生先猜哪一步会改变结果，再播放演示。最后换一个陌生情境，让他解释原因，区分记住故事和学会迁移。",
+    "credit": [
+      "体验课程",
+      "https://erkanerol.github.io/systems-thinking/"
+    ]
+  },
+  {
+    "at": "2026-12-31 17:00",
+    "source": "llwy1412b · V2EX",
+    "url": "https://www.v2ex.com/t/1269120",
+    "topic": "product",
+    "voice": true,
+    "title": "眼睛看电视，手指怎么知道划过了几格？",
+    "body": "开发者给手机遥控器加了逐格触感。焦点每移动一格就振动一下，手感强弱可以自己调。",
+    "proof": "交互原型",
+    "test": "让人只看电视，把焦点移到第 5 格。轮换有无振动两版，数越过目标、反向修正和低头看手机的次数。"
+  },
+  {
+    "at": "2026-12-31 16:34",
+    "source": "搞得好产品 · 人人都是产品经理",
+    "url": "https://www.woshipm.com/share/6520512.html",
+    "topic": "product",
+    "voice": true,
+    "title": "16 个后台导航动图，什么时候值得多放一层菜单？",
+    "body": "作者把常见后台导航做成交互动图，比较菜单平铺与分组。值得留意的是，分组缩短了列表，也可能让用户先猜功能归在哪。",
+    "proof": "界面对照",
+    "test": "拿自己产品里最常用的三个任务，分别画平铺和分组版。让新用户只点第一步，记录点对率和最容易混淆的分组名。"
+  },
+  {
+    "topic": "works",
+    "at": "2026-12-31 16:13",
+    "source": "数字生命卡兹克 · X · AI HOT 转述",
+    "title": "把一年生成的 11 件作品，摆进一座 3D 展馆",
+    "url": "https://x.com/Khazix0918/status/2138549042108084612",
+    "body": "卡兹克用一对鹈鹕母子的视角，串起不同时期的“鹈鹕骑车”。同一题目反复出现，观众能直接比较每次创作的变化。",
+    "priority": true,
+    "voice": true,
+    "proof": "作品转述",
+    "test": "把孩子三次改画的同一幅画排成小展览。让孩子自己说出改了哪一步，再看家长是否比看最终成品时更容易给出具体反馈。"
+  },
+  {
+    "at": "2026-12-31 16:02",
+    "source": "YaD2x · V2EX",
+    "url": "https://www.v2ex.com/t/1269102",
+    "topic": "behavior",
+    "voice": true,
+    "title": "Daily 300 拿掉强制打卡，打开就能写",
+    "body": "作者为中文写作新手做了一个安静的写作页，去掉评论区和强制打卡。这样能否让人少担心写得不好，还需要验证。",
+    "proof": "产品机制",
+    "test": "让两组新手分别从空白页和带连续天数的页面开始。比较写下第一句的时间，停写一天后再看有多少人主动回来。",
+    "credit": [
+      "体验作品",
+      "https://daily300.cc/about"
+    ]
+  },
+  {
+    "topic": "product",
+    "at": "2026-12-31 15:31",
+    "source": "jackyrwj · Show HN",
+    "title": "让 AI 等待过程看得懂，先拿现成组件试一遍",
+    "url": "https://news.ycombinator.com/item?id=51129709",
+    "body": "Scrim UI 收录了 197 个 React 组件，包含动效、着色器和 AI 界面。原型阶段可以直接替换反馈方式。",
+    "voice": true,
+    "proof": "组件原型",
+    "test": "同样等 8 秒，一版只转圈，一版显示实际进度和取消入口。测重复提交、主动取消和用户对当前状态的理解。"
+  },
+  {
+    "at": "2026-12-31 13:16",
+    "source": "wobuchiyu · V2EX",
+    "url": "https://www.v2ex.com/t/1269041",
+    "topic": "education",
+    "voice": true,
+    "title": "练字时就能查字义，写错了还能调整判定难度",
+    "body": "幼小衔接启蒙助手把拼音、组词和笔顺接进练字页。练习分三档，对照字帖的严格程度随之改变。",
+    "proof": "产品更新",
+    "test": "把查字入口分别放在练习页内和独立字典里。比较查完后接着写的比例，再隔一天看能否独立写出该字。"
+  },
+  {
+    "at": "2026-12-31 12:35",
+    "source": "websitelocker · Show HN",
+    "url": "https://news.ycombinator.com/item?id=51128714",
+    "topic": "behavior",
+    "voice": true,
+    "title": "想看教程，又怕刷短视频？只放行需要的那一页",
+    "body": "Website Locker 能放行特定教程，同时拦住 Shorts。临时想进去，可以等 20 秒、写下访问目的，或暂时暂停限制。",
+    "proof": "产品机制",
+    "test": "给同一个人交替试“整站拦截”和“只拦推荐流”。一起记录完成学习任务的次数、误拦次数和计划外停留时间。",
+    "credit": [
+      "查看扩展",
+      "https://chromewebstore.google.com/detail/website-locker-site-block/hngbkmjophpbjgfkpcjnelkmmlinbhmg"
+    ]
+  },
+  {
+    "topic": "education",
+    "at": "2026-12-31 06:10",
+    "source": "AlexFromClarena · Show HN",
+    "title": "Clarena 只比较相似条件下的记忆练习成绩",
+    "url": "https://news.ycombinator.com/item?id=51125228",
+    "body": "产品提供 26 项练习，区分固定难度与自适应训练。某项分数涨了，不能据此推断整体认知能力提高。",
+    "voice": true,
+    "proof": "产品案例",
+    "test": "对比只给总分和同时给出任务难度的两张成绩单。让用户解释自己进步在哪，记录有多少人误读为整体能力提升。",
+    "credit": [
+      "查看产品",
+      "https://clarena.app/"
+    ]
+  },
+  {
+    "topic": "opc",
+    "at": "2026-12-31 05:15",
+    "source": "iliashad · Show HN",
+    "title": "按团队人数收费没奏效，免费帮人安装却带来了预订",
+    "url": "https://news.ycombinator.com/item?id=51124486",
+    "body": "Orcah 的作者帮用户安装视频检索工具时，发现他们反复卡在安装容器软件这一步。他改做开箱即用的 Mac 版，自述完工前就有预订，没披露笔数和到账金额。",
+    "voice": true,
+    "proof": "作者自述 · 预订",
+    "test": "先帮 5 位目标用户完成一次任务。若多人卡在同一步，给下一位报出代办价格、交付物和退款条件。分别记下询价、付款、交付耗时和退款。"
+  },
+  {
+    "topic": "knowledge",
+    "at": "2026-12-30",
+    "source": "Show HN · Abhi_1221",
+    "title": "Study Space 把笔记和 PDF 整成带出处的导图",
+    "url": "https://news.ycombinator.com/item?id=51118359",
+    "body": "作者把资料本、来源引用和思维导图放进同一个学习工具。原帖没有提供引用准确率。",
+    "voice": true,
+    "proof": "作者发布",
+    "test": "挑 5 个结论，请读者逐条回到原文。分别记录能否定位、定位用时、引文是否真的支持结论。"
+  },
+  {
+    "at": "2026-12-29 21:49",
+    "source": "notifysphere · Hacker News",
+    "url": "https://news.ycombinator.com/item?id=51103704",
+    "topic": "opc",
+    "voice": true,
+    "title": "做了 18 个应用没方向，该先推哪一个？",
+    "body": "回复者说自己前两位付费客户都没靠营销获得。他建议只选一个具体问题，请认识的人试用并观察是否真用起来。未披露两单的来源和金额。",
+    "proof": "作者自述 · 付费",
+    "test": "只选一个使用频繁的任务。请两位熟人和两位陌生人各试一次，分开记录主动复用、接受报价和实际付款，避免把人情支持当作稳定需求。"
+  },
+  {
+    "at": "2026-12-27 22:03",
+    "source": "Minh N. Ly · UX Collective",
+    "url": "https://uxdesign.cc/the-danger-of-delegating-ux-research-synthesis-to-ai-d743f4f0b51e",
+    "topic": "product",
+    "voice": true,
+    "title": "用 AI 整理访谈，怎样找回被归纳掉的反例？",
+    "body": "Minh N. Ly 提醒，过早把访谈交给 AI 归纳，研究者可能看不到相互矛盾的经历。每条结论都值得回到原话检查。",
+    "proof": "研究方法",
+    "test": "从已获授权且去标识的访谈里，给一条结论各找一句支持和反对的原话。分别写出这两个人会在哪一步放弃，再修改设计。"
+  }
+]

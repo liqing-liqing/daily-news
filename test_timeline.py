@@ -53,7 +53,7 @@ class TimelineTest(unittest.TestCase):
                 old:issue(old,entry('12/24','d'))}
         with TemporaryDirectory() as folder,patch('chinese.render_zh'),patch('focus.reading',return_value=''):
             root=Path(folder)
-            timeline.publish_library(issues,root)
+            timeline.publish_library(issues,root,cases=[])
             data=json.loads(BeautifulSoup((root/'index.html').read_text(),'html.parser').select_one('#dataset').string)
             self.assertEqual([r['title'] for r in data['recent']],['a','b'])
             self.assertEqual(len(data['history']),1)

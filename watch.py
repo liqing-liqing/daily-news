@@ -3,11 +3,12 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from datetime import datetime,timedelta
 from concurrent.futures import ThreadPoolExecutor
-import voices,monitor,focus
+import voices,monitor,focus,fieldnotes
 from html import escape
 
 feeds={
  **focus.SOURCES,
+ **fieldnotes.SOURCES,
  'show':('Show HN','https://hnrss.org/show?count=100'),
  'school':('EdSurge','https://www.edsurge.com/articles_rss'),
  'edtech':('教育技术','https://www.educatorstechnology.com/feed'),
@@ -36,7 +37,8 @@ def observation(now,sample,selected):
     from aihot_feed import public_posts
     if not sample: data['all'] = public_posts(now=now) + data['all']
     data['all']+=selected
-    out=[('brief','编辑选题','<section id="brief">'+focus.highlights(now,data)+'</section>'),('radar','创意雷达',radar(data['show'],now))]
+    reports='' if sample else ''.join(fieldnotes.customer_reports(now))
+    out=[('brief','编辑选题','<section id="brief">'+focus.highlights(now,data)+fieldnotes.candidates(now,data)+reports+'</section>'),('radar','创意雷达',radar(data['show'],now))]
     used=set()
     for key,label,sources in [('education','教育创新',['school','edtech']),('mind','心理与情绪',['mood','psychology.xml']),('product','产品经理',['product','ux','pm'])]:
         rows=[]
